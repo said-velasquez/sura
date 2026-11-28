@@ -5,6 +5,7 @@ import LayoutMovil from './LayoutMovil'
 import ConPestanas from './ConPestanas'
 import PantallaVacia from './PantallaVacia'
 import { rutasFlujo1ConPestanas, rutasFlujo1SinPestanas } from '../flujos/flujo-1/rutas'
+import { rutasFlujo2ConPestanas } from '../flujos/flujo-2/rutas'
 
 export const rutas: RouteObject[] = [
   {
@@ -15,7 +16,7 @@ export const rutas: RouteObject[] = [
         element: <ConPestanas />,
         children: [
           ...rutasFlujo1ConPestanas,
-          { path: 'alertas', element: <PantallaVacia nombre="Alertas" botones={[]} /> },
+          ...rutasFlujo2ConPestanas,
           { path: 'offline', element: <PantallaVacia nombre="Offline" botones={[]} /> },
         ],
       },
