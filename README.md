@@ -36,7 +36,7 @@ npm run preview
 
 La app se publica en Vercel desde este repositorio.
 
-Enlace: _pendiente_
+Enlace: https://sura-ivory.vercel.app
 
 ## Datos simulados
 
