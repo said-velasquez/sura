@@ -4,19 +4,18 @@ import type { RouteObject } from 'react-router'
 import LayoutMovil from './LayoutMovil'
 import ConPestanas from './ConPestanas'
 import PantallaVacia from './PantallaVacia'
+import { rutasFlujo1ConPestanas, rutasFlujo1SinPestanas } from '../flujos/flujo-1/rutas'
 
 export const rutas: RouteObject[] = [
   {
     element: <LayoutMovil />,
     children: [
-      { index: true, element: <Navigate to="/mapa" replace /> },
+      ...rutasFlujo1SinPestanas,
       {
         element: <ConPestanas />,
         children: [
-          { path: 'mapa', element: <PantallaVacia nombre="Mapa" botones={[]} /> },
+          ...rutasFlujo1ConPestanas,
           { path: 'alertas', element: <PantallaVacia nombre="Alertas" botones={[]} /> },
-          { path: 'rebano', element: <PantallaVacia nombre="Rebaño" botones={[]} /> },
-          { path: 'zonas', element: <PantallaVacia nombre="Zonas" botones={[]} /> },
           { path: 'offline', element: <PantallaVacia nombre="Offline" botones={[]} /> },
         ],
       },
