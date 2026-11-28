@@ -1,0 +1,7 @@
+{
+  "ultimaSincronizacion": "hoy a las 10:15",
+  "sectores": [
+    { "id": "ladera-norte", "nombre": "Sector Ladera Norte", "tamanoMB": 48, "guardado": "19 oct", "estado": "Descargado" },
+    { "id": "alta-montana", "nombre": "Sector Alta Montaña", "tamanoMB": 85, "guardado": null, "estado": "Sin descargar" }
+  ]
+}

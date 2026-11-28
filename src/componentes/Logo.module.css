@@ -1,0 +1,28 @@
+.tinta {
+  display: inline-block;
+  background: var(--color-accion-principal);
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+}
+
+.invertido {
+  background: var(--color-texto-invertido);
+}
+
+.completo {
+  width: var(--logo-completo-ancho);
+  height: var(--logo-completo-alto);
+}
+
+.inicio {
+  width: var(--logo-inicio-ancho);
+  height: var(--logo-inicio-alto);
+}
+
+.simbolo {
+  display: block;
+  width: var(--logo-simbolo);
+  height: var(--logo-simbolo);
+}

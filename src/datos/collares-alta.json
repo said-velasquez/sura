@@ -1,0 +1,8 @@
+{
+  "collares": [
+    { "lider": "L-01", "collar": "Collar 4F21", "crotal": "ES04 1234 5678 01", "apareceTrasMs": 0 },
+    { "lider": "L-02", "collar": "Collar 7B09", "crotal": null, "apareceTrasMs": 0 },
+    { "lider": "L-03", "collar": "Collar 3C58", "crotal": "ES04 1234 5678 07", "apareceTrasMs": 1800 }
+  ],
+  "porNumeroDeSerie": "SURA-5D12"
+}

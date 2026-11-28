@@ -1,0 +1,5 @@
+[
+  { "id": "L-01", "lote": "produccion", "aretes": 40, "bateria": 86, "senal": "Buena", "zeroShock": true },
+  { "id": "L-02", "lote": "produccion", "aretes": 39, "bateria": 72, "senal": "Buena", "zeroShock": true },
+  { "id": "L-03", "lote": "produccion", "aretes": 38, "bateria": 64, "senal": "Media", "zeroShock": true }
+]

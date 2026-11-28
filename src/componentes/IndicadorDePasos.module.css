@@ -1,0 +1,19 @@
+.indicador {
+  display: flex;
+  gap: var(--espacio-8);
+  align-items: center;
+}
+
+.punto {
+  flex-shrink: 0;
+  width: var(--espacio-8);
+  height: var(--espacio-8);
+  border-radius: var(--radio-total);
+  background: var(--color-borde-fuerte);
+  transition: width var(--movimiento-modal) var(--movimiento-curva);
+}
+
+.actual {
+  width: var(--espacio-24);
+  background: var(--color-accion-principal);
+}

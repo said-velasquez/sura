@@ -1,0 +1,23 @@
+[
+  {
+    "id": "potrero-1",
+    "tipo": "Potrero",
+    "lote": "produccion",
+    "nombre": "Potrero 1",
+    "ejemploDeNombreCambiado": "Prado de la fuente"
+  },
+  {
+    "id": "carretera-1",
+    "tipo": "Zona bloqueada",
+    "lote": "produccion",
+    "nombre": "Carretera 1",
+    "ejemploDeNombreCambiado": "Carretera del pueblo"
+  },
+  {
+    "id": "ruta-a-potrero-1",
+    "tipo": "Ruta",
+    "lote": "produccion",
+    "nombre": "Ruta a Potrero 1",
+    "ejemploDeNombreCambiado": "Ruta por la fuente"
+  }
+]

@@ -1,0 +1,5 @@
+name: sura
+channels:
+  - conda-forge
+dependencies:
+  - nodejs=22

@@ -1,0 +1,84 @@
+.boton {
+  display: inline-flex;
+  gap: var(--espacio-8);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tamano-boton-alto);
+  padding: var(--espacio-16) var(--espacio-24);
+  border: 0;
+  border-radius: var(--radio-total);
+  font: var(--texto-boton);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--movimiento-modal) var(--movimiento-curva);
+}
+
+.boton:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: var(--espacio-2);
+}
+
+.anchoCompleto {
+  width: 100%;
+}
+
+.icono {
+  display: inline-flex;
+  width: var(--tamano-icono);
+  height: var(--tamano-icono);
+}
+
+.icono svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Principal */
+.principal {
+  background: var(--color-accion-principal);
+  color: var(--color-texto-invertido);
+}
+.principal:active,
+.principal.pulsado {
+  background: var(--color-accion-principal-pulsado);
+}
+
+/* Secundario (sin borde) */
+.secundario {
+  background: var(--color-accion-secundaria);
+  color: var(--color-texto-enlace);
+}
+.secundario:active,
+.secundario.pulsado {
+  background: var(--color-accion-secundaria-pulsado);
+}
+
+/* Texto (pulsado con fondo Petróleo 50) */
+.texto {
+  background: transparent;
+  color: var(--color-texto-enlace);
+}
+.texto:active,
+.texto.pulsado {
+  background: var(--color-accion-secundaria);
+}
+
+/* Peligro */
+.peligro {
+  background: var(--color-estado-alerta);
+  color: var(--color-texto-invertido);
+}
+.peligro:active,
+.peligro.pulsado {
+  background: var(--color-estado-alerta-texto);
+}
+
+/* Desactivado */
+.boton:disabled {
+  background: var(--color-accion-desactivada);
+  color: var(--color-texto-desactivado);
+  cursor: default;
+}
+.texto:disabled {
+  background: transparent;
+}

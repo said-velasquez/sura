@@ -1,0 +1,29 @@
+.escritorio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.movil {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--pantalla-ancho);
+  height: var(--pantalla-alto);
+  max-height: 100dvh;
+  overflow: hidden;
+  border-radius: var(--radio-xl);
+  background: var(--color-fondo-app);
+  box-shadow: var(--sombra-modal);
+}
+
+/* En el móvil (o en una ventana más estrecha que la pantalla de diseño), a pantalla completa. */
+@media (max-width: 430px) {
+  .movil {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

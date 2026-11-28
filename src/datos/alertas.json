@@ -1,0 +1,23 @@
+[
+  {
+    "id": "arete-405",
+    "titulo": "Un animal se ha separado del rebaño",
+    "tituloResuelta": "Separado del rebaño",
+    "animal": "Arete #405",
+    "lote": "produccion",
+    "lider": "L-02",
+    "horaPerdida": "10:42",
+    "haceCuanto": "hace 2 min",
+    "horaResuelta": "11:05",
+    "estado": "Activa"
+  },
+  {
+    "id": "l-03-fuera-de-zona",
+    "titulo": "Fuera de su zona",
+    "animal": "Líder L-03",
+    "lote": "produccion",
+    "lider": "L-03",
+    "resuelta": "ayer a las 17:20",
+    "estado": "Resuelta"
+  }
+]

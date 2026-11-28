@@ -1,0 +1,5 @@
+[
+  { "id": "produccion", "nombre": "Lote Producción", "animales": 120, "lideres": 3 },
+  { "id": "vacas-secas", "nombre": "Vacas Secas", "animales": 45, "lideres": 2 },
+  { "id": "vaconas", "nombre": "Vaconas", "animales": 38, "lideres": 2 }
+]

@@ -1,0 +1,217 @@
+/*
+ * Tokens de Sura.
+ * Salen de las variables locales y los estilos del archivo de Figma "Sura prototipo Hi-Fi"
+ * (página Foundations), con el código web de cada variable y los mismos valores.
+ * Solo modo claro. Los componentes usan únicamente estos tokens.
+ */
+
+:root {
+  /* ===== Colección "Primitivos" (modo Valor) ===== */
+
+  /* Petróleo */
+  --primitivo-petroleo-50: #ecf8fb;
+  --primitivo-petroleo-100: #d7ecf3;
+  --primitivo-petroleo-400: #5797a9;
+  --primitivo-petroleo-500: #176274;
+  --primitivo-petroleo-600: #025161;
+  --primitivo-petroleo-900: #021f26;
+  --primitivo-petroleo-900-velo: #021f268f;
+
+  /* Neutrales (en el código, piedra) */
+  --primitivo-piedra-0: #ffffff;
+  --primitivo-piedra-50: #f7f6f3;
+  --primitivo-piedra-100: #f3ede4;
+  --primitivo-piedra-200: #e6e4df;
+  --primitivo-piedra-300: #d9d5cc;
+  --primitivo-piedra-400: #a8a59e;
+  --primitivo-piedra-500: #787774;
+  --primitivo-piedra-600: #5c5b58;
+  --primitivo-piedra-800: #26262b;
+
+  /* Pasto */
+  --primitivo-pasto-50: #e7f3ec;
+  --primitivo-pasto-500: #2e7d4f;
+  --primitivo-pasto-700: #1f5a38;
+
+  /* Tierra */
+  --primitivo-tierra-50: #f4ece2;
+  --primitivo-tierra-500: #8c6a43;
+  --primitivo-tierra-700: #6b4f30;
+
+  /* Arcilla */
+  --primitivo-arcilla-500: #c2453d;
+  --primitivo-arcilla-700: #9a3029;
+
+  /* ===== Colección "Color" (modo Claro) ===== */
+
+  /* Fondo */
+  --color-fondo-app: var(--primitivo-piedra-50);
+  --color-fondo-superficie: var(--primitivo-piedra-0);
+  --color-fondo-papel: var(--primitivo-piedra-100);
+  --color-fondo-velo: var(--primitivo-petroleo-900-velo);
+  --color-fondo-oscuro: var(--primitivo-petroleo-900);
+
+  /* Texto */
+  --color-texto-principal: var(--primitivo-piedra-800);
+  --color-texto-secundario: var(--primitivo-piedra-600);
+  --color-texto-desactivado: var(--primitivo-piedra-400);
+  --color-texto-invertido: var(--primitivo-piedra-0);
+  --color-texto-enlace: var(--primitivo-petroleo-600);
+
+  /* Borde */
+  --color-borde-sutil: var(--primitivo-piedra-200);
+  --color-borde-fuerte: var(--primitivo-piedra-300);
+  --color-borde-foco: var(--primitivo-petroleo-500);
+
+  /* Acción */
+  --color-accion-principal: var(--primitivo-petroleo-500);
+  --color-accion-principal-pulsado: var(--primitivo-petroleo-600);
+  --color-accion-secundaria: var(--primitivo-petroleo-50);
+  --color-accion-secundaria-pulsado: var(--primitivo-petroleo-100);
+  --color-accion-desactivada: var(--primitivo-piedra-200);
+
+  /* Estado */
+  --color-estado-correcto: var(--primitivo-pasto-500);
+  --color-estado-correcto-fondo: var(--primitivo-pasto-50);
+  --color-estado-correcto-texto: var(--primitivo-pasto-700);
+  --color-estado-aviso: var(--primitivo-tierra-500);
+  --color-estado-aviso-fondo: var(--primitivo-tierra-50);
+  --color-estado-aviso-texto: var(--primitivo-tierra-700);
+  --color-estado-alerta: var(--primitivo-arcilla-500);
+  --color-estado-alerta-texto: var(--primitivo-arcilla-700);
+  --color-estado-neutro: var(--primitivo-piedra-500);
+
+  /* Mapa */
+  --color-mapa-zona-activa: var(--primitivo-pasto-500);
+  --color-mapa-zona-borrador: var(--primitivo-piedra-0);
+  --color-mapa-zona-bloqueada: var(--primitivo-arcilla-500);
+  --color-mapa-ruta: var(--primitivo-petroleo-400);
+  --color-mapa-lider: var(--primitivo-petroleo-900);
+  --color-mapa-seguidor: var(--primitivo-piedra-0);
+
+  /* ===== Colección "Espacio y forma" (modo Valor) ===== */
+
+  /* Espacio */
+  --espacio-0: 0px;
+  --espacio-2: 2px;
+  --espacio-4: 4px;
+  --espacio-8: 8px;
+  --espacio-12: 12px;
+  --espacio-16: 16px;
+  --espacio-24: 24px;
+  --espacio-32: 32px;
+  --espacio-48: 48px;
+  --espacio-64: 64px;
+
+  /* Radio */
+  --radio-sm: 8px;
+  --radio-md: 12px;
+  --radio-lg: 16px;
+  --radio-xl: 24px;
+  --radio-total: 999px;
+
+  /* Tamaño */
+  --tamano-toque-min: 48px;
+  --tamano-icono: 24px;
+  --tamano-icono-sm: 20px;
+  --tamano-boton-alto: 56px;
+  --tamano-margen-pantalla: 16px;
+
+  /* ===== Estilos de texto ===== */
+
+  --fuente-titulos: 'Barlow Condensed', sans-serif;
+  --fuente-texto: 'Barlow', sans-serif;
+
+  /* Título 1 (Barlow Condensed 32/36) */
+  --texto-titulo-1-bold: 700 32px/36px var(--fuente-titulos);
+  --texto-titulo-1-semibold: 600 32px/36px var(--fuente-titulos);
+  --texto-titulo-1-medium: 500 32px/36px var(--fuente-titulos);
+  --texto-titulo-1-regular: 400 32px/36px var(--fuente-titulos);
+
+  /* Título 2 (Barlow Condensed 26/30) */
+  --texto-titulo-2-bold: 700 26px/30px var(--fuente-titulos);
+  --texto-titulo-2-semibold: 600 26px/30px var(--fuente-titulos);
+  --texto-titulo-2-medium: 500 26px/30px var(--fuente-titulos);
+  --texto-titulo-2-regular: 400 26px/30px var(--fuente-titulos);
+
+  /* Título 3 (Barlow Condensed 20/24) */
+  --texto-titulo-3-bold: 700 20px/24px var(--fuente-titulos);
+  --texto-titulo-3-semibold: 600 20px/24px var(--fuente-titulos);
+  --texto-titulo-3-medium: 500 20px/24px var(--fuente-titulos);
+  --texto-titulo-3-regular: 400 20px/24px var(--fuente-titulos);
+
+  /* Cifra/Normal (Barlow Condensed Medium 20/24) */
+  --texto-cifra-normal: 500 20px/24px var(--fuente-titulos);
+
+  /* Sobrelínea (Barlow Condensed SemiBold 13/16) */
+  --texto-sobrelinea: 600 13px/16px var(--fuente-titulos);
+
+  /* Cuerpo grande (Barlow 18/26) */
+  --texto-cuerpo-grande-bold: 700 18px/26px var(--fuente-texto);
+  --texto-cuerpo-grande-semibold: 600 18px/26px var(--fuente-texto);
+  --texto-cuerpo-grande-medium: 500 18px/26px var(--fuente-texto);
+  --texto-cuerpo-grande-regular: 400 18px/26px var(--fuente-texto);
+
+  /* Cuerpo (Barlow 16/24) */
+  --texto-cuerpo-bold: 700 16px/24px var(--fuente-texto);
+  --texto-cuerpo-semibold: 600 16px/24px var(--fuente-texto);
+  --texto-cuerpo-medium: 500 16px/24px var(--fuente-texto);
+  --texto-cuerpo-regular: 400 16px/24px var(--fuente-texto);
+
+  /* Botón (Barlow SemiBold 17/24) */
+  --texto-boton: 600 17px/24px var(--fuente-texto);
+
+  /* Etiqueta (Barlow 14/20) */
+  --texto-etiqueta-bold: 700 14px/20px var(--fuente-texto);
+  --texto-etiqueta-semibold: 600 14px/20px var(--fuente-texto);
+  --texto-etiqueta-medium: 500 14px/20px var(--fuente-texto);
+  --texto-etiqueta-regular: 400 14px/20px var(--fuente-texto);
+
+  /* Leyenda (Barlow 13/18) */
+  --texto-leyenda-bold: 700 13px/18px var(--fuente-texto);
+  --texto-leyenda-semibold: 600 13px/18px var(--fuente-texto);
+  --texto-leyenda-medium: 500 13px/18px var(--fuente-texto);
+  --texto-leyenda-regular: 400 13px/18px var(--fuente-texto);
+
+  /* ===== Estilos de efecto (sombras) ===== */
+
+  --sombra-tarjeta: 0px 2px 8px 0px #1414170d, 0px 1px 2px 0px #1414170d;
+  --sombra-flotante: 0px 6px 16px 0px #1414172e, 0px 1px 3px 0px #1414171f;
+  --sombra-modal: 0px 16px 40px 0px #14141747, 0px 4px 12px 0px #1414171f;
+
+  /* ===== Retícula/Móvil 4 columnas ===== */
+
+  --reticula-columnas: 4;
+  --reticula-separacion: 12px;
+  --reticula-margen: 16px;
+
+  /* ===== Pantalla de diseño (iPhone) ===== */
+
+  --pantalla-ancho: 393px;
+  --pantalla-alto: 852px;
+
+  /* ===== Medidas de componentes (página Components; no son variables de Figma) ===== */
+
+  --cabecera-mapa-ancho-max: 297px;
+  --cabecera-mapa-estado-ancho-max: 93px;
+  --cabecera-mapa-punto: 8px;
+  --contador-tamano: 18px;
+  --contador-borde: 2px;
+  --contador-desplazamiento-x: 14px;
+  --contador-desplazamiento-y: -6px;
+  --pestana-trazo-activo: 2.5;
+  --modal-ancho: 345px;
+  --barra-progreso-alto: 4px;
+  --borde-fino: 1px;
+  --logo-completo-ancho: 137.219px;
+  --logo-completo-alto: 40.152px;
+  --logo-inicio-ancho: 44.971px;
+  --logo-inicio-alto: 56px;
+  --logo-simbolo: 56px;
+
+  /* ===== Movimiento (no está en Foundations: decisión del equipo; nunca ease-in) ===== */
+
+  --movimiento-curva: cubic-bezier(0.23, 1, 0.32, 1);
+  --movimiento-pantalla: 250ms;
+  --movimiento-modal: 200ms;
+}

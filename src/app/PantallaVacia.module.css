@@ -1,0 +1,56 @@
+.pantalla {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  padding: var(--tamano-margen-pantalla);
+  overflow-y: auto;
+  animation: entrar var(--movimiento-pantalla) var(--movimiento-curva);
+}
+
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+  padding: var(--espacio-24);
+  border-radius: var(--radio-xl);
+  background: var(--color-fondo-superficie);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.numero {
+  color: var(--color-accion-principal);
+  font: var(--texto-titulo-1-semibold);
+}
+
+.nombre {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-2-semibold);
+}
+
+.estado {
+  color: var(--color-texto-secundario);
+  font: var(--texto-leyenda-regular);
+}
+
+.botones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+  margin-top: var(--espacio-16);
+}
+
+/* Solo en el esqueleto: los textos largos de navegación pasan a dos líneas. */
+.botones button {
+  white-space: normal;
+  text-align: center;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+  }
+}
