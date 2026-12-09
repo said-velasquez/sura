@@ -70,6 +70,9 @@ type EstadoDeSura = {
   /** Vista del mapa de fondo: la finca (por defecto) o el sector que se descarga en Offline. */
   vistaDelMapa: VistaDelMapa
   setVistaDelMapa: (vista: VistaDelMapa) => void
+  /** Cuánto se mueve el mapa, en px de la pantalla (1.5 lo centra en el pin). */
+  desplazamientoDelMapa: Punto
+  setDesplazamientoDelMapa: (desplazamiento: Punto) => void
 
   // Modo edición (1.2 a 1.4)
   borrador: Borrador
@@ -99,8 +102,19 @@ type EstadoDeSura = {
   alertaAbierta: boolean
   /** La alerta se ha cerrado con "Ya lo encontré": Alertas muestra 2.1 con el arete encontrado. */
   alertaResuelta: boolean
-  setAlertaAbierta: (abierta: boolean) => void
-  setAlertaResuelta: (resuelta: boolean) => void
+  /** El aviso 1.0.1 está abierto encima de la pantalla en la que se esté. */
+  avisoDeFugaVisible: boolean
+  /** La fuga simulada ya ha ocurrido (solo ocurre una vez). */
+  alertaDisparada: boolean
+  /** 1.0 muestra "Aviso cerrado" tras "Ya lo encontré", hasta que se sale del mapa. */
+  avisoCerradoVisible: boolean
+  /** El Arete #405 pierde la conexión: se abre la alerta y su aviso. */
+  abrirAlertaDeFuga: () => void
+  /** "Cerrar" o "Ver dónde buscarlo" en 1.0.1: el aviso se cierra y la alerta sigue abierta. */
+  cerrarAvisoDeFuga: () => void
+  /** "Ya lo encontré" en 1.5: la alerta queda resuelta. */
+  resolverAlerta: () => void
+  ocultarAvisoCerrado: () => void
 
   // Añadir lote
   /** Nombre y animales del lote que se está creando (3.2); por defecto, Novillas con 30. */
@@ -143,6 +157,8 @@ export const useSura = create<EstadoDeSura>()((set) => ({
   setLoteActivo: (loteActivoId) => set({ loteActivoId }),
   vistaDelMapa: 'finca',
   setVistaDelMapa: (vistaDelMapa) => set({ vistaDelMapa }),
+  desplazamientoDelMapa: [0, 0],
+  setDesplazamientoDelMapa: (desplazamientoDelMapa) => set({ desplazamientoDelMapa }),
 
   borrador: BORRADOR_VACIO,
   historialDelBorrador: [],
@@ -203,8 +219,14 @@ export const useSura = create<EstadoDeSura>()((set) => ({
 
   alertaAbierta: false,
   alertaResuelta: false,
-  setAlertaAbierta: (alertaAbierta) => set({ alertaAbierta }),
-  setAlertaResuelta: (alertaResuelta) => set({ alertaResuelta }),
+  avisoDeFugaVisible: false,
+  alertaDisparada: false,
+  avisoCerradoVisible: false,
+  abrirAlertaDeFuga: () =>
+    set({ alertaAbierta: true, alertaResuelta: false, avisoDeFugaVisible: true, alertaDisparada: true, avisoCerradoVisible: false }),
+  cerrarAvisoDeFuga: () => set({ avisoDeFugaVisible: false }),
+  resolverAlerta: () => set({ alertaAbierta: false, alertaResuelta: true, avisoDeFugaVisible: false, avisoCerradoVisible: true }),
+  ocultarAvisoCerrado: () => set({ avisoCerradoVisible: false }),
 
   loteEnCreacion: { nombre: loteNuevo.lote.nombre, animales: loteNuevo.lote.animales },
   setLoteEnCreacion: (loteEnCreacion) => set({ loteEnCreacion }),

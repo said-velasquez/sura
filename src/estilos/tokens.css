@@ -230,6 +230,12 @@
   --controles-superiores-alto: 120px;
   /* En el modo edición (1.2 a 1.4) el mapa sube 48 px, como en Figma. */
   --mapa-desplazamiento-edicion: -48px;
+  /* En 1.5 el mapa se mueve para centrarse en el pin (los líderes pasan de 1.0 a 1.5 en Figma). */
+  --mapa-desplazamiento-pin-x: 60px;
+  --mapa-desplazamiento-pin-y: -73px;
+  --zona-de-busqueda-borde: 2.5px;
+  --zona-de-busqueda-tamano: 220px;
+  --zona-de-busqueda-opacidad: 0.14;
   --paso-recorrido-ancho: 288px;
   --marcador-lider-tamano: 36px;
   --marcador-lider-corona-ancho: 20px;

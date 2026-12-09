@@ -7,8 +7,7 @@ import PantallaVacia from '../../../app/PantallaVacia'
 import { useSura } from '../../../estado/useSura'
 
 export default function PinUltimaPosicion() {
-  const setAlertaAbierta = useSura((s) => s.setAlertaAbierta)
-  const setAlertaResuelta = useSura((s) => s.setAlertaResuelta)
+  const resolverAlerta = useSura((s) => s.resolverAlerta)
 
   return (
     <PantallaVacia
@@ -19,10 +18,7 @@ export default function PinUltimaPosicion() {
         {
           texto: 'Ya lo encontré',
           a: '/mapa?estado=alerta-resuelta',
-          alPulsar: () => {
-            setAlertaAbierta(false)
-            setAlertaResuelta(true)
-          },
+          alPulsar: resolverAlerta,
         },
         { texto: 'Volver', tipo: 'Texto', atras: true },
       ]}

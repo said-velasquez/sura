@@ -1,0 +1,52 @@
+/* Pestaña Alertas (2.1 y 2.2): fondo de la app, "Contenido" con margen 16 y separación 24. */
+.pantalla {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: var(--zona-segura-arriba);
+  background: var(--color-fondo-app);
+}
+
+.contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-24);
+  min-height: 0;
+  padding: var(--espacio-16);
+  overflow-y: auto;
+}
+
+.titulo {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-1-semibold);
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+}
+
+.tituloDeGrupo {
+  color: var(--color-texto-secundario);
+  font: var(--texto-sobrelinea);
+}
+
+/* 2.1: ilustración y mensaje "Todo en orden". */
+.sinAlertas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-16);
+}
+
+.ilustracion {
+  width: 100%;
+  height: auto;
+}
+
+.mensaje {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-3-semibold);
+}

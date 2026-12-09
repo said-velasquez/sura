@@ -31,8 +31,12 @@ export default function MapaInicio({ soloLideres = false, children }: Props) {
   const navegar = useNavigate()
   const lote = useLoteActivo()
   const zonas = useSura((s) => s.zonasPorLote[s.loteActivoId])
-  // Sin zonas enviadas, el chip dice cuántos líderes tienen el collar conectado.
-  const estado: EstadoDeCabecera = tieneZonas(zonas)
+  const alertaAbierta = useSura((s) => s.alertaAbierta)
+  // Con una alerta abierta (SCRUM-88), el chip lo dice. Sin zonas enviadas, dice cuántos líderes
+  // tienen el collar conectado.
+  const estado: EstadoDeCabecera = alertaAbierta
+    ? 'Alerta abierta'
+    : tieneZonas(zonas)
     ? zonas.estado === 'Activa'
       ? 'Zonas activas'
       : 'Pendiente de envío'
