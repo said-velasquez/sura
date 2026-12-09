@@ -45,12 +45,14 @@ export default function PantallaDeFormulario({
   )
 }
 
-/** "Paso": Indicador de pasos y "PASO n DE 3". */
-export function Paso({ paso }: { paso: 1 | 2 | 3 }) {
+/** "Paso": Indicador de pasos y "PASO n DE 3" (el alta) o "PASO n DE 2" (Añadir lote). */
+export function Paso({ paso, total = 3 }: { paso: 1 | 2 | 3; total?: 2 | 3 }) {
   return (
     <div className={estilos.paso}>
-      <IndicadorDePasos total={3} paso={paso} />
-      <p className={estilos.numeroDePaso}>PASO {paso} DE 3</p>
+      <IndicadorDePasos total={total} paso={paso} />
+      <p className={estilos.numeroDePaso}>
+        PASO {paso} DE {total}
+      </p>
     </div>
   )
 }

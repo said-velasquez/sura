@@ -103,10 +103,15 @@ type EstadoDeSura = {
   setAlertaResuelta: (resuelta: boolean) => void
 
   // Añadir lote
+  /** Nombre y animales del lote que se está creando (3.2); por defecto, Novillas con 30. */
+  loteEnCreacion: { nombre: string; animales: number }
+  setLoteEnCreacion: (lote: { nombre: string; animales: number }) => void
+  /** "Añadir lote" en 3.0: empieza un lote nuevo con los valores por defecto. */
+  empezarLoteNuevo: () => void
   /** En Añadir lote se ha añadido el tercer collar por su número de serie (3.3c). */
   loteCollarExtra: boolean
   setLoteCollarExtra: (extra: boolean) => void
-  /** "Vincular" en 3.3b: añade Novillas a la lista de lotes (una sola vez) con 2 o 3 líderes. */
+  /** "Vincular" en 3.3b: añade el lote nuevo a la lista de lotes con 2 o 3 líderes. */
   crearLote: () => void
 }
 
@@ -201,13 +206,26 @@ export const useSura = create<EstadoDeSura>()((set) => ({
   setAlertaAbierta: (alertaAbierta) => set({ alertaAbierta }),
   setAlertaResuelta: (alertaResuelta) => set({ alertaResuelta }),
 
+  loteEnCreacion: { nombre: loteNuevo.lote.nombre, animales: loteNuevo.lote.animales },
+  setLoteEnCreacion: (loteEnCreacion) => set({ loteEnCreacion }),
+  empezarLoteNuevo: () =>
+    set({ loteEnCreacion: { nombre: loteNuevo.lote.nombre, animales: loteNuevo.lote.animales }, loteCollarExtra: false }),
   loteCollarExtra: false,
   setLoteCollarExtra: (loteCollarExtra) => set({ loteCollarExtra }),
   crearLote: () =>
     set((s) => {
-      if (s.lotes.some((l) => l.id === loteNuevo.lote.id)) return { loteCollarExtra: false }
+      // El id sale del nombre ("Novillas" -> "novillas"); si ya existe, se numera.
+      const base =
+        s.loteEnCreacion.nombre
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'lote'
+      let id = base
+      for (let n = 2; s.lotes.some((l) => l.id === id); n++) id = `${base}-${n}`
       const lideres = loteNuevo.collares.length + (s.loteCollarExtra ? 1 : 0)
-      return { lotes: [...s.lotes, { ...loteNuevo.lote, lideres }], loteCollarExtra: false }
+      return { lotes: [...s.lotes, { id, ...s.loteEnCreacion, lideres }], loteCollarExtra: false }
     }),
 }))
 

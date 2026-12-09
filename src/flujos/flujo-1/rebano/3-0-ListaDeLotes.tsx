@@ -15,7 +15,7 @@ export default function ListaDeLotes() {
   const navegar = useNavigate()
   const lotes = useSura((s) => s.lotes)
   const loteActivoId = useSura((s) => s.loteActivoId)
-  const setLoteCollarExtra = useSura((s) => s.setLoteCollarExtra)
+  const empezarLoteNuevo = useSura((s) => s.empezarLoteNuevo)
   const animales = lotes.reduce((total, lote) => total + lote.animales, 0)
 
   return (
@@ -44,7 +44,7 @@ export default function ListaDeLotes() {
             icono={<Plus />}
             anchoCompleto
             onClick={() => {
-              setLoteCollarExtra(false)
+              empezarLoteNuevo()
               navegar('/rebano/nuevo-lote')
             }}
           />
