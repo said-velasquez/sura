@@ -1,4 +1,5 @@
-// Rutas del Flujo 1 (SCRUM-164): arranque y cuenta, recorrido, mapa y edición, Rebaño y Zonas.
+// Rutas del Flujo 1 (SCRUM-164): arranque y cuenta, recorrido, mapa y edición, Rebaño, añadir lote
+// (SCRUM-202) y Zonas.
 import type { RouteObject } from 'react-router'
 
 import Inicio from './bienvenida-y-recorrido/Inicio'
@@ -32,12 +33,17 @@ import SinConexion from './ruta-y-envio/1-4-3-SinConexion'
 import ListaDeLotes from './rebano/3-0-ListaDeLotes'
 import DetalleDeLote from './rebano/3-1-DetalleDeLote'
 
+import NuevoLote from './anadir-lote/3-2-NuevoLote'
+import BuscandoCollares from './anadir-lote/3-3-BuscandoCollares'
+import CollaresEncontradosLote from './anadir-lote/3-3b-CollaresEncontrados'
+import NumeroDeSerieLote from './anadir-lote/3-3c-NumeroDeSerie'
+
 import Zonas from './zonas/5-0-Zonas'
 import OpcionesDeZona from './zonas/5-1-OpcionesDeZona'
 import CambiarNombre from './zonas/5-2-CambiarNombre'
 import ConfirmarEliminacion from './zonas/5-3-ConfirmarEliminacion'
 
-/** Pantallas sin Barra de pestañas: arranque, cuenta, recorrido y modo edición del mapa. */
+/** Pantallas sin Barra de pestañas: arranque, cuenta, recorrido, modo edición del mapa y añadir lote. */
 export const rutasFlujo1SinPestanas: RouteObject[] = [
   { index: true, element: <Inicio /> },
   { path: 'bienvenida/1', element: <Bienvenida1 /> },
@@ -60,6 +66,10 @@ export const rutasFlujo1SinPestanas: RouteObject[] = [
   { path: 'editar/sincronizando', element: <Sincronizando /> },
   { path: 'editar/sincronizacion-completada', element: <SincronizacionCompletada /> },
   { path: 'editar/sin-conexion', element: <SinConexion /> },
+  { path: 'rebano/nuevo-lote', element: <NuevoLote /> },
+  { path: 'rebano/nuevo-lote/collares', element: <BuscandoCollares /> },
+  { path: 'rebano/nuevo-lote/collares-encontrados', element: <CollaresEncontradosLote /> },
+  { path: 'rebano/nuevo-lote/numero-de-serie', element: <NumeroDeSerieLote /> },
 ]
 
 /** Pantallas con Barra de pestañas: Mapa, Rebaño y Zonas. */

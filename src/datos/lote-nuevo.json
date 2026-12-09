@@ -1,0 +1,9 @@
+{
+  "lote": { "id": "novillas", "nombre": "Novillas", "animales": 30 },
+  "collares": [
+    { "lider": "L-01", "collar": "Collar 9A14", "crotal": "ES04 1234 5678 21", "apareceTrasMs": 0 },
+    { "lider": "L-02", "collar": "Collar 2E77", "crotal": null, "apareceTrasMs": 1800 }
+  ],
+  "porNumeroDeSerie": "SURA-6F30",
+  "collarPorNumeroDeSerie": { "lider": "L-03", "collar": "Collar 6F30", "crotal": null }
+}
