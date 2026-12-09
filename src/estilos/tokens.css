@@ -190,6 +190,11 @@
   --pantalla-ancho: 393px;
   --pantalla-alto: 852px;
 
+  /* Barra de estado e indicador de inicio del iPhone: no se programan (los pone el móvil), pero en el
+     escritorio se deja su hueco para que todo quede donde está en Figma. En el móvil, el hueco real. */
+  --zona-segura-arriba: 54px;
+  --zona-segura-abajo: 34px;
+
   /* ===== Medidas de componentes (página Components; no son variables de Figma) ===== */
 
   --cabecera-mapa-ancho-max: 297px;
@@ -200,6 +205,7 @@
   --contador-desplazamiento-x: 14px;
   --contador-desplazamiento-y: -6px;
   --pestana-trazo-activo: 2.5;
+  --barra-de-pestanas-alto: 97px;
   --modal-ancho: 345px;
   --barra-progreso-alto: 4px;
   --borde-fino: 1px;
@@ -219,4 +225,11 @@
   --movimiento-curva: cubic-bezier(0.23, 1, 0.32, 1);
   --movimiento-pantalla: 250ms;
   --movimiento-modal: 200ms;
+}
+
+@media (max-width: 430px) {
+  :root {
+    --zona-segura-arriba: env(safe-area-inset-top, 0px);
+    --zona-segura-abajo: env(safe-area-inset-bottom, 0px);
+  }
 }

@@ -10,6 +10,10 @@
   animation: entrar var(--movimiento-pantalla) var(--movimiento-curva);
 }
 
+.opaca {
+  background: var(--color-fondo-app);
+}
+
 .tarjeta {
   position: relative;
   display: flex;

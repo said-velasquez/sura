@@ -12,7 +12,6 @@ import type { ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import Boton from '../componentes/Boton'
 import type { EstadoDeBoton, TipoDeBoton } from '../componentes/Boton'
-import MapaDeFondo from '../componentes/MapaDeFondo'
 import estilos from './PantallaVacia.module.css'
 
 export type BotonDeNavegacion = {
@@ -54,8 +53,7 @@ export default function PantallaVacia({ numero, nombre, estado, sobreElMapa = fa
   const navegar = useNavigate()
 
   return (
-    <div className={estilos.pantalla}>
-      {sobreElMapa && <MapaDeFondo />}
+    <div className={`${estilos.pantalla} ${sobreElMapa ? "" : estilos.opaca}`}>
       <section className={estilos.tarjeta}>
         {numero && <p className={estilos.numero}>{numero}</p>}
         <h1 className={estilos.nombre}>{nombre}</h1>

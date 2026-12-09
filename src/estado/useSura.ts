@@ -1,8 +1,8 @@
 // Store global de Sura (Zustand).
-// Lee los datos simulados de src/datos/ y guarda solo lo necesario para navegar entre pantallas.
-// Los nombres alertaAbierta, alertaResuelta y loteCollarExtra salen de las variables de la colección
-// "Prototipo" del archivo de Figma (loteCollarExtra es Lote/collarExtra; crearLote hace lo que en
-// Figma hace Lote/creado). La lógica de cada flujo se programa en su historia (Sprint 3).
+// Lee los datos simulados de src/datos/ y guarda el estado de la app mientras está abierta.
+// Los nombres alertaAbierta, alertaResuelta, loteCollarExtra y altaCollarExtra salen de las variables
+// de la colección "Prototipo" del archivo de Figma (Lote/collarExtra y Alta/collarExtra; crearLote
+// hace lo que en Figma hace Lote/creado).
 import { create } from 'zustand'
 import usuario from '../datos/usuario.json'
 import lotes from '../datos/lotes.json'
@@ -12,6 +12,7 @@ import datosDeSectores from '../datos/sectores.json'
 import zonas from '../datos/zonas.json'
 import collaresAlta from '../datos/collares-alta.json'
 import loteNuevo from '../datos/lote-nuevo.json'
+import type { VistaDelMapa } from '../componentes/MapaDeFondo'
 
 export type Usuario = typeof usuario
 export type Lote = (typeof lotes)[number]
@@ -22,8 +23,11 @@ export type Zona = (typeof zonas)[number]
 export type CollaresAlta = typeof collaresAlta
 export type LoteNuevo = typeof loteNuevo
 
+/** Punto de la finca en el mapa del alta: longitud y latitud. */
+export type Coordenadas = [number, number]
+
 type EstadoDeSura = {
-  // Datos simulados (solo lectura)
+  // Datos simulados
   usuario: Usuario
   lotes: Lote[]
   lideres: Lider[]
@@ -35,14 +39,32 @@ type EstadoDeSura = {
   /** Lote que se crea en Añadir lote (Novillas) y sus collares. */
   loteNuevo: LoteNuevo
 
-  // Estado de navegación
+  // Alta (0.3 a 0.6)
+  /** Punto de la finca en el mapa del alta; null mientras no está marcada. */
+  fincaMarcada: Coordenadas | null
+  setFincaMarcada: (punto: Coordenadas | null) => void
+  /** Nombre del primer lote y número de animales (0.4). */
+  primerLote: { nombre: string; animales: number }
+  setPrimerLote: (lote: { nombre: string; animales: number }) => void
+  /** En el alta se ha añadido un collar por su número de serie (0.5c). */
+  altaCollarExtra: boolean
+  setAltaCollarExtra: (extra: boolean) => void
+
+  // Mapa
   loteActivoId: string
+  /** Vista del mapa de fondo: la finca (por defecto) o el sector que se descarga en Offline. */
+  vistaDelMapa: VistaDelMapa
+  setVistaDelMapa: (vista: VistaDelMapa) => void
+
+  // Alertas
   /** Hay una alerta de fuga abierta: la pestaña Alertas muestra el contador y 2.2. */
   alertaAbierta: boolean
   /** La alerta se ha cerrado con "Ya lo encontré": Alertas muestra 2.1 con el arete encontrado. */
   alertaResuelta: boolean
   setAlertaAbierta: (abierta: boolean) => void
   setAlertaResuelta: (resuelta: boolean) => void
+
+  // Añadir lote
   /** En Añadir lote se ha añadido el tercer collar por su número de serie (3.3c). */
   loteCollarExtra: boolean
   setLoteCollarExtra: (extra: boolean) => void
@@ -61,11 +83,22 @@ export const useSura = create<EstadoDeSura>()((set) => ({
   collaresAlta,
   loteNuevo,
 
+  fincaMarcada: null,
+  setFincaMarcada: (fincaMarcada) => set({ fincaMarcada }),
+  primerLote: { nombre: lotes[0].nombre, animales: lotes[0].animales },
+  setPrimerLote: (primerLote) => set({ primerLote }),
+  altaCollarExtra: false,
+  setAltaCollarExtra: (altaCollarExtra) => set({ altaCollarExtra }),
+
   loteActivoId: usuario.loteActivoPorDefecto,
+  vistaDelMapa: 'finca',
+  setVistaDelMapa: (vistaDelMapa) => set({ vistaDelMapa }),
+
   alertaAbierta: false,
   alertaResuelta: false,
   setAlertaAbierta: (alertaAbierta) => set({ alertaAbierta }),
   setAlertaResuelta: (alertaResuelta) => set({ alertaResuelta }),
+
   loteCollarExtra: false,
   setLoteCollarExtra: (loteCollarExtra) => set({ loteCollarExtra }),
   crearLote: () =>

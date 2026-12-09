@@ -1,54 +1,92 @@
 // Fondo del mapa (la capa "Mapa" de las pantallas de Figma).
-// Mientras no haya clave de Esri World Imagery, es una imagen fija: la vista cenital del prototipo
-// (public/mapa/fondo-mapa.png). Si la imagen aún no está, se ve un fondo gris con el texto "Mapa".
-// Con VITE_ARCGIS_KEY en .env.local, carga MapLibre GL JS con las teselas de satélite de Esri.
+// Hay un solo mapa, detrás de toda la app (lo pone LayoutMovil). Las pantallas que no van sobre el
+// mapa lo tapan con su fondo. La vista es fija: lo que se dibuja encima (zonas, ruta, marcadores)
+// va en coordenadas de la pantalla de diseño (ver CapaDelMapa), como en Figma.
+// Con VITE_ARCGIS_KEY en .env.local carga MapLibre GL JS con las teselas de satélite de Esri World
+// Imagery. Sin clave, usa la imagen fija public/mapa/fondo-mapa.png y, si tampoco está, un fondo gris.
 import { useEffect, useRef, useState } from 'react'
+import type { Map as MapaMapLibre } from 'maplibre-gl'
+import vistas from '../datos/mapa.json'
+import { useSura } from '../estado/useSura'
 import estilos from './MapaDeFondo.module.css'
 
 const IMAGEN_FIJA = '/mapa/fondo-mapa.png'
 const CLAVE_ARCGIS = import.meta.env.VITE_ARCGIS_KEY
 
-// Centro provisional hasta tener la ubicación real de la finca (se marca en 0.3 Alta).
-const CENTRO_PROVISIONAL: [number, number] = [-3.7, 40.4]
-const ZOOM_PROVISIONAL = 5
+export type VistaDelMapa = keyof typeof vistas
+
+/** Estilo de MapLibre con las teselas de satélite de Esri. */
+export function estiloDeSatelite(clave: string) {
+  return {
+    version: 8 as const,
+    sources: {
+      esri: {
+        type: 'raster' as const,
+        tiles: [
+          `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${clave}`,
+        ],
+        tileSize: 256,
+        attribution: 'Esri, Maxar, Earthstar Geographics',
+      },
+    },
+    layers: [{ id: 'satelite', type: 'raster' as const, source: 'esri' }],
+  }
+}
+
+/** Carga MapLibre (solo cuando hace falta, para no pesar sin clave) con su worker. */
+export async function cargarMapLibre() {
+  const [maplibregl, worker] = await Promise.all([
+    import('maplibre-gl'),
+    import('maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'),
+    import('maplibre-gl/dist/maplibre-gl.css'),
+  ])
+  maplibregl.setWorkerUrl(worker.default)
+  return maplibregl
+}
 
 function MapaDeSatelite({ clave }: { clave: string }) {
   const contenedor = useRef<HTMLDivElement>(null)
+  const mapa = useRef<MapaMapLibre | null>(null)
+  const vista = useSura((s) => s.vistaDelMapa)
 
   useEffect(() => {
-    let mapa: { remove: () => void } | undefined
     let cancelado = false
-    // MapLibre se carga solo cuando hay clave, para no pesar en la versión con imagen fija.
-    Promise.all([import('maplibre-gl'), import('maplibre-gl/dist/maplibre-gl.css')]).then(([maplibregl]) => {
+    cargarMapLibre().then((maplibregl) => {
       if (cancelado || !contenedor.current) return
-      mapa = new maplibregl.Map({
+      const inicial = vistas[useSura.getState().vistaDelMapa]
+      mapa.current = new maplibregl.Map({
         container: contenedor.current,
-        center: CENTRO_PROVISIONAL,
-        zoom: ZOOM_PROVISIONAL,
+        center: inicial.centro as [number, number],
+        zoom: inicial.zoom,
+        interactive: false,
         attributionControl: { compact: true },
-        style: {
-          version: 8,
-          sources: {
-            esri: {
-              type: 'raster',
-              tiles: [
-                `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${clave}`,
-              ],
-              tileSize: 256,
-              attribution: 'Esri, Maxar, Earthstar Geographics',
-            },
-          },
-          layers: [{ id: 'satelite', type: 'raster', source: 'esri' }],
-        },
+        style: estiloDeSatelite(clave),
       })
     })
     return () => {
       cancelado = true
-      mapa?.remove()
+      mapa.current?.remove()
+      mapa.current = null
     }
   }, [clave])
 
-  return <div ref={contenedor} className={estilos.mapa} />
+  // Al cambiar de vista (finca o sector), el mapa se acerca o se aleja con la curva de la app.
+  useEffect(() => {
+    const destino = vistas[vista]
+    mapa.current?.easeTo({
+      center: destino.centro as [number, number],
+      zoom: destino.zoom,
+      duration: 600,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+    })
+  }, [vista])
+
+  // MapLibre pone position: relative a su contenedor, así que va dentro de la capa del fondo.
+  return (
+    <div className={estilos.mapa}>
+      <div ref={contenedor} className={estilos.lienzo} />
+    </div>
+  )
 }
 
 export default function MapaDeFondo() {
