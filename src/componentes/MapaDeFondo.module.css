@@ -25,7 +25,12 @@
   font: var(--texto-titulo-1-semibold);
 }
 
-/* La atribución de Esri queda por encima de la Barra de pestañas cuando la hay (ver LayoutMovil). */
-.mapa :global(.maplibregl-ctrl-bottom-right) {
+/* La atribución de Esri va abajo a la izquierda, lejos de la columna de botones del mapa, y queda por
+   encima de la Barra de pestañas cuando la hay (ver LayoutMovil). Se alinea con el margen de pantalla. */
+.mapa :global(.maplibregl-ctrl-bottom-left) {
   bottom: var(--mapa-atribucion-abajo, 0px);
+}
+
+.mapa :global(.maplibregl-ctrl-bottom-left .maplibregl-ctrl) {
+  margin: 0 0 var(--espacio-8) var(--tamano-margen-pantalla);
 }

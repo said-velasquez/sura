@@ -67,9 +67,12 @@ function MapaDeSatelite({ clave }: { clave: string }) {
         center: inicial.centro as [number, number],
         zoom: inicial.zoom,
         interactive: false,
-        attributionControl: { compact: true },
+        attributionControl: false,
         style: estiloDeSatelite(clave),
       })
+      // La atribución de Esri va abajo a la izquierda: abajo a la derecha se montaba sobre el botón
+      // Ruta de la columna de herramientas de 1.0.
+      mapa.current.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left')
       plegarAtribucion(mapa.current)
     })
     return () => {
