@@ -13,16 +13,22 @@ type Props = {
   arriba?: ReactNode
   /** Abajo a la derecha: las herramientas. */
   abajo?: ReactNode
+  /** Superficie para dibujar con el dedo (modo edición), entre el mapa y los controles. */
+  superficie?: ReactNode
+  /** Lo que va pegado abajo en lugar de la Barra de pestañas (la Barra de edición). */
+  pie?: ReactNode
   /** Lo que va encima de todo (modales, selector, recorrido...). */
   children?: ReactNode
 }
 
-export default function PantallaDelMapa({ mapa, arriba, abajo, children }: Props) {
+export default function PantallaDelMapa({ mapa, superficie, arriba, abajo, pie, children }: Props) {
   return (
     <div className={estilos.pantalla}>
       {mapa && <CapaDelMapa>{mapa}</CapaDelMapa>}
+      {superficie}
       <div className={estilos.controles}>{arriba}</div>
       <div className={estilos.area}>{abajo}</div>
+      {pie}
       {children}
     </div>
   )

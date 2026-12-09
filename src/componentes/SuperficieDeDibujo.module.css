@@ -1,0 +1,31 @@
+.superficie {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--pantalla-ancho);
+  height: var(--pantalla-alto);
+  /* Se mueve con la capa del mapa, así que los puntos salen en sus mismas coordenadas. */
+  transform: translate(-50%, var(--mapa-desplazamiento, 0px));
+  cursor: crosshair;
+  /* El dedo dibuja: el navegador no debe desplazar ni hacer zoom. */
+  touch-action: none;
+  user-select: none;
+}
+
+.trazo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.trazo polyline {
+  fill: none;
+  stroke: var(--color-mapa-zona-borrador);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 12 9;
+}

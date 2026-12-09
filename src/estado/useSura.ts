@@ -26,6 +26,15 @@ export type LoteNuevo = typeof loteNuevo
 /** Punto de la finca en el mapa del alta: longitud y latitud. */
 export type Coordenadas = [number, number]
 
+/** Punto sobre el mapa con las coordenadas de la pantalla de diseño (393 × 852), como en Figma. */
+export type Punto = [number, number]
+/** Zona bloqueada: franja pintada con el dedo de un punto a otro. */
+export type Franja = { desde: Punto; hasta: Punto }
+/** Lo que se dibuja en el modo edición (1.2 a 1.4) y todavía no se ha enviado a los collares. */
+export type Borrador = { potrero: Punto[] | null; bloqueos: Franja[]; ruta: Punto[] }
+
+const BORRADOR_VACIO: Borrador = { potrero: null, bloqueos: [], ruta: [] }
+
 type EstadoDeSura = {
   // Datos simulados
   usuario: Usuario
@@ -60,6 +69,17 @@ type EstadoDeSura = {
   /** Vista del mapa de fondo: la finca (por defecto) o el sector que se descarga en Offline. */
   vistaDelMapa: VistaDelMapa
   setVistaDelMapa: (vista: VistaDelMapa) => void
+
+  // Modo edición (1.2 a 1.4)
+  borrador: Borrador
+  /** Estados anteriores del borrador, para Deshacer. */
+  historialDelBorrador: Borrador[]
+  /** Cambia el borrador y guarda el estado anterior para poder deshacerlo. */
+  cambiarBorrador: (cambio: (borrador: Borrador) => Borrador) => void
+  /** Deshacer: quita el último trazo o punto. */
+  deshacer: () => void
+  /** Descartar los cambios: borra la zona, los bloqueos y la ruta sin enviar. */
+  descartarBorrador: () => void
 
   // Alertas
   /** Hay una alerta de fuga abierta: la pestaña Alertas muestra el contador y 2.2. */
@@ -106,6 +126,18 @@ export const useSura = create<EstadoDeSura>()((set) => ({
   setLoteActivo: (loteActivoId) => set({ loteActivoId }),
   vistaDelMapa: 'finca',
   setVistaDelMapa: (vistaDelMapa) => set({ vistaDelMapa }),
+
+  borrador: BORRADOR_VACIO,
+  historialDelBorrador: [],
+  cambiarBorrador: (cambio) =>
+    set((s) => ({ borrador: cambio(s.borrador), historialDelBorrador: [...s.historialDelBorrador, s.borrador] })),
+  deshacer: () =>
+    set((s) =>
+      s.historialDelBorrador.length
+        ? { borrador: s.historialDelBorrador[s.historialDelBorrador.length - 1], historialDelBorrador: s.historialDelBorrador.slice(0, -1) }
+        : {},
+    ),
+  descartarBorrador: () => set({ borrador: BORRADOR_VACIO, historialDelBorrador: [] }),
 
   alertaAbierta: false,
   alertaResuelta: false,

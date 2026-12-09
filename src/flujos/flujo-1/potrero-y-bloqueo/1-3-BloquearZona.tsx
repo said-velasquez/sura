@@ -2,45 +2,44 @@
 // Figma (página App, fila "Flujo 1 - Delimitar el nuevo potrero y bloquear la carretera"):
 //   1.3 Bloquear zona - vacío (100:531)
 //   1.3 Bloquear zona - carretera bloqueada (100:607)
-import PantallaVacia, { useEstadoDePantalla } from '../../../app/PantallaVacia'
-import type { BotonDeNavegacion } from '../../../app/PantallaVacia'
+// Paso opcional: se pinta con el dedo la zona peligrosa (por ejemplo la carretera) y queda bloqueada
+// con rayado rojo, en borrador. Se pueden pintar varias. Sin potrero no se puede llegar aquí.
+import { useState } from 'react'
+import { Navigate, useNavigate } from 'react-router'
+import SuperficieDeDibujo from '../../../componentes/SuperficieDeDibujo'
+import { useSura, type Punto } from '../../../estado/useSura'
+import ModoEdicion from './ModoEdicion'
+import { longitud } from './trazo'
 
-const estados = ['vacio', 'carretera-bloqueada'] as const
-type Estado = (typeof estados)[number]
-
-const nombreDelEstado: Record<Estado, string> = {
-  vacio: 'Bloquear zona - vacío',
-  'carretera-bloqueada': 'Bloquear zona - carretera bloqueada',
-}
-
-const cancelar: BotonDeNavegacion = { texto: 'Cancelar', tipo: 'Texto', a: '/editar/descartar' }
-
-const botonesDelEstado: Record<Estado, BotonDeNavegacion[]> = {
-  vacio: [
-    { texto: '1.3 Bloquear zona - carretera bloqueada', a: '/editar/bloquear-zona?estado=carretera-bloqueada' },
-    { texto: 'Saltar este paso', tipo: 'Secundario', a: '/editar/ruta' },
-    cancelar,
-  ],
-  'carretera-bloqueada': [
-    { texto: 'Siguiente: marcar el camino', a: '/editar/ruta' },
-    {
-      texto: '1.2 Polígono - trazado, con la carretera bloqueada',
-      tipo: 'Secundario',
-      a: '/editar/poligono?estado=trazado-con-la-carretera-bloqueada',
-    },
-    cancelar,
-  ],
-}
+/** Largo mínimo de la franja pintada, en px de la pantalla de diseño. */
+const LARGO_MINIMO = 32
 
 export default function BloquearZona() {
-  const estado = useEstadoDePantalla(estados)
+  const navegar = useNavigate()
+  const hayPotrero = useSura((s) => s.borrador.potrero !== null)
+  const hayBloqueos = useSura((s) => s.borrador.bloqueos.length > 0)
+  const cambiarBorrador = useSura((s) => s.cambiarBorrador)
+
+  // Solo se comprueba al entrar: al descartar, el borrador se vacía mientras se vuelve a 1.0.
+  const [sinPotreroAlEntrar] = useState(!hayPotrero)
+  if (sinPotreroAlEntrar) return <Navigate to="/editar/poligono" replace />
+
+  const terminarFranja = ([desde, hasta]: Punto[]) => {
+    if (longitud([desde, hasta]) < LARGO_MINIMO) return
+    cambiarBorrador((b) => ({ ...b, bloqueos: [...b.bloqueos, { desde, hasta }] }))
+  }
+  const aLaRuta = () => navegar('/editar/ruta', { replace: true })
+
   return (
-    <PantallaVacia
-      numero="1.3"
-      nombre="Bloquear zona"
-      estado={nombreDelEstado[estado]}
-      sobreElMapa
-      botones={botonesDelEstado[estado]}
+    <ModoEdicion
+      paso={2}
+      herramienta="bloquear"
+      superficie={<SuperficieDeDibujo modo="franja" onTerminar={terminarFranja} />}
+      botonDelPaso={
+        hayBloqueos
+          ? { texto: 'Siguiente: marcar el camino', onClick: aLaRuta }
+          : { texto: 'Saltar este paso', tipo: 'Secundario', onClick: aLaRuta }
+      }
     />
   )
 }

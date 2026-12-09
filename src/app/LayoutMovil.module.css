@@ -18,9 +18,15 @@
   box-shadow: var(--sombra-modal);
 }
 
-/* Con Barra de pestañas, la atribución del mapa sube por encima de ella. */
+/* Con Barra de pestañas o Barra de edición, la atribución del mapa sube por encima de ella. */
 .movil:has(nav[aria-label="Secciones"]) {
   --mapa-atribucion-abajo: var(--barra-de-pestanas-alto);
+}
+
+/* En el modo edición el mapa (y lo que se dibuja encima) sube; la atribución sigue sobre la barra. */
+.movil:has([data-barra-de-edicion]) {
+  --mapa-desplazamiento: var(--mapa-desplazamiento-edicion);
+  --mapa-atribucion-abajo: calc(var(--barra-de-pestanas-alto) + var(--mapa-desplazamiento-edicion));
 }
 
 .pantallas {

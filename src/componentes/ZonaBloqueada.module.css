@@ -1,0 +1,48 @@
+.franja {
+  position: absolute;
+  height: var(--espacio-32);
+  transform-origin: 0 50%;
+}
+
+.dibujo {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.relleno {
+  fill: var(--color-mapa-zona-bloqueada);
+  fill-opacity: 0.45;
+}
+
+.raya {
+  fill: var(--color-mapa-zona-borrador);
+}
+
+.borde {
+  fill: none;
+  stroke: var(--color-mapa-zona-borrador);
+  stroke-width: 1.5;
+  stroke-dasharray: 8 6;
+}
+
+.activa .relleno {
+  fill-opacity: 0.65;
+}
+
+.activa .borde {
+  stroke: var(--color-mapa-zona-bloqueada);
+  stroke-dasharray: none;
+}
+
+.etiqueta {
+  position: absolute;
+  top: var(--espacio-4);
+  left: var(--espacio-12);
+  padding: var(--espacio-2) var(--espacio-8);
+  border-radius: var(--radio-sm);
+  background: var(--color-fondo-superficie);
+  color: var(--color-texto-principal);
+  font: var(--texto-etiqueta-medium);
+  white-space: nowrap;
+}

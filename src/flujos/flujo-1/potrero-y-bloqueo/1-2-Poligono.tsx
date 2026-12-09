@@ -3,47 +3,49 @@
 //   1.2 Polígono - vacío (100:270)
 //   1.2 Polígono - trazado (100:350)
 //   1.2 Polígono - trazado, con la carretera bloqueada (117:3209)
-import PantallaVacia, { useEstadoDePantalla } from '../../../app/PantallaVacia'
-import type { BotonDeNavegacion } from '../../../app/PantallaVacia'
+// Se traza con el dedo el contorno del potrero; al soltar, la app cierra el trazo y lo muestra como
+// borrador (verde con borde discontinuo) y se activan Bloquear zona y Ruta. Si los bordes se cruzan
+// o la zona es demasiado pequeña, se abre 1.2.1 Trazo no válido. Un trazo nuevo sustituye al anterior.
+import { useNavigate } from 'react-router'
+import SuperficieDeDibujo from '../../../componentes/SuperficieDeDibujo'
+import { useSura, type Punto } from '../../../estado/useSura'
+import ModoEdicion from './ModoEdicion'
+import TrazoNoValido from './1-2-1-TrazoNoValido'
+import { cerrarTrazo, longitud, LONGITUD_DE_TOQUE } from './trazo'
 
-const estados = ['vacio', 'trazado', 'trazado-con-la-carretera-bloqueada'] as const
-type Estado = (typeof estados)[number]
-
-const nombreDelEstado: Record<Estado, string> = {
-  vacio: 'Polígono - vacío',
-  trazado: 'Polígono - trazado',
-  'trazado-con-la-carretera-bloqueada': 'Polígono - trazado, con la carretera bloqueada',
+type Props = {
+  /** 1.2.1: el modal de trazo no válido, abierto. */
+  trazoNoValido?: boolean
+  /** Modal "¿Descartar los cambios?" abierto al entrar. */
+  descartando?: boolean
 }
 
-const cancelar: BotonDeNavegacion = { texto: 'Cancelar', tipo: 'Texto', a: '/editar/descartar' }
+export default function Poligono({ trazoNoValido = false, descartando = false }: Props) {
+  const navegar = useNavigate()
+  const hayPotrero = useSura((s) => s.borrador.potrero !== null)
+  const cambiarBorrador = useSura((s) => s.cambiarBorrador)
 
-const botonesDelEstado: Record<Estado, BotonDeNavegacion[]> = {
-  vacio: [
-    { texto: '1.2 Polígono - trazado', a: '/editar/poligono?estado=trazado' },
-    { texto: '1.2.1 Modal: Trazo no válido', tipo: 'Secundario', a: '/editar/trazo-no-valido' },
-    cancelar,
-  ],
-  trazado: [
-    { texto: 'Siguiente: zonas peligrosas', a: '/editar/bloquear-zona' },
-    { texto: '1.4 Ruta por puntos - sin puntos', tipo: 'Secundario', a: '/editar/ruta' },
-    cancelar,
-  ],
-  'trazado-con-la-carretera-bloqueada': [
-    { texto: 'Siguiente: zonas peligrosas', a: '/editar/bloquear-zona?estado=carretera-bloqueada' },
-    { texto: '1.4 Ruta por puntos - sin puntos', tipo: 'Secundario', a: '/editar/ruta' },
-    cancelar,
-  ],
-}
+  const terminarTrazo = (trazo: Punto[]) => {
+    if (longitud(trazo) < LONGITUD_DE_TOQUE) return
+    const potrero = cerrarTrazo(trazo)
+    if (!potrero) {
+      navegar('/editar/trazo-no-valido', { replace: true })
+      return
+    }
+    cambiarBorrador((b) => ({ ...b, potrero }))
+  }
 
-export default function Poligono() {
-  const estado = useEstadoDePantalla(estados)
   return (
-    <PantallaVacia
-      numero="1.2"
-      nombre="Polígono"
-      estado={nombreDelEstado[estado]}
-      sobreElMapa
-      botones={botonesDelEstado[estado]}
-    />
+    <ModoEdicion
+      paso={1}
+      herramienta="poligono"
+      descartando={descartando}
+      superficie={!trazoNoValido && <SuperficieDeDibujo modo="contorno" onTerminar={terminarTrazo} />}
+      botonDelPaso={
+        hayPotrero ? { texto: 'Siguiente: zonas peligrosas', onClick: () => navegar('/editar/bloquear-zona', { replace: true }) } : undefined
+      }
+    >
+      {trazoNoValido && <TrazoNoValido onReintentar={() => navegar('/editar/poligono', { replace: true })} />}
+    </ModoEdicion>
   )
 }

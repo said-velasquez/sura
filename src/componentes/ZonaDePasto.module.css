@@ -1,0 +1,53 @@
+.zona {
+  position: absolute;
+  inset: 0;
+  --zona-color: var(--color-mapa-zona-activa);
+  --zona-contorno: var(--color-mapa-zona-borrador);
+  --zona-opacidad: 0.3;
+}
+
+.dibujo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.relleno {
+  fill: var(--zona-color);
+  fill-opacity: var(--zona-opacidad);
+}
+
+.contorno {
+  fill: none;
+  stroke: var(--zona-contorno);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-dasharray: 12 9;
+}
+
+.activa {
+  --zona-contorno: var(--color-mapa-zona-activa);
+  --zona-opacidad: 0.35;
+}
+
+.activa .contorno {
+  stroke-dasharray: none;
+}
+
+.pendiente {
+  --zona-color: var(--color-estado-aviso);
+  --zona-contorno: var(--color-estado-aviso);
+}
+
+.etiqueta {
+  position: absolute;
+  padding: var(--espacio-2) var(--espacio-8);
+  border-radius: var(--radio-sm);
+  background: var(--color-fondo-superficie);
+  color: var(--color-texto-principal);
+  font: var(--texto-etiqueta-medium);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}

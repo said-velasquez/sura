@@ -1,15 +1,17 @@
 // 1.2.1 Modal: Trazo no válido - SCRUM-86
 // Figma (página App, fila "Flujo 1 - Delimitar el nuevo potrero y bloquear la carretera"):
 //   1.2.1 Modal: Trazo no válido (100:435)
-import PantallaVacia from '../../../app/PantallaVacia'
+// Sale al soltar un trazo con los bordes cruzados o demasiado pequeño. "Reintentar" vuelve a 1.2
+// sin el trazo.
+import Modal from '../../../componentes/Modal'
 
-export default function TrazoNoValido() {
+export default function TrazoNoValido({ onReintentar }: { onReintentar: () => void }) {
   return (
-    <PantallaVacia
-      numero="1.2.1"
-      nombre="Modal: Trazo no válido"
-      sobreElMapa
-      botones={[{ texto: 'Reintentar', a: '/editar/poligono' }]}
+    <Modal
+      tipo="Aviso"
+      titulo="Trazo no válido"
+      texto="Los bordes se cruzan o la zona es demasiado pequeña. Vuelve a dibujarla."
+      accionPrincipal={{ texto: 'Reintentar', onClick: onReintentar }}
     />
   )
 }

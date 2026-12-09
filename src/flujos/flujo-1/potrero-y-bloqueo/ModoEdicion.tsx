@@ -1,0 +1,102 @@
+// Plantilla del modo edición (1.2 Polígono, 1.3 Bloquear zona y 1.4 Ruta por puntos), igual que en
+// Figma: el mapa con los líderes y lo dibujado, la Cabecera de paso arriba, las tres herramientas
+// abajo a la derecha con el botón del paso encima de la Barra de edición, que sustituye a la Barra
+// de pestañas. Cancelar abre "¿Descartar los cambios?".
+import { useState, type ReactNode } from 'react'
+import { useNavigate } from 'react-router'
+import Boton, { type TipoDeBoton } from '../../../componentes/Boton'
+import BarraDeEdicion from '../../../componentes/BarraDeEdicion'
+import BotonDeHerramienta from '../../../componentes/BotonDeHerramienta'
+import CabeceraDePaso, { type PasoDeEdicion } from '../../../componentes/CabeceraDePaso'
+import { IconoBloquearZona, IconoPoligono, IconoRuta } from '../../../componentes/iconos'
+import PantallaDelMapa, { ColumnaDeBotones } from '../../../componentes/PantallaDelMapa'
+import RebanoEnElMapa from '../../../componentes/RebanoEnElMapa'
+import ZonaBloqueada from '../../../componentes/ZonaBloqueada'
+import ZonaDePasto from '../../../componentes/ZonaDePasto'
+import { useLoteActivo, useSura } from '../../../estado/useSura'
+import DescartarCambios from './DescartarCambios'
+import estilos from './ModoEdicion.module.css'
+
+type Herramienta = 'poligono' | 'bloquear' | 'ruta'
+
+type Props = {
+  paso: PasoDeEdicion
+  herramienta: Herramienta
+  /** Superficie para dibujar (la del paso). */
+  superficie?: ReactNode
+  /** Lo que se dibuja encima del borrador (la ruta en 1.4). */
+  encima?: ReactNode
+  /** Botón del paso, encima de la Barra de edición. */
+  botonDelPaso?: { texto: string; tipo?: TipoDeBoton; onClick: () => void }
+  /** Abre "¿Descartar los cambios?" al entrar (ruta /editar/descartar). */
+  descartando?: boolean
+  /** Modales del paso (Trazo no válido, Sincronizando...). */
+  children?: ReactNode
+}
+
+const rutaDe: Record<Herramienta, string> = {
+  poligono: '/editar/poligono',
+  bloquear: '/editar/bloquear-zona',
+  ruta: '/editar/ruta',
+}
+
+export default function ModoEdicion({ paso, herramienta, superficie, encima, botonDelPaso, descartando = false, children }: Props) {
+  const navegar = useNavigate()
+  const lote = useLoteActivo()
+  const borrador = useSura((s) => s.borrador)
+  const puedeDeshacer = useSura((s) => s.historialDelBorrador.length > 0)
+  const deshacer = useSura((s) => s.deshacer)
+  const descartarBorrador = useSura((s) => s.descartarBorrador)
+  const [confirmando, setConfirmando] = useState(descartando)
+
+  // Bloquear zona y Ruta se activan cuando hay potrero.
+  const estadoDe = (h: Herramienta) =>
+    h === herramienta ? 'Activo' : h !== 'poligono' && !borrador.potrero ? 'Desactivado' : 'Por defecto'
+  const ir = (h: Herramienta) => navegar(rutaDe[h], { replace: true })
+
+  return (
+    <PantallaDelMapa
+      mapa={
+        <>
+          {borrador.potrero && <ZonaDePasto puntos={borrador.potrero} />}
+          {borrador.bloqueos.map((b, i) => (
+            <ZonaBloqueada key={i} desde={b.desde} hasta={b.hasta} />
+          ))}
+          <RebanoEnElMapa soloLideres lideres={lote.lideres} />
+          {encima}
+        </>
+      }
+      superficie={superficie}
+      arriba={<CabeceraDePaso paso={paso} />}
+      abajo={
+        <>
+          <ColumnaDeBotones separacion={12}>
+            <BotonDeHerramienta icono={<IconoPoligono />} etiqueta="Polígono" estado={estadoDe('poligono')} onClick={() => ir('poligono')} />
+            <BotonDeHerramienta icono={<IconoBloquearZona />} etiqueta="Bloquear zona" estado={estadoDe('bloquear')} onClick={() => ir('bloquear')} />
+            <BotonDeHerramienta icono={<IconoRuta />} etiqueta="Ruta" estado={estadoDe('ruta')} onClick={() => ir('ruta')} />
+          </ColumnaDeBotones>
+          {botonDelPaso && (
+            <div className={estilos.botonDelPaso}>
+              <Boton anchoCompleto tipo={botonDelPaso.tipo} texto={botonDelPaso.texto} onClick={botonDelPaso.onClick} />
+            </div>
+          )}
+        </>
+      }
+      pie={<BarraDeEdicion puedeDeshacer={puedeDeshacer} onDeshacer={deshacer} onCancelar={() => setConfirmando(true)} />}
+    >
+      {children}
+      {confirmando && (
+        <DescartarCambios
+          onDescartar={() => {
+            navegar('/mapa', { replace: true })
+            descartarBorrador()
+          }}
+          onSeguir={() => {
+            setConfirmando(false)
+            if (descartando) navegar('/editar/poligono', { replace: true })
+          }}
+        />
+      )}
+    </PantallaDelMapa>
+  )
+}

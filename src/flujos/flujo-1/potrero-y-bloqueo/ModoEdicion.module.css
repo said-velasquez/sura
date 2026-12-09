@@ -1,0 +1,4 @@
+/* El botón del paso ocupa todo el ancho del área del mapa, debajo de las herramientas. */
+.botonDelPaso {
+  align-self: stretch;
+}

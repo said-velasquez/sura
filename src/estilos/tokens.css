@@ -221,6 +221,8 @@
   --punto-finca-tamano: 40px;
   --punto-finca-borde: 3px;
   --controles-superiores-alto: 120px;
+  /* En el modo edición (1.2 a 1.4) el mapa sube 48 px, como en Figma. */
+  --mapa-desplazamiento-edicion: -48px;
   --paso-recorrido-ancho: 288px;
   --marcador-lider-tamano: 36px;
   --marcador-lider-corona-ancho: 20px;

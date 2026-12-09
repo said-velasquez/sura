@@ -1,18 +1,23 @@
 // Modal: ¿Descartar los cambios? - SCRUM-86
 // Figma (página App, fila "Flujo 1 - Delimitar el nuevo potrero y bloquear la carretera"):
 //   Modal: ¿Descartar los cambios? (100:705)
-// Se abre con Cancelar en el modo edición (1.2, 1.3 y 1.4).
-import PantallaVacia from '../../../app/PantallaVacia'
+// Se abre con Cancelar en la Barra de edición. Descartar borra la zona, los bloqueos y la ruta sin
+// enviar y vuelve a 1.0; "Seguir editando" cierra el modal.
+import Modal from '../../../componentes/Modal'
 
-export default function DescartarCambios() {
+type Props = {
+  onDescartar: () => void
+  onSeguir: () => void
+}
+
+export default function DescartarCambios({ onDescartar, onSeguir }: Props) {
   return (
-    <PantallaVacia
-      nombre="Modal: ¿Descartar los cambios?"
-      sobreElMapa
-      botones={[
-        { texto: 'Descartar', tipo: 'Peligro', a: '/mapa' },
-        { texto: 'Seguir editando', tipo: 'Texto', atras: true },
-      ]}
+    <Modal
+      tipo="Confirmación"
+      titulo="¿Descartar los cambios?"
+      texto="Se borrarán la zona, los bloqueos y la ruta que todavía no has enviado."
+      accionPrincipal={{ texto: 'Descartar', onClick: onDescartar }}
+      accionSecundaria={{ texto: 'Seguir editando', onClick: onSeguir }}
     />
   )
 }

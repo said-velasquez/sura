@@ -4,7 +4,8 @@
   left: 50%;
   width: var(--pantalla-ancho);
   height: var(--pantalla-alto);
-  transform: translateX(-50%);
+  transform: translate(-50%, var(--mapa-desplazamiento, 0px));
+  transition: transform var(--movimiento-pantalla) var(--movimiento-curva);
   pointer-events: none;
 }
 

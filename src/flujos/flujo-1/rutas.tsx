@@ -21,9 +21,7 @@ import MapaInicio from './potrero-y-bloqueo/1-0-MapaInicio'
 import SelectorDeLote from './potrero-y-bloqueo/SelectorDeLote'
 import VerSoloLideres from './potrero-y-bloqueo/1-1-VerSoloLideres'
 import Poligono from './potrero-y-bloqueo/1-2-Poligono'
-import TrazoNoValido from './potrero-y-bloqueo/1-2-1-TrazoNoValido'
 import BloquearZona from './potrero-y-bloqueo/1-3-BloquearZona'
-import DescartarCambios from './potrero-y-bloqueo/DescartarCambios'
 
 import RutaPorPuntos from './ruta-y-envio/1-4-RutaPorPuntos'
 import Sincronizando from './ruta-y-envio/1-4-1-Sincronizando'
@@ -58,9 +56,9 @@ export const rutasFlujo1SinPestanas: RouteObject[] = [
   { path: 'alta/numero-de-serie', element: <NumeroDeSerie /> },
   { path: 'todo-listo', element: <TodoListo /> },
   { path: 'editar/poligono', element: <Poligono /> },
-  { path: 'editar/trazo-no-valido', element: <TrazoNoValido /> },
+  { path: 'editar/trazo-no-valido', element: <Poligono trazoNoValido /> },
   { path: 'editar/bloquear-zona', element: <BloquearZona /> },
-  { path: 'editar/descartar', element: <DescartarCambios /> },
+  { path: 'editar/descartar', element: <Poligono descartando /> },
   { path: 'editar/ruta', element: <RutaPorPuntos /> },
   { path: 'editar/sincronizando', element: <Sincronizando /> },
   { path: 'editar/sincronizacion-completada', element: <SincronizacionCompletada /> },
