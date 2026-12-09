@@ -2,3 +2,16 @@
 .botonDelPaso {
   align-self: stretch;
 }
+
+/* Cabecera de paso y, debajo, el aviso en línea a todo el ancho (separación 12). */
+.arriba {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-12);
+  align-items: flex-start;
+}
+
+.arriba > :not(:first-child) {
+  align-self: stretch;
+}

@@ -33,6 +33,11 @@ export type Franja = { desde: Punto; hasta: Punto }
 /** Lo que se dibuja en el modo edición (1.2 a 1.4) y todavía no se ha enviado a los collares. */
 export type Borrador = { potrero: Punto[] | null; bloqueos: Franja[]; ruta: Punto[] }
 
+/** Activa: los collares tienen la ruta. Pendiente de envío: guardada en el móvil sin cobertura. */
+export type EstadoDeEnvio = 'Activa' | 'Pendiente de envío'
+/** Zonas que ya se han enviado (o que esperan cobertura para enviarse). */
+export type ZonasEnviadas = Borrador & { estado: EstadoDeEnvio }
+
 const BORRADOR_VACIO: Borrador = { potrero: null, bloqueos: [], ruta: [] }
 
 type EstadoDeSura = {
@@ -80,6 +85,12 @@ type EstadoDeSura = {
   deshacer: () => void
   /** Descartar los cambios: borra la zona, los bloqueos y la ruta sin enviar. */
   descartarBorrador: () => void
+  /** Zonas enviadas que se ven en 1.0 (null hasta el primer envío). */
+  zonasEnviadas: ZonasEnviadas | null
+  /** Termina el envío: el borrador pasa a zonas activas o pendientes de envío. */
+  enviarBorrador: (estado: EstadoDeEnvio) => void
+  /** Al recuperar la cobertura, las zonas pendientes se envían. */
+  confirmarEnvioPendiente: () => void
 
   // Alertas
   /** Hay una alerta de fuga abierta: la pestaña Alertas muestra el contador y 2.2. */
@@ -138,6 +149,11 @@ export const useSura = create<EstadoDeSura>()((set) => ({
         : {},
     ),
   descartarBorrador: () => set({ borrador: BORRADOR_VACIO, historialDelBorrador: [] }),
+  zonasEnviadas: null,
+  enviarBorrador: (estado) =>
+    set((s) => ({ zonasEnviadas: { ...s.borrador, estado }, borrador: BORRADOR_VACIO, historialDelBorrador: [] })),
+  confirmarEnvioPendiente: () =>
+    set((s) => (s.zonasEnviadas?.estado === 'Pendiente de envío' ? { zonasEnviadas: { ...s.zonasEnviadas, estado: 'Activa' } } : {})),
 
   alertaAbierta: false,
   alertaResuelta: false,

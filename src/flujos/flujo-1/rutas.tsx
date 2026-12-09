@@ -24,9 +24,6 @@ import Poligono from './potrero-y-bloqueo/1-2-Poligono'
 import BloquearZona from './potrero-y-bloqueo/1-3-BloquearZona'
 
 import RutaPorPuntos from './ruta-y-envio/1-4-RutaPorPuntos'
-import Sincronizando from './ruta-y-envio/1-4-1-Sincronizando'
-import SincronizacionCompletada from './ruta-y-envio/1-4-2-SincronizacionCompletada'
-import SinConexion from './ruta-y-envio/1-4-3-SinConexion'
 
 import ListaDeLotes from './rebano/3-0-ListaDeLotes'
 import DetalleDeLote from './rebano/3-1-DetalleDeLote'
@@ -60,9 +57,9 @@ export const rutasFlujo1SinPestanas: RouteObject[] = [
   { path: 'editar/bloquear-zona', element: <BloquearZona /> },
   { path: 'editar/descartar', element: <Poligono descartando /> },
   { path: 'editar/ruta', element: <RutaPorPuntos /> },
-  { path: 'editar/sincronizando', element: <Sincronizando /> },
-  { path: 'editar/sincronizacion-completada', element: <SincronizacionCompletada /> },
-  { path: 'editar/sin-conexion', element: <SinConexion /> },
+  { path: 'editar/sincronizando', element: <RutaPorPuntos modal="sincronizando" /> },
+  { path: 'editar/sincronizacion-completada', element: <RutaPorPuntos modal="completada" /> },
+  { path: 'editar/sin-conexion', element: <RutaPorPuntos modal="sin-conexion" /> },
   { path: 'rebano/nuevo-lote', element: <NuevoLote /> },
   { path: 'rebano/nuevo-lote/collares', element: <BuscandoCollares /> },
   { path: 'rebano/nuevo-lote/collares-encontrados', element: <CollaresEncontradosLote /> },

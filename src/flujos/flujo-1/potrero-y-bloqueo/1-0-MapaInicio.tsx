@@ -2,6 +2,8 @@
 // Figma (página App), un solo frame que cambia según el estado:
 //   1.0 Mapa - Inicio (100:3) - fila "Flujo 1 - Delimitar el nuevo potrero y bloquear la carretera"
 //   1.1 Ver solo líderes (100:173), con soloLideres (ver 1-1-VerSoloLideres.tsx)
+//   1.0 Mapa con las zonas activas (101:1412) y con las zonas pendientes de envío (101:1563),
+//   fila "Flujo 1 - Enviar la ruta a los collares de los líderes"
 // El chip del lote abre el selector, Solo líderes cambia entre 1.0 y 1.1, "?" abre el recorrido y
 // Polígono empieza el modo edición (1.2). Bloquear zona y Ruta se activan al dibujar el potrero.
 import type { ReactNode } from 'react'
@@ -9,11 +11,13 @@ import { useNavigate } from 'react-router'
 import { CircleQuestionMark } from 'lucide-react'
 import BotonDeHerramienta from '../../../componentes/BotonDeHerramienta'
 import BotonSoloLideres from '../../../componentes/BotonSoloLideres'
-import CabeceraDelMapa from '../../../componentes/CabeceraDelMapa'
+import CabeceraDelMapa, { type EstadoDeCabecera } from '../../../componentes/CabeceraDelMapa'
 import { IconoBloquearZona, IconoPoligono, IconoRuta } from '../../../componentes/iconos'
 import PantallaDelMapa, { ColumnaDeBotones, ParaElRecorrido } from '../../../componentes/PantallaDelMapa'
 import RebanoEnElMapa from '../../../componentes/RebanoEnElMapa'
-import { useLoteActivo } from '../../../estado/useSura'
+import ZonaBloqueada from '../../../componentes/ZonaBloqueada'
+import ZonaDePasto from '../../../componentes/ZonaDePasto'
+import { useLoteActivo, useSura } from '../../../estado/useSura'
 
 type Props = {
   /** 1.1: solo se ven los líderes y el Botón Solo líderes va encendido. */
@@ -25,16 +29,34 @@ type Props = {
 export default function MapaInicio({ soloLideres = false, children }: Props) {
   const navegar = useNavigate()
   const lote = useLoteActivo()
+  const zonas = useSura((s) => s.zonasEnviadas)
+  // Sin zonas enviadas, el chip dice cuántos líderes tienen el collar conectado.
+  const estado: EstadoDeCabecera = zonas ? (zonas.estado === 'Activa' ? 'Zonas activas' : 'Pendiente de envío') : 'Normal'
 
   return (
     <PantallaDelMapa
-      mapa={<RebanoEnElMapa soloLideres={soloLideres} lideres={lote.lideres} />}
+      mapa={
+        <>
+          {zonas?.potrero && <ZonaDePasto puntos={zonas.potrero} estado={zonas.estado} />}
+          {zonas?.bloqueos.map((b, i) => (
+            <ZonaBloqueada
+              key={i}
+              desde={b.desde}
+              hasta={b.hasta}
+              estado={zonas.estado === 'Activa' ? 'Activa' : 'Borrador'}
+              etiqueta="Carretera bloqueada"
+            />
+          ))}
+          <RebanoEnElMapa soloLideres={soloLideres} lideres={lote.lideres} />
+        </>
+      }
       arriba={
         <>
           <ParaElRecorrido foco="lote">
             <CabeceraDelMapa
+              estado={estado}
               lote={lote.nombre}
-              resumen={`${lote.lideres}/${lote.lideres} líderes`}
+              resumen={estado === 'Normal' ? `${lote.lideres}/${lote.lideres} líderes` : undefined}
               onAbrirSelector={() => navegar(soloLideres ? '/mapa/solo-lideres/selector-de-lote' : '/mapa/selector-de-lote')}
             />
           </ParaElRecorrido>

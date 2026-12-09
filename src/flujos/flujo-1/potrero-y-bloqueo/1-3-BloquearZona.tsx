@@ -34,6 +34,7 @@ export default function BloquearZona() {
     <ModoEdicion
       paso={2}
       herramienta="bloquear"
+      etiquetaDeBloqueo="Zona bloqueada: borrador"
       superficie={<SuperficieDeDibujo modo="franja" onTerminar={terminarFranja} />}
       botonDelPaso={
         hayBloqueos

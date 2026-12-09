@@ -1,0 +1,13 @@
+.punto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--espacio-32);
+  height: var(--espacio-32);
+  border: var(--punto-finca-borde) solid var(--color-mapa-seguidor);
+  border-radius: var(--radio-total);
+  background: var(--color-accion-principal);
+  color: var(--color-texto-invertido);
+  font: var(--texto-cifra-normal);
+  transform: translate(-50%, -50%);
+}

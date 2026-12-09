@@ -1,0 +1,24 @@
+.tramos {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tramos polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.base {
+  stroke: var(--color-mapa-seguidor);
+  stroke-width: 7;
+}
+
+.trazo {
+  stroke: var(--color-mapa-ruta);
+  stroke-width: 3;
+  stroke-dasharray: 1 8;
+}

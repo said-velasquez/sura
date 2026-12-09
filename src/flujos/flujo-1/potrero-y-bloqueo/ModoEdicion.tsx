@@ -26,6 +26,10 @@ type Props = {
   superficie?: ReactNode
   /** Lo que se dibuja encima del borrador (la ruta en 1.4). */
   encima?: ReactNode
+  /** Aviso en línea debajo de la Cabecera de paso (1.4 con la ruta a medias). */
+  aviso?: ReactNode
+  /** Etiqueta de las zonas bloqueadas en este paso (en Figma, 1.3 dice "Zona bloqueada: borrador"). */
+  etiquetaDeBloqueo?: string
   /** Botón del paso, encima de la Barra de edición. */
   botonDelPaso?: { texto: string; tipo?: TipoDeBoton; onClick: () => void }
   /** Abre "¿Descartar los cambios?" al entrar (ruta /editar/descartar). */
@@ -40,7 +44,17 @@ const rutaDe: Record<Herramienta, string> = {
   ruta: '/editar/ruta',
 }
 
-export default function ModoEdicion({ paso, herramienta, superficie, encima, botonDelPaso, descartando = false, children }: Props) {
+export default function ModoEdicion({
+  paso,
+  herramienta,
+  superficie,
+  encima,
+  aviso,
+  etiquetaDeBloqueo = 'Carretera bloqueada',
+  botonDelPaso,
+  descartando = false,
+  children,
+}: Props) {
   const navegar = useNavigate()
   const lote = useLoteActivo()
   const borrador = useSura((s) => s.borrador)
@@ -60,14 +74,19 @@ export default function ModoEdicion({ paso, herramienta, superficie, encima, bot
         <>
           {borrador.potrero && <ZonaDePasto puntos={borrador.potrero} />}
           {borrador.bloqueos.map((b, i) => (
-            <ZonaBloqueada key={i} desde={b.desde} hasta={b.hasta} />
+            <ZonaBloqueada key={i} desde={b.desde} hasta={b.hasta} etiqueta={etiquetaDeBloqueo} />
           ))}
           <RebanoEnElMapa soloLideres lideres={lote.lideres} />
           {encima}
         </>
       }
       superficie={superficie}
-      arriba={<CabeceraDePaso paso={paso} />}
+      arriba={
+        <div className={estilos.arriba}>
+          <CabeceraDePaso paso={paso} />
+          {aviso}
+        </div>
+      }
       abajo={
         <>
           <ColumnaDeBotones separacion={12}>
