@@ -74,6 +74,24 @@
   overflow: hidden;
 }
 
+/* "Área del mapa" y, abajo a la izquierda, la atribución de Esri justo encima del panel. */
+.zonaDelMapa {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.atribucion {
+  position: absolute;
+  bottom: var(--espacio-12);
+  left: var(--tamano-margen-pantalla);
+  display: flex;
+  max-width: calc(100% - 2 * var(--tamano-margen-pantalla));
+  pointer-events: none;
+}
+
 .areaDelMapa {
   flex: 1;
   min-height: 0;

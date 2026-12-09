@@ -62,7 +62,7 @@ export default function PinUltimaPosicion() {
           detalle={`El pin marca la última señal del ${alerta.animal.toLowerCase()}. La corona es su líder, ${alerta.lider}.`}
         />
       }
-      abajo={
+      acciones={
         <div className={estilos.acciones} data-pin-de-ultima-posicion>
           <Boton tipo="Secundario" texto="Volver" onClick={volver} />
           <Boton

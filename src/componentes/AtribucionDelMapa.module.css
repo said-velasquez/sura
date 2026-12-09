@@ -1,0 +1,17 @@
+.atribucion {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: var(--espacio-2) var(--espacio-8);
+  border-radius: var(--radio-sm);
+  background: color-mix(in srgb, var(--color-fondo-superficie) var(--atribucion-opacidad-fondo), transparent);
+  color: var(--color-texto-principal);
+  font: var(--texto-leyenda-regular);
+  pointer-events: none;
+}
+
+.linea {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

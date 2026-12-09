@@ -40,10 +40,40 @@
   pointer-events: none;
 }
 
+/* Fila de abajo: la atribución a la izquierda y las herramientas a la derecha, alineadas abajo. */
+.fila {
+  display: flex;
+  gap: var(--espacio-12);
+  align-items: flex-end;
+  justify-content: flex-end;
+  align-self: stretch;
+  min-width: 0;
+}
+
+/* Debajo de la fila, a todo el ancho. */
+.acciones {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
 /* Las zonas vacías de los controles dejan pasar el dedo al mapa (para dibujar en modo edición). */
 .controles > *,
-.area > * {
+.fila > *,
+.acciones > * {
   pointer-events: auto;
+}
+
+/* La fila ocupa todo el ancho: su hueco tampoco recibe el dedo. */
+.fila,
+.acciones {
+  pointer-events: none;
+}
+
+/* La atribución va a la izquierda y nunca recibe el dedo (va encima de lo que se dibuja). */
+.fila > [data-atribucion-del-mapa] {
+  margin-right: auto;
+  pointer-events: none;
 }
 
 .columna {

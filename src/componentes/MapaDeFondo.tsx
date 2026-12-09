@@ -13,6 +13,11 @@ import estilos from './MapaDeFondo.module.css'
 const IMAGEN_FIJA = '/mapa/fondo-mapa.png'
 const CLAVE_ARCGIS = import.meta.env.VITE_ARCGIS_KEY
 
+/** El fondo es el satélite de Esri (hay clave); si no, es la imagen fija. */
+export const HAY_MAPA_DE_SATELITE = Boolean(CLAVE_ARCGIS)
+/** Fuentes de las teselas de Esri World Imagery, que se citan en la atribución del mapa. */
+export const FUENTES_DE_ESRI = 'Esri, Maxar, Earthstar Geographics'
+
 export type VistaDelMapa = keyof typeof vistas
 
 /** Estilo de MapLibre con las teselas de satélite de Esri. */
@@ -26,7 +31,7 @@ export function estiloDeSatelite(clave: string) {
           `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${clave}`,
         ],
         tileSize: 256,
-        attribution: 'Esri, Maxar, Earthstar Geographics',
+        attribution: FUENTES_DE_ESRI,
       },
     },
     layers: [{ id: 'satelite', type: 'raster' as const, source: 'esri' }],
@@ -67,13 +72,11 @@ function MapaDeSatelite({ clave }: { clave: string }) {
         center: inicial.centro as [number, number],
         zoom: inicial.zoom,
         interactive: false,
+        // La atribución es texto fijo en las pantallas (AtribucionDelMapa), no el control plegable de
+        // MapLibre: el mapa va debajo de las pantallas y su "i" no se podía tocar.
         attributionControl: false,
         style: estiloDeSatelite(clave),
       })
-      // La atribución de Esri va abajo a la izquierda: abajo a la derecha se montaba sobre el botón
-      // Ruta de la columna de herramientas de 1.0.
-      mapa.current.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left')
-      plegarAtribucion(mapa.current)
     })
     return () => {
       cancelado = true

@@ -88,18 +88,16 @@ export default function ModoEdicion({
         </div>
       }
       abajo={
-        <>
-          <ColumnaDeBotones separacion={12}>
-            <BotonDeHerramienta icono={<IconoPoligono />} etiqueta="Polígono" estado={estadoDe('poligono')} onClick={() => ir('poligono')} />
-            <BotonDeHerramienta icono={<IconoBloquearZona />} etiqueta="Bloquear zona" estado={estadoDe('bloquear')} onClick={() => ir('bloquear')} />
-            <BotonDeHerramienta icono={<IconoRuta />} etiqueta="Ruta" estado={estadoDe('ruta')} onClick={() => ir('ruta')} />
-          </ColumnaDeBotones>
-          {botonDelPaso && (
-            <div className={estilos.botonDelPaso}>
-              <Boton anchoCompleto tipo={botonDelPaso.tipo} texto={botonDelPaso.texto} onClick={botonDelPaso.onClick} />
-            </div>
-          )}
-        </>
+        <ColumnaDeBotones separacion={12}>
+          <BotonDeHerramienta icono={<IconoPoligono />} etiqueta="Polígono" estado={estadoDe('poligono')} onClick={() => ir('poligono')} />
+          <BotonDeHerramienta icono={<IconoBloquearZona />} etiqueta="Bloquear zona" estado={estadoDe('bloquear')} onClick={() => ir('bloquear')} />
+          <BotonDeHerramienta icono={<IconoRuta />} etiqueta="Ruta" estado={estadoDe('ruta')} onClick={() => ir('ruta')} />
+        </ColumnaDeBotones>
+      }
+      acciones={
+        botonDelPaso && (
+          <Boton anchoCompleto tipo={botonDelPaso.tipo} texto={botonDelPaso.texto} onClick={botonDelPaso.onClick} />
+        )
       }
       pie={<BarraDeEdicion puedeDeshacer={puedeDeshacer} onDeshacer={deshacer} onCancelar={() => setConfirmando(true)} />}
     >

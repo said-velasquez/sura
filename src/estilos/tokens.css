@@ -245,6 +245,8 @@
   /* Barra de progreso de la descarga (4.1): pista de 8 px. */
   --barra-descarga-alto: 8px;
   --icono-estado: 16px;
+  /* Atribución de Esri sobre el satélite: fondo blanco al 80 % para que se lea. */
+  --atribucion-opacidad-fondo: 80%;
   --paso-recorrido-ancho: 288px;
   --marcador-lider-tamano: 36px;
   --marcador-lider-corona-ancho: 20px;

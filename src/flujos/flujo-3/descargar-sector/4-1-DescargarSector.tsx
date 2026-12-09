@@ -14,6 +14,7 @@
 import { useEffect, useState } from 'react'
 import { Download } from 'lucide-react'
 import { useNavigate } from 'react-router'
+import AtribucionDelMapa from '../../../componentes/AtribucionDelMapa'
 import AvisoEnLinea from '../../../componentes/AvisoEnLinea'
 import Boton from '../../../componentes/Boton'
 import CampoDeTexto from '../../../componentes/CampoDeTexto'
@@ -74,19 +75,24 @@ export default function DescargarSector() {
         )}
       </CapaDelMapa>
 
-      {yaDescargado || descargando ? (
-        <div className={estilos.areaDelMapa} />
-      ) : (
-        <button
-          type="button"
-          className={estilos.areaDelMapa}
-          aria-label={zonaElegida ? 'Quitar la zona elegida' : 'Elegir la zona en el mapa'}
-          onClick={() => setZonaElegida(!zonaElegida)}
-          onPointerMove={(e) => {
-            if (e.buttons === 1 && !zonaElegida) setZonaElegida(true)
-          }}
-        />
-      )}
+      <div className={estilos.zonaDelMapa}>
+        {yaDescargado || descargando ? (
+          <div className={estilos.areaDelMapa} />
+        ) : (
+          <button
+            type="button"
+            className={estilos.areaDelMapa}
+            aria-label={zonaElegida ? 'Quitar la zona elegida' : 'Elegir la zona en el mapa'}
+            onClick={() => setZonaElegida(!zonaElegida)}
+            onPointerMove={(e) => {
+              if (e.buttons === 1 && !zonaElegida) setZonaElegida(true)
+            }}
+          />
+        )}
+        <div className={estilos.atribucion}>
+          <AtribucionDelMapa />
+        </div>
+      </div>
 
       <section className={estilos.panel} aria-label="Descargar sector">
         <h1 className={estilos.tituloDelPanel}>Descargar sector</h1>

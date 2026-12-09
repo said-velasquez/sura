@@ -1,8 +1,3 @@
-/* El botón del paso ocupa todo el ancho del área del mapa, debajo de las herramientas. */
-.botonDelPaso {
-  align-self: stretch;
-}
-
 /* Cabecera de paso y, debajo, el aviso en línea a todo el ancho (separación 12). */
 .arriba {
   display: flex;

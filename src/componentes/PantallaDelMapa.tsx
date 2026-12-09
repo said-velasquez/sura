@@ -2,7 +2,10 @@
 // Igual que en Figma: la capa del mapa detrás, los "Controles superiores" (120 px, margen 16) y el
 // "Área del mapa" con lo que va abajo a la derecha (las herramientas). El fondo es transparente
 // para que se vea el mapa de satélite.
+// Abajo a la izquierda, a la altura del borde de abajo de las herramientas, va la atribución de Esri:
+// así queda siempre por encima de la barra de abajo y de los botones a todo el ancho, sin tapar ninguno.
 import type { ReactNode } from 'react'
+import AtribucionDelMapa from './AtribucionDelMapa'
 import CapaDelMapa from './CapaDelMapa'
 import estilos from './PantallaDelMapa.module.css'
 
@@ -15,6 +18,8 @@ type Props = {
   avisoArriba?: ReactNode
   /** Abajo a la derecha: las herramientas. */
   abajo?: ReactNode
+  /** Debajo de las herramientas, a todo el ancho (botón del paso en modo edición, acciones de 1.5). */
+  acciones?: ReactNode
   /** Superficie para dibujar con el dedo (modo edición), entre el mapa y los controles. */
   superficie?: ReactNode
   /** Lo que va pegado abajo en lugar de la Barra de pestañas (la Barra de edición). */
@@ -23,7 +28,7 @@ type Props = {
   children?: ReactNode
 }
 
-export default function PantallaDelMapa({ mapa, superficie, arriba, avisoArriba, abajo, pie, children }: Props) {
+export default function PantallaDelMapa({ mapa, superficie, arriba, avisoArriba, abajo, acciones, pie, children }: Props) {
   return (
     <div className={estilos.pantalla}>
       {mapa && <CapaDelMapa>{mapa}</CapaDelMapa>}
@@ -32,7 +37,13 @@ export default function PantallaDelMapa({ mapa, superficie, arriba, avisoArriba,
         {arriba}
         {avisoArriba && <div className={estilos.avisoArriba}>{avisoArriba}</div>}
       </div>
-      <div className={estilos.area}>{abajo}</div>
+      <div className={estilos.area}>
+        <div className={estilos.fila}>
+          <AtribucionDelMapa />
+          {abajo}
+        </div>
+        {acciones && <div className={estilos.acciones}>{acciones}</div>}
+      </div>
       {pie}
       {children}
     </div>
