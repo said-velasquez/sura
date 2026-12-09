@@ -40,11 +40,33 @@ Enlace: https://sura-ivory.vercel.app
 
 ## Datos simulados
 
-No hay servidor: la app usa datos de ejemplo guardados en `src/datos/` (la Finca Los Altos con sus lotes Lote Producción, Vacas Secas y Vaconas, los líderes con collar, las alertas, las zonas y los sectores sin cobertura).
+No hay servidor: la app usa datos de ejemplo guardados en `src/datos/` (la Finca Los Altos con sus lotes Lote Producción, Vacas Secas y Vaconas, los líderes con collar, las alertas y los sectores sin cobertura). Las zonas no vienen de un archivo: son las que se dibujan y se envían en el mapa, y duran mientras la app está abierta.
 
 ## Mapa de satélite
 
-Mientras no haya clave de Esri World Imagery, el mapa es una imagen fija (`public/mapa/fondo-mapa.png`) o, si no está, un fondo gris con el texto "Mapa". Para usar el mapa de satélite, copia `.env.example` como `.env.local` y escribe la clave en `VITE_ARCGIS_KEY`.
+El mapa usa las teselas de satélite de Esri World Imagery (ArcGIS Location Platform) con MapLibre GL JS. La clave no está en el repositorio: se guarda en un archivo `.env.local` en la raíz del proyecto, que Git ignora (está en `.gitignore`) y nunca se sube.
+
+1. Copia `.env.example` como `.env.local`.
+2. Escribe tu clave en la línea `VITE_ARCGIS_KEY=`, sin comillas:
+
+   ```
+   VITE_ARCGIS_KEY=TU_CLAVE
+   ```
+
+3. Vuelve a arrancar `npm run dev` (Vite solo lee `.env.local` al arrancar).
+
+Sin clave, el mapa es una imagen fija (`public/mapa/fondo-mapa.png`) o, si no está, un fondo gris con el texto "Mapa".
+
+En Vercel, la clave se pone en el proyecto (Settings, Environment Variables) con el nombre `VITE_ARCGIS_KEY`, y después hay que volver a publicar, porque Vite la incluye al compilar. Como la app se ejecuta en el navegador, la clave acaba dentro del código publicado: en ArcGIS conviene limitarla a los dominios de la app (localhost y el de Vercel).
+
+## Cómo probar los tres flujos
+
+La app empieza en la pantalla de inicio. Todo usa datos simulados, así que se puede recorrer entera:
+
+- **Cuenta y alta:** Bienvenida, Entrar o Crear cuenta y el alta en tres pasos (la búsqueda de la finca y la de los collares por Bluetooth son simuladas; el tercer collar aparece a los 1,8 s). Al terminar, el recorrido de 7 pasos sobre el mapa o el mapa directamente.
+- **Flujo 1, mover un lote:** en el mapa, Polígono para dibujar el potrero, Bloquear zona (opcional), Ruta por puntos y "Enviar ruta a los 3 collares líderes". Las zonas enviadas se ven y se pueden renombrar, editar o eliminar en la pestaña Zonas. En Rebaño están los lotes, sus líderes y "Añadir lote".
+- **Flujo 2, alerta de fuga:** 30 segundos después del primer envío, el Arete #405 se separa del rebaño y sale el aviso en la pantalla en la que se esté. Para verlo sin esperar, abre `/mapa/alerta-de-fuga`. "Ver dónde buscarlo" lleva al pin de última posición y "Ya lo encontré" cierra la alerta.
+- **Flujo 3, sin cobertura:** en la pestaña Offline, "Descargar sector": toca el mapa para elegir la zona, escribe el nombre y pulsa Descargar. La papelera de cada sector lo elimina.
 
 ## Organización del código
 

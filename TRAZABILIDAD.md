@@ -21,17 +21,10 @@ Cada historia de Jira (proyecto SCRUM) tiene su fila de pantallas en el archivo 
 Algunas pantallas de Figma son estados de una misma pantalla de la app. Van en un solo archivo, en la carpeta de la historia que la crea, y el comentario de arriba del archivo lista todos sus nodos de Figma:
 
 - `1-0-MapaInicio.tsx` (SCRUM-86) incluye 1.0 con las zonas activas y con las zonas pendientes de envío (SCRUM-87), con la alerta abierta (SCRUM-88) y con la alerta resuelta (SCRUM-89).
-- `4-0-SectoresGuardados.tsx` (SCRUM-124) incluye 4.0 sin el sector eliminado y solo Sector Alta Montaña (SCRUM-125).
+- `4-0-SectoresGuardados.tsx` (SCRUM-124) incluye 4.0 sin el sector eliminado y solo Sector Alta Montaña (SCRUM-125). El modal 4.0.1 (`4-0-1-ConfirmarEliminacion.tsx`, SCRUM-125) se abre encima de esta pantalla.
 - `3-0-ListaDeLotes.tsx` (SCRUM-122) incluye el botón Añadir lote y el lote nuevo, Novillas, con el resumen "4 lotes, 233 animales" (SCRUM-202). Novillas sale también en el selector de lote del mapa (`SelectorDeLote.tsx`), que lee los lotes del store.
 - La pestaña Alertas muestra `2-2-AlertaActiva.tsx` (SCRUM-88) mientras hay una alerta abierta y `2-1-SinAlertasActivas.tsx` (SCRUM-89) cuando no la hay.
 
 ## Esqueleto de la app
 
-El esqueleto (entorno, componentes base, datos simulados y navegación entre las pantallas vacías de los tres flujos) se hizo en la tarea SCRUM-141, con las subtareas SCRUM-163 (entorno), SCRUM-164 (Flujo 1), SCRUM-165 (Flujo 2) y SCRUM-166 (Flujo 3).
-
-## Pendiente al programar las pantallas con su diseño
-
-En el esqueleto, las pantallas que en Figma pasan solas a la siguiente llevan un botón con el nombre de la pantalla de destino. Al programarlas con su diseño se cambia ese botón por el temporizador de Figma:
-
-- 0.5 Alta 3 de 3 - Buscando collares pasa sola a 0.5b a los 1,8 s (SCRUM-184).
-- 3.3 Añadir lote 2 de 2 - Buscando collares pasa sola a 3.3b a los 1,8 s (SCRUM-203).
+El esqueleto (entorno, componentes base, datos simulados y navegación entre las pantallas vacías de los tres flujos) se hizo en la tarea SCRUM-141, con las subtareas SCRUM-163 (entorno), SCRUM-164 (Flujo 1), SCRUM-165 (Flujo 2) y SCRUM-166 (Flujo 3). En el Sprint 3, las tareas de programar de la tabla cambiaron cada pantalla vacía por su diseño de Figma, con los temporizadores del prototipo (por ejemplo, los 1,8 s de la búsqueda de collares en 0.5 y 3.3).
