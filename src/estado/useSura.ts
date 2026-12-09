@@ -40,6 +40,9 @@ type EstadoDeSura = {
   loteNuevo: LoteNuevo
 
   // Alta (0.3 a 0.6)
+  /** Nombre de la finca (0.3). */
+  nombreDeFinca: string
+  setNombreDeFinca: (nombre: string) => void
   /** Punto de la finca en el mapa del alta; null mientras no está marcada. */
   fincaMarcada: Coordenadas | null
   setFincaMarcada: (punto: Coordenadas | null) => void
@@ -83,10 +86,17 @@ export const useSura = create<EstadoDeSura>()((set) => ({
   collaresAlta,
   loteNuevo,
 
+  nombreDeFinca: usuario.finca,
+  setNombreDeFinca: (nombreDeFinca) => set({ nombreDeFinca }),
   fincaMarcada: null,
   setFincaMarcada: (fincaMarcada) => set({ fincaMarcada }),
   primerLote: { nombre: lotes[0].nombre, animales: lotes[0].animales },
-  setPrimerLote: (primerLote) => set({ primerLote }),
+  // El primer lote del alta es Lote Producción: si se cambia el nombre o los animales, se ve en toda la app.
+  setPrimerLote: (primerLote) =>
+    set((s) => ({
+      primerLote,
+      lotes: s.lotes.map((l, i) => (i === 0 ? { ...l, nombre: primerLote.nombre, animales: primerLote.animales } : l)),
+    })),
   altaCollarExtra: false,
   setAltaCollarExtra: (altaCollarExtra) => set({ altaCollarExtra }),
 

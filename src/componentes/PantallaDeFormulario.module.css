@@ -1,0 +1,108 @@
+.pantalla {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: var(--zona-segura-arriba);
+  background: var(--color-fondo-papel);
+  animation: entrar var(--movimiento-pantalla) var(--movimiento-curva);
+}
+
+.contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-24);
+  min-height: 0;
+  padding: var(--espacio-16) var(--espacio-16) var(--espacio-48);
+}
+
+.mensaje {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-24);
+  min-height: 0;
+  /* Deja sitio al anillo de foco de los campos al desplazarse. */
+  margin: calc(var(--espacio-4) * -1);
+  padding: var(--espacio-4);
+  overflow-y: auto;
+}
+
+.compacto {
+  gap: var(--mensaje-separacion-compacta);
+}
+
+.repartido .mensaje {
+  flex: 0 1 auto;
+}
+
+.repartido {
+  justify-content: space-between;
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+}
+
+.titulo {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-1-semibold);
+}
+
+.texto {
+  color: var(--color-texto-secundario);
+  font: var(--texto-cuerpo-grande-regular);
+}
+
+.paso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+}
+
+.numeroDePaso {
+  color: var(--color-texto-secundario);
+  font: var(--texto-sobrelinea);
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-16);
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+}
+
+.fila {
+  display: flex;
+  gap: var(--espacio-12);
+}
+
+.fila > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.alternativa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pregunta {
+  color: var(--color-texto-secundario);
+  font: var(--texto-cuerpo-regular);
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+  }
+}

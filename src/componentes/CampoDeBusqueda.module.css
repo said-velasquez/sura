@@ -21,6 +21,7 @@
 
 .escribiendo {
   border: var(--campo-borde-foco) solid var(--color-borde-foco);
+  cursor: text;
 }
 
 .icono {
@@ -30,8 +31,7 @@
   color: var(--color-texto-principal);
 }
 
-.pista,
-.texto {
+.pista {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -41,13 +41,23 @@
   color: var(--color-texto-secundario);
 }
 
-.texto {
+.entrada {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
   color: var(--color-texto-principal);
+  font: var(--texto-cuerpo-regular);
+  caret-color: var(--color-borde-foco);
 }
 
-.cursor {
-  flex-shrink: 0;
-  width: var(--campo-cursor-ancho);
-  height: var(--campo-cursor-alto);
-  background: var(--color-borde-foco);
+.entrada::placeholder {
+  color: var(--color-texto-secundario);
 }
+
+.entrada::-webkit-search-cancel-button {
+  display: none;
+}
+

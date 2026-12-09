@@ -1,0 +1,43 @@
+.marcar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+}
+
+.etiqueta {
+  color: var(--color-texto-principal);
+  font: var(--texto-etiqueta-semibold);
+}
+
+.buscador {
+  position: absolute;
+  top: var(--espacio-8);
+  right: var(--espacio-8);
+  left: var(--espacio-8);
+}
+
+/* "Resultados": 4 px debajo del Campo de búsqueda, pueden salir por debajo del mapa. */
+.resultados {
+  position: absolute;
+  top: calc(var(--espacio-8) + var(--tamano-toque-min) + var(--espacio-4));
+  right: var(--espacio-8);
+  left: var(--espacio-8);
+  z-index: 1;
+  animation: aparecer var(--movimiento-modal) var(--movimiento-curva);
+}
+
+.leyenda {
+  color: var(--color-texto-secundario);
+  font: var(--texto-leyenda-regular);
+}
+
+/* En 0.3b la leyenda no se ve pero guarda su sitio (opacidad 0 en Figma). */
+.oculta {
+  opacity: 0;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}

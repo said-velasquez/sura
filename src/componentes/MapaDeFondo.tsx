@@ -44,6 +44,13 @@ export async function cargarMapLibre() {
   return maplibregl
 }
 
+/** La atribución de Esri se ve plegada (el botón "i"); se despliega al tocarla. */
+export function plegarAtribucion(mapa: MapaMapLibre) {
+  mapa.once('load', () => {
+    mapa.getContainer().querySelector('.maplibregl-compact-show')?.classList.remove('maplibregl-compact-show')
+  })
+}
+
 function MapaDeSatelite({ clave }: { clave: string }) {
   const contenedor = useRef<HTMLDivElement>(null)
   const mapa = useRef<MapaMapLibre | null>(null)
@@ -62,6 +69,7 @@ function MapaDeSatelite({ clave }: { clave: string }) {
         attributionControl: { compact: true },
         style: estiloDeSatelite(clave),
       })
+      plegarAtribucion(mapa.current)
     })
     return () => {
       cancelado = true

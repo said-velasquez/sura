@@ -1,0 +1,31 @@
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  width: 100%;
+  padding: var(--espacio-12) var(--espacio-16);
+  border-radius: var(--radio-md);
+}
+
+.titulo {
+  font: var(--texto-cuerpo-semibold);
+}
+
+.detalle {
+  font: var(--texto-leyenda-regular);
+}
+
+.exito {
+  background: var(--color-estado-correcto-fondo);
+  color: var(--color-estado-correcto-texto);
+}
+
+.aviso {
+  background: var(--color-estado-aviso-fondo);
+  color: var(--color-estado-aviso-texto);
+}
+
+.informacion {
+  background: var(--color-accion-secundaria);
+  color: var(--color-texto-enlace);
+}

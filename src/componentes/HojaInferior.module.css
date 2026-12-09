@@ -1,0 +1,64 @@
+.velo {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--color-fondo-velo);
+  animation: aparecer var(--movimiento-modal) var(--movimiento-curva);
+}
+
+.fuera {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.hoja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-16);
+  padding: var(--espacio-8) var(--espacio-16) var(--hoja-padding-abajo);
+  border-radius: var(--radio-xl) var(--radio-xl) 0 0;
+  background: var(--color-fondo-superficie);
+  box-shadow: var(--sombra-modal);
+  animation: subir var(--movimiento-pantalla) var(--movimiento-curva);
+}
+
+.agarre {
+  align-self: center;
+  width: var(--agarre-ancho);
+  height: var(--espacio-4);
+  border-radius: var(--espacio-2);
+  background: var(--color-borde-fuerte);
+}
+
+.titulo {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-3-semibold);
+}
+
+.acciones {
+  display: flex;
+  gap: var(--espacio-12);
+}
+
+.acciones > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(100%);
+  }
+}

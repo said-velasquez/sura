@@ -1,0 +1,60 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+  width: 100%;
+}
+
+.etiqueta {
+  color: var(--color-texto-principal);
+  font: var(--texto-etiqueta-medium);
+}
+
+.caja {
+  width: 100%;
+  height: var(--tamano-toque-min);
+  padding: var(--espacio-12) var(--espacio-16);
+  border: var(--campo-borde) solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  outline: 0;
+  background: var(--color-fondo-superficie);
+  color: var(--color-texto-principal);
+  font: var(--texto-cuerpo-regular);
+  caret-color: var(--color-borde-foco);
+}
+
+.caja::placeholder {
+  color: var(--color-texto-secundario);
+}
+
+/* Escribiendo */
+.caja:focus {
+  border: var(--campo-borde-foco) solid var(--color-borde-foco);
+  padding: calc(var(--espacio-12) - var(--campo-borde-foco) + var(--campo-borde))
+    calc(var(--espacio-16) - var(--campo-borde-foco) + var(--campo-borde));
+}
+
+/* Error */
+.conError,
+.conError:focus {
+  border: var(--campo-borde-foco) solid var(--color-estado-alerta);
+}
+
+.error {
+  color: var(--color-estado-alerta-texto);
+  font: var(--texto-leyenda-regular);
+}
+
+/* La ayuda va 4 px debajo de la caja (8 - 4). */
+.ayuda {
+  margin-top: calc(var(--espacio-4) * -1);
+  color: var(--color-texto-secundario);
+  font: var(--texto-leyenda-regular);
+}
+
+/* Desactivado */
+.caja:disabled {
+  border-color: var(--color-borde-sutil);
+  background: var(--color-fondo-app);
+  color: var(--color-texto-desactivado);
+}

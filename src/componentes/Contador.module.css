@@ -1,0 +1,58 @@
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+  width: 100%;
+}
+
+.etiqueta {
+  color: var(--color-texto-principal);
+  font: var(--texto-etiqueta-semibold);
+}
+
+.contador {
+  display: flex;
+  align-items: center;
+  padding: var(--espacio-4);
+  border: var(--borde-fino) solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background: var(--color-fondo-superficie);
+}
+
+.boton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--tamano-toque-min);
+  height: var(--tamano-toque-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-sm);
+  background: var(--color-accion-secundaria);
+  color: var(--color-accion-principal);
+  font: var(--texto-titulo-2-semibold);
+  cursor: pointer;
+  transition: background-color var(--movimiento-modal) var(--movimiento-curva);
+}
+
+.boton:active {
+  background: var(--color-accion-secundaria-pulsado);
+}
+
+.boton:disabled {
+  color: var(--color-texto-desactivado);
+  cursor: default;
+}
+
+.boton:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: var(--espacio-2);
+}
+
+.valor {
+  flex: 1;
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-2-semibold);
+  text-align: center;
+}

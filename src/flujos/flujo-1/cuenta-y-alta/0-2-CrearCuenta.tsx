@@ -1,17 +1,64 @@
 // 0.2 Crear cuenta - SCRUM-167
 // Figma (página App, fila "Flujo 1 - Crear mi cuenta y dejar lista mi finca la primera vez"):
 //   0.2 Crear cuenta - Crea tu cuenta (420:4063)
-import PantallaVacia from '../../../app/PantallaVacia'
+// "Crear cuenta" empieza el alta (0.3, sin marcar). "Entrar" vuelve a 0.1.
+// Los campos vienen rellenos con la cuenta de prueba; la contraseña pide al menos 8 caracteres.
+import { useState } from 'react'
+import { useNavigate } from 'react-router'
+import Boton from '../../../componentes/Boton'
+import CampoDeTexto from '../../../componentes/CampoDeTexto'
+import Logo from '../../../componentes/Logo'
+import PantallaDeFormulario, { Alternativa, Formulario } from '../../../componentes/PantallaDeFormulario'
+import cuenta from '../../../datos/cuenta.json'
+import { useSura } from '../../../estado/useSura'
+
+const MINIMO_DE_CARACTERES = 8
 
 export default function CrearCuenta() {
+  const navegar = useNavigate()
+  const usuario = useSura((s) => s.usuario)
+  const setFincaMarcada = useSura((s) => s.setFincaMarcada)
+  const [nombre, setNombre] = useState(usuario.nombre)
+  const [correo, setCorreo] = useState(cuenta.correo)
+  const [contrasena, setContrasena] = useState(cuenta.contrasenaNueva)
+  const contrasenaCorta = contrasena.length > 0 && contrasena.length < MINIMO_DE_CARACTERES
+  const completo = nombre.trim() !== '' && correo.trim() !== '' && contrasena.length >= MINIMO_DE_CARACTERES
+
   return (
-    <PantallaVacia
-      numero="0.2"
-      nombre="Crear cuenta - Crea tu cuenta"
-      botones={[
-        { texto: 'Crear cuenta', a: '/alta/finca' },
-        { texto: 'Entrar', tipo: 'Texto', a: '/entrar' },
-      ]}
-    />
+    <PantallaDeFormulario
+      cabecera={<Logo />}
+      titulo="Crea tu cuenta"
+      texto="Después te pedimos tres datos de tu finca para que el mapa no empiece vacío."
+      acciones={
+        <>
+          <Boton
+            anchoCompleto
+            texto="Crear cuenta"
+            estado={completo ? 'Por defecto' : 'Desactivado'}
+            onClick={() => {
+              setFincaMarcada(null)
+              navegar('/alta/finca')
+            }}
+          />
+          <Alternativa pregunta="¿Ya tienes cuenta?">
+            <Boton tipo="Texto" texto="Entrar" onClick={() => navegar('/entrar')} />
+          </Alternativa>
+        </>
+      }
+    >
+      <Formulario>
+        <CampoDeTexto etiqueta="Tu nombre" valor={nombre} onCambiar={setNombre} autoComplete="name" />
+        <CampoDeTexto etiqueta="Correo" tipo="email" valor={correo} onCambiar={setCorreo} autoComplete="email" />
+        <CampoDeTexto
+          etiqueta="Contraseña"
+          tipo="password"
+          valor={contrasena}
+          onCambiar={setContrasena}
+          autoComplete="new-password"
+          error={contrasenaCorta ? 'Mínimo 8 caracteres.' : undefined}
+          ayuda={contrasenaCorta ? undefined : 'Mínimo 8 caracteres.'}
+        />
+      </Formulario>
+    </PantallaDeFormulario>
   )
 }
