@@ -43,7 +43,7 @@ import OpcionesDeZona from './zonas/5-1-OpcionesDeZona'
 import CambiarNombre from './zonas/5-2-CambiarNombre'
 import ConfirmarEliminacion from './zonas/5-3-ConfirmarEliminacion'
 
-/** Pantallas sin Barra de pestañas: arranque, cuenta, recorrido, modo edición del mapa y añadir lote. */
+/** Pantallas sin Barra de pestañas: arranque, cuenta, modo edición del mapa y añadir lote. */
 export const rutasFlujo1SinPestanas: RouteObject[] = [
   { index: true, element: <Inicio /> },
   { path: 'bienvenida/1', element: <Bienvenida1 /> },
@@ -57,7 +57,6 @@ export const rutasFlujo1SinPestanas: RouteObject[] = [
   { path: 'alta/collares-encontrados', element: <CollaresEncontrados /> },
   { path: 'alta/numero-de-serie', element: <NumeroDeSerie /> },
   { path: 'todo-listo', element: <TodoListo /> },
-  { path: 'recorrido/:paso', element: <Recorrido /> },
   { path: 'editar/poligono', element: <Poligono /> },
   { path: 'editar/trazo-no-valido', element: <TrazoNoValido /> },
   { path: 'editar/bloquear-zona', element: <BloquearZona /> },
@@ -72,12 +71,13 @@ export const rutasFlujo1SinPestanas: RouteObject[] = [
   { path: 'rebano/nuevo-lote/numero-de-serie', element: <NumeroDeSerieLote /> },
 ]
 
-/** Pantallas con Barra de pestañas: Mapa, Rebaño y Zonas. */
+/** Pantallas con Barra de pestañas: Mapa (con el recorrido en vivo), Rebaño y Zonas. */
 export const rutasFlujo1ConPestanas: RouteObject[] = [
   { path: 'mapa', element: <MapaInicio /> },
   { path: 'mapa/selector-de-lote', element: <SelectorDeLote /> },
   { path: 'mapa/solo-lideres', element: <VerSoloLideres /> },
   { path: 'mapa/solo-lideres/selector-de-lote', element: <SelectorDeLote soloLideres /> },
+  { path: 'recorrido/:paso', element: <Recorrido /> },
   { path: 'rebano', element: <ListaDeLotes /> },
   { path: 'rebano/:loteId', element: <DetalleDeLote /> },
   { path: 'zonas', element: <Zonas /> },

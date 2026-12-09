@@ -1,0 +1,20 @@
+.pantalla {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: var(--zona-segura-arriba);
+  background: var(--color-fondo-papel);
+  animation: entrar var(--movimiento-pantalla) var(--movimiento-curva);
+}
+
+/* Desde 0 Inicio el contenido ya está en pantalla: se cambia sin fundido, como en Figma. */
+.sinEntrada {
+  animation: none;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+  }
+}

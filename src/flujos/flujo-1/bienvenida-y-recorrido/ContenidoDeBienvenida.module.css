@@ -1,0 +1,53 @@
+.contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--espacio-24);
+  min-height: 0;
+  padding: var(--espacio-16) var(--espacio-16) var(--espacio-48);
+}
+
+.mensaje {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-24);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.ilustracion {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+}
+
+.titulo {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-1-semibold);
+}
+
+.texto {
+  color: var(--color-texto-secundario);
+  font: var(--texto-cuerpo-grande-regular);
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-16);
+}
+
+.botones {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--espacio-8);
+}

@@ -1,0 +1,36 @@
+.recorrido {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  animation: aparecer var(--movimiento-modal) var(--movimiento-curva);
+}
+
+.velo {
+  position: absolute;
+  inset: 0;
+}
+
+.oscuro {
+  fill: var(--color-fondo-velo);
+}
+
+.contorno {
+  fill: none;
+  stroke: var(--color-texto-invertido);
+  stroke-width: 2;
+}
+
+.bloqueo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  pointer-events: auto;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}

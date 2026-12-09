@@ -9,7 +9,7 @@ import estilos from './LayoutMovil.module.css'
 export default function LayoutMovil() {
   return (
     <div className={estilos.escritorio}>
-      <div className={estilos.movil}>
+      <div id="movil" className={estilos.movil}>
         <MapaDeFondo />
         <div className={estilos.pantallas}>
           <Outlet />

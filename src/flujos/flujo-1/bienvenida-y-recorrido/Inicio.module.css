@@ -1,0 +1,191 @@
+/* Línea de tiempo de Figma: 4,8 s. Cada porcentaje de los keyframes sale de ella. */
+.pantalla {
+  --inicio-duracion: 4.8s;
+  /* Curva suave de Figma para el cambio de fondo y el viaje de la s hasta el logo. */
+  --inicio-curva-viaje: cubic-bezier(0.45, 0, 0.1, 1);
+  /* La s grande mide 141,34 x 176 y acaba al 22,642 %, encima de la s del Logo. */
+  --inicio-s-ancho: 141.337px;
+  --inicio-s-alto: 176px;
+  --inicio-s-escala-final: 0.22642;
+  /* Al empezar, el borde de arriba de la s queda 121 px por encima del centro de la escena. */
+  --inicio-s-sobre-el-centro: 121px;
+
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: var(--zona-segura-arriba);
+  background: var(--color-accion-principal);
+  cursor: pointer;
+}
+
+.papel {
+  position: absolute;
+  inset: 0;
+  background: var(--color-fondo-papel);
+  opacity: 0;
+  animation: papel var(--inicio-duracion) linear both;
+}
+
+.escena {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  container-type: size;
+  /* Mientras dura la animación, cualquier toque salta a Bienvenida 1. */
+  pointer-events: none;
+}
+
+/* La s se coloca en su sitio final (la s del Logo, arriba a la izquierda del contenido) y
+   empieza centrada y a tamaño grande. */
+.s {
+  position: absolute;
+  top: var(--espacio-16);
+  left: var(--espacio-16);
+  width: var(--inicio-s-ancho);
+  height: var(--inicio-s-alto);
+  overflow: visible;
+  transform-origin: 0 0;
+  animation:
+    s-viaje var(--inicio-duracion) linear both,
+    s-salida var(--inicio-duracion) linear both;
+}
+
+.tinta {
+  animation: tinta var(--inicio-duracion) linear both;
+}
+
+.mascara {
+  fill: none;
+  stroke: var(--color-texto-invertido);
+  stroke-width: 50.4777;
+  stroke-linejoin: round;
+  stroke-dasharray: 0 1;
+  animation: trazo var(--inicio-duracion) linear both;
+}
+
+.punto {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    tinta var(--inicio-duracion) linear both,
+    punto var(--inicio-duracion) linear both;
+}
+
+.logo {
+  opacity: 0;
+  animation: logo var(--inicio-duracion) linear both;
+}
+
+.resto {
+  opacity: 0;
+  animation: resto var(--inicio-duracion) linear both;
+}
+
+@keyframes papel {
+  0%,
+  50% {
+    opacity: 0;
+    animation-timing-function: var(--inicio-curva-viaje);
+  }
+  70.83%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes tinta {
+  0%,
+  50% {
+    fill: var(--color-texto-invertido);
+    animation-timing-function: var(--inicio-curva-viaje);
+  }
+  70.83%,
+  100% {
+    fill: var(--color-accion-principal);
+  }
+}
+
+@keyframes s-viaje {
+  0%,
+  50% {
+    transform: translate(
+        calc(50cqw - var(--inicio-s-ancho) / 2 - var(--espacio-16)),
+        calc(50cqh - var(--inicio-s-sobre-el-centro) - var(--espacio-16))
+      )
+      scale(1);
+    animation-timing-function: var(--inicio-curva-viaje);
+  }
+  72.92%,
+  100% {
+    transform: translate(0, 0) scale(var(--inicio-s-escala-final));
+  }
+}
+
+@keyframes s-salida {
+  0%,
+  81.25% {
+    opacity: 1;
+    animation-timing-function: var(--movimiento-curva);
+  }
+  82.29%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes trazo {
+  0%,
+  6.3% {
+    stroke-dasharray: 0 1;
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  29.2%,
+  100% {
+    stroke-dasharray: 1 1;
+  }
+}
+
+@keyframes punto {
+  0%,
+  29.17% {
+    opacity: 0;
+    transform: scale(0);
+    animation-timing-function: cubic-bezier(0.3, 1.35, 0.6, 1);
+  }
+  32.29% {
+    opacity: 1;
+  }
+  36.46%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes logo {
+  0%,
+  71.88% {
+    opacity: 0;
+    animation-timing-function: var(--movimiento-curva);
+  }
+  80.21%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes resto {
+  0%,
+  75% {
+    opacity: 0;
+    animation-timing-function: var(--movimiento-curva);
+  }
+  85.42%,
+  100% {
+    opacity: 1;
+  }
+}

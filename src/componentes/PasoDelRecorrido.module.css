@@ -1,0 +1,74 @@
+.tarjeta {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+  width: var(--paso-recorrido-ancho);
+  padding: var(--espacio-16);
+  border-radius: var(--radio-lg);
+  background: var(--color-fondo-superficie);
+  box-shadow: var(--sombra-modal);
+  pointer-events: auto;
+  animation: subir var(--movimiento-modal) var(--movimiento-curva);
+}
+
+.contador {
+  color: var(--color-texto-secundario);
+  font: var(--texto-leyenda-semibold);
+}
+
+.titulo {
+  color: var(--color-texto-principal);
+  font: var(--texto-cuerpo-semibold);
+}
+
+.texto {
+  color: var(--color-texto-secundario);
+  font: var(--texto-etiqueta-medium);
+}
+
+.pie {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: var(--espacio-8);
+}
+
+.saltar {
+  flex: 1;
+  align-self: stretch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-texto-secundario);
+  font: var(--texto-boton);
+  text-align: left;
+  cursor: pointer;
+}
+
+.siguiente {
+  padding: var(--espacio-8) var(--espacio-16);
+  border: 0;
+  border-radius: var(--radio-total);
+  background: var(--color-accion-principal);
+  color: var(--color-texto-invertido);
+  font: var(--texto-boton);
+  cursor: pointer;
+}
+
+.siguiente:active {
+  background: var(--color-accion-principal-pulsado);
+}
+
+.saltar:focus-visible,
+.siguiente:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: var(--espacio-2);
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(var(--espacio-8));
+  }
+}

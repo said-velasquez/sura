@@ -7,38 +7,93 @@
 //   Recorrido 5 - Marca el camino (343:5226)
 //   Recorrido 6 - Secciones (343:5375)
 //   Recorrido 7 - Botón Ayuda (343:5524)
-// Se abre desde 0.6 Todo listo ("Empezar el recorrido") y desde el botón "?" del mapa.
-import { Navigate, useParams } from 'react-router'
-import PantallaVacia from '../../../app/PantallaVacia'
+// Se abre desde 0.6 Todo listo ("Empezar el recorrido") y desde el botón "?" del mapa. Va sobre
+// 1.0 de verdad: el velo deja ver cada botón. "Saltar" y "Terminar" vuelven al mapa.
+import type { CSSProperties } from 'react'
+import { Navigate, useNavigate, useParams } from 'react-router'
+import PasoDelRecorrido from '../../../componentes/PasoDelRecorrido'
+import VeloDelRecorrido from '../../../componentes/VeloDelRecorrido'
+import MapaInicio from '../potrero-y-bloqueo/1-0-MapaInicio'
 
-const pasos = [
-  'Elige el lote',
-  'Solo líderes',
-  'Dibuja el potrero',
-  'Zonas peligrosas (opcional)',
-  'Marca el camino',
-  'Secciones',
-  'Botón Ayuda',
+/**
+ * Posición de la tarjeta copiada de Figma. Las que van junto a la cabecera se miden desde arriba
+ * (debajo de la barra de estado); las que van junto a las herramientas o la Barra de pestañas, desde
+ * abajo, para que sigan junto a ellas en móviles más bajos.
+ */
+const arriba = (y: number, x = 16): CSSProperties => ({ top: `calc(var(--zona-segura-arriba) + ${y - 54}px)`, left: x })
+const abajo = (distancia: number, x = 16): CSSProperties => ({ bottom: distancia, left: x })
+
+const pasos: { foco: string; titulo: string; texto: string; posicion: CSSProperties }[] = [
+  {
+    foco: 'lote',
+    titulo: 'Elige el lote',
+    texto: 'Toca aquí para elegir qué lote quieres mover. Al lado ves cuántos líderes tienen el collar conectado.',
+    posicion: arriba(120),
+  },
+  {
+    foco: 'solo-lideres',
+    titulo: 'Solo líderes',
+    texto:
+      'Muestra solo a las vacas con collar, las que más arrastran al rebaño. Si el lote no las sigue, pon collar a más. Tócalo otra vez para ver a todas.',
+    posicion: arriba(128),
+  },
+  {
+    foco: 'potrero',
+    titulo: 'Paso 1: Dibuja el potrero',
+    texto:
+      'Para mover un lote, empieza aquí: traza con el dedo el contorno de la zona nueva. Bloquear y Ruta se activan después.',
+    posicion: abajo(852 - 400 - 206),
+  },
+  {
+    foco: 'bloquear',
+    titulo: 'Paso 2 (opcional): Bloquea zonas peligrosas',
+    texto: 'Pinta carreteras, barrancos o cultivos para que el rebaño no los cruce. Si no hay ninguno, salta este paso.',
+    posicion: abajo(852 - 450 - 230),
+  },
+  {
+    foco: 'ruta',
+    titulo: 'Paso 3: Marca el camino',
+    texto:
+      'Toca en el mapa los puntos por donde pasará el rebaño. Al terminar, envía la ruta a los collares de los líderes.',
+    posicion: abajo(852 - 500 - 206),
+  },
+  {
+    foco: 'pestanas',
+    titulo: 'Tus secciones',
+    texto:
+      'Mapa para mover lotes, Alertas si una vaca se separa, Rebaño con tus lotes y collares, y Offline para guardar mapas sin cobertura.',
+    posicion: abajo(852 - 500 - 226, 52),
+  },
+  {
+    foco: 'ayuda',
+    titulo: '¿Quieres repasarlo?',
+    texto: 'Toca este botón cuando quieras para volver a ver el recorrido.',
+    posicion: arriba(128),
+  },
 ]
 
 export default function Recorrido() {
+  const navegar = useNavigate()
   const paso = Number(useParams().paso)
   if (!Number.isInteger(paso) || paso < 1 || paso > pasos.length) return <Navigate to="/recorrido/1" replace />
 
-  const ultimo = paso === pasos.length
+  const { foco, titulo, texto, posicion } = pasos[paso - 1]
+  const alMapa = () => navegar('/mapa', { replace: true })
+
   return (
-    <PantallaVacia
-      nombre={`Recorrido ${paso} - ${pasos[paso - 1]}`}
-      estado={`${paso} de ${pasos.length}`}
-      sobreElMapa
-      botones={
-        ultimo
-          ? [{ texto: 'Terminar', a: '/mapa' }]
-          : [
-              { texto: 'Siguiente', a: `/recorrido/${paso + 1}` },
-              { texto: 'Saltar', tipo: 'Texto', a: '/mapa' },
-            ]
-      }
-    />
+    <MapaInicio>
+      <VeloDelRecorrido foco={foco}>
+        <PasoDelRecorrido
+          key={paso}
+          paso={paso}
+          total={pasos.length}
+          titulo={titulo}
+          texto={texto}
+          posicion={posicion}
+          onSaltar={alMapa}
+          onSiguiente={paso < pasos.length ? () => navegar(`/recorrido/${paso + 1}`, { replace: true }) : alMapa}
+        />
+      </VeloDelRecorrido>
+    </MapaInicio>
   )
 }
