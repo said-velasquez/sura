@@ -1,0 +1,110 @@
+/* Pestaña Offline (4.0): fondo de la app, "Contenido" con margen 16, separación 24 y el botón
+   Descargar sector abajo. */
+.pantalla {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: var(--zona-segura-arriba);
+  background: var(--color-fondo-app);
+}
+
+.contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-24);
+  justify-content: space-between;
+  min-height: 0;
+  padding: var(--espacio-16);
+  overflow-y: auto;
+}
+
+.sectores {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-16);
+}
+
+.titulo {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-1-semibold);
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+}
+
+.tituloDeGrupo {
+  color: var(--color-texto-secundario);
+  font: var(--texto-sobrelinea);
+}
+
+/* 4.0 sin sectores: ilustración "Mapa sin cobertura", mensaje y ayuda. */
+.sinSectores {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+}
+
+.ilustracion {
+  width: 100%;
+  height: auto;
+}
+
+.mensaje {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-3-semibold);
+}
+
+.ayuda {
+  color: var(--color-texto-secundario);
+  font: var(--texto-cuerpo-regular);
+}
+
+/* 4.1: sobre el mapa. "Área del mapa" arriba (se toca para elegir la zona) y el panel abajo. */
+.sobreElMapa {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.areaDelMapa {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+}
+
+button.areaDelMapa {
+  cursor: pointer;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+  padding: var(--espacio-16);
+  border-radius: var(--radio-xl) var(--radio-xl) 0 0;
+  background: var(--color-fondo-superficie);
+  box-shadow: var(--sombra-flotante);
+}
+
+.tituloDelPanel {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-3-semibold);
+}
+
+.botones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+}

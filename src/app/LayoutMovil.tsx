@@ -40,6 +40,11 @@ export default function LayoutMovil() {
     if (!pathname.startsWith('/mapa')) useSura.getState().ocultarAvisoCerrado()
   }, [pathname])
 
+  // El aviso "Sector ... descargado" de 4.0 se quita al salir de Offline (4.0.1 va encima de 4.0).
+  useEffect(() => {
+    if (pathname !== '/offline' && !pathname.startsWith('/offline/eliminar')) useSura.getState().ocultarAvisoDeDescarga()
+  }, [pathname])
+
   return (
     <div className={estilos.escritorio}>
       <div id="movil" className={estilos.movil}>

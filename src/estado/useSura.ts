@@ -20,7 +20,15 @@ export type Usuario = typeof usuario
 export type Lote = (typeof lotes)[number]
 export type Lider = (typeof lideres)[number]
 export type Alerta = (typeof alertas)[number]
-export type Sector = (typeof datosDeSectores.sectores)[number]
+/** Sector de la finca para ver sin cobertura (4.0 y 4.1). */
+export type Sector = {
+  id: string
+  nombre: string
+  tamanoMB: number
+  /** Detalle de la Tarjeta de sector tras el tamaño ("guardado el 19 oct" o "descargado hoy"). */
+  guardado: string | null
+  estado: 'Descargado' | 'Sin descargar'
+}
 export type CollaresAlta = typeof collaresAlta
 export type LoteNuevo = typeof loteNuevo
 
@@ -116,6 +124,17 @@ type EstadoDeSura = {
   resolverAlerta: () => void
   ocultarAvisoCerrado: () => void
 
+  // Offline (4.0 y 4.1)
+  /** Sector que se descarga en 4.1 (Sector Alta Montaña, 85 MB). */
+  sectorParaDescargar: string
+  /** Sector recién descargado: 4.0 muestra su aviso de Éxito hasta que se sale de Offline. */
+  sectorDescargado: string | null
+  /** Al llegar al 100 % en 4.1: el sector queda descargado con el nombre que se le ha puesto. */
+  descargarSector: (id: string, nombre: string) => void
+  /** "Eliminar" en 4.0.1: el sector sale de la lista y se puede volver a descargar. */
+  eliminarSector: (id: string) => void
+  ocultarAvisoDeDescarga: () => void
+
   // Añadir lote
   /** Nombre y animales del lote que se está creando (3.2); por defecto, Novillas con 30. */
   loteEnCreacion: { nombre: string; animales: number }
@@ -134,7 +153,7 @@ export const useSura = create<EstadoDeSura>()((set) => ({
   lotes,
   lideres,
   alertas,
-  sectores: datosDeSectores.sectores,
+  sectores: datosDeSectores.sectores as Sector[],
   ultimaSincronizacion: datosDeSectores.ultimaSincronizacion,
   collaresAlta,
   loteNuevo,
@@ -227,6 +246,26 @@ export const useSura = create<EstadoDeSura>()((set) => ({
   cerrarAvisoDeFuga: () => set({ avisoDeFugaVisible: false }),
   resolverAlerta: () => set({ alertaAbierta: false, alertaResuelta: true, avisoDeFugaVisible: false, avisoCerradoVisible: true }),
   ocultarAvisoCerrado: () => set({ avisoCerradoVisible: false }),
+
+  sectorParaDescargar: datosDeSectores.sectorParaDescargar,
+  sectorDescargado: null,
+  descargarSector: (id, nombre) =>
+    set((s) => ({
+      sectores: s.sectores.map((x) =>
+        x.id === id ? { ...x, nombre, estado: 'Descargado' as const, guardado: 'descargado hoy' } : x,
+      ),
+      sectorDescargado: id,
+    })),
+  eliminarSector: (id) =>
+    set((s) => ({
+      sectores: s.sectores.map((x) => {
+        if (x.id !== id) return x
+        const original = datosDeSectores.sectores.find((o) => o.id === id)
+        return { ...x, nombre: original?.nombre ?? x.nombre, estado: 'Sin descargar' as const, guardado: null }
+      }),
+      sectorDescargado: null,
+    })),
+  ocultarAvisoDeDescarga: () => set({ sectorDescargado: null }),
 
   loteEnCreacion: { nombre: loteNuevo.lote.nombre, animales: loteNuevo.lote.animales },
   setLoteEnCreacion: (loteEnCreacion) => set({ loteEnCreacion }),

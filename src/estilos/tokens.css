@@ -236,6 +236,15 @@
   --zona-de-busqueda-borde: 2.5px;
   --zona-de-busqueda-tamano: 220px;
   --zona-de-busqueda-opacidad: 0.14;
+  /* Recuadro de selección (4.1): 220 × 160, borde discontinuo de 3 px y asas de 14 px. */
+  --recuadro-seleccion-ancho: 220px;
+  --recuadro-seleccion-alto: 160px;
+  --recuadro-seleccion-borde: 3px;
+  --recuadro-seleccion-asa: 14px;
+  --recuadro-seleccion-opacidad: 0.14;
+  /* Barra de progreso de la descarga (4.1): pista de 8 px. */
+  --barra-descarga-alto: 8px;
+  --icono-estado: 16px;
   --paso-recorrido-ancho: 288px;
   --marcador-lider-tamano: 36px;
   --marcador-lider-corona-ancho: 20px;
@@ -251,6 +260,8 @@
   --movimiento-curva: cubic-bezier(0.23, 1, 0.32, 1);
   --movimiento-pantalla: 250ms;
   --movimiento-modal: 200ms;
+  /* La barra de descarga es lo único lineal: avanza al ritmo de la descarga. */
+  --movimiento-descarga: 800ms linear;
 }
 
 @media (max-width: 430px) {

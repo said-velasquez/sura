@@ -11,5 +11,7 @@
     "L-03": [248.5, 600]
   },
   "_notaAlerta": "1.5 Pin de última posición: zona de búsqueda (esquina de arriba a la izquierda, 220 px) y pin (centro horizontal y borde de arriba de los datos), en las coordenadas de 1.0: las de 1.5 en Figma menos el desplazamiento del mapa (60, -73).",
-  "alerta": { "zonaDeBusqueda": [30, 293], "pin": [140, 347] }
+  "alerta": { "zonaDeBusqueda": [30, 293], "pin": [140, 347] },
+  "_notaSector": "4.1 Descargar sector: esquina de arriba a la izquierda del Recuadro de selección (220 x 160).",
+  "sector": { "recuadro": [86, 150] }
 }

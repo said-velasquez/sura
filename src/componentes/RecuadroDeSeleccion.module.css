@@ -1,0 +1,78 @@
+.recuadro {
+  position: relative;
+  width: var(--recuadro-seleccion-ancho);
+  height: var(--recuadro-seleccion-alto);
+  animation: aparecer var(--movimiento-modal) var(--movimiento-curva);
+}
+
+.dibujo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.relleno {
+  fill: var(--color-mapa-ruta);
+  fill-opacity: var(--recuadro-seleccion-opacidad);
+  rx: var(--radio-sm);
+}
+
+.contorno {
+  width: calc(100% - var(--recuadro-seleccion-borde));
+  height: calc(100% - var(--recuadro-seleccion-borde));
+  fill: none;
+  stroke: var(--color-mapa-ruta);
+  stroke-dasharray: 10 8;
+  stroke-width: var(--recuadro-seleccion-borde);
+  rx: calc(var(--radio-sm) - var(--recuadro-seleccion-borde) / 2);
+}
+
+.asa {
+  position: absolute;
+  width: var(--recuadro-seleccion-asa);
+  height: var(--recuadro-seleccion-asa);
+  border: var(--recuadro-seleccion-borde) solid var(--color-mapa-ruta);
+  border-radius: var(--radio-total);
+  background: var(--color-mapa-seguidor);
+}
+
+.arribaIzquierda {
+  top: calc(var(--recuadro-seleccion-asa) / -2);
+  left: calc(var(--recuadro-seleccion-asa) / -2);
+}
+
+.arribaDerecha {
+  top: calc(var(--recuadro-seleccion-asa) / -2);
+  right: calc(var(--recuadro-seleccion-asa) / -2);
+}
+
+.abajoIzquierda {
+  bottom: calc(var(--recuadro-seleccion-asa) / -2);
+  left: calc(var(--recuadro-seleccion-asa) / -2);
+}
+
+.abajoDerecha {
+  right: calc(var(--recuadro-seleccion-asa) / -2);
+  bottom: calc(var(--recuadro-seleccion-asa) / -2);
+}
+
+.etiqueta {
+  position: absolute;
+  top: var(--espacio-12);
+  left: var(--espacio-12);
+  padding: var(--espacio-2) var(--espacio-8);
+  border-radius: var(--radio-sm);
+  background: var(--color-fondo-superficie);
+  color: var(--color-texto-principal);
+  font: var(--texto-etiqueta-medium);
+  white-space: nowrap;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}

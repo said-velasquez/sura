@@ -1,0 +1,43 @@
+.barra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+  width: 100%;
+}
+
+.textos {
+  display: flex;
+  justify-content: space-between;
+  font: var(--texto-etiqueta-medium);
+  white-space: nowrap;
+}
+
+.estado {
+  color: var(--color-texto-principal);
+}
+
+.porcentaje {
+  color: var(--color-texto-enlace);
+}
+
+.pista {
+  height: var(--barra-descarga-alto);
+  overflow: hidden;
+  border-radius: var(--radio-total);
+  background: var(--color-borde-sutil);
+}
+
+.avance {
+  height: 100%;
+  border-radius: var(--radio-total);
+  background: var(--color-accion-principal);
+  transition: width var(--movimiento-descarga);
+}
+
+.completada .porcentaje {
+  color: var(--color-estado-correcto-texto);
+}
+
+.completada .avance {
+  background: var(--color-estado-correcto);
+}
