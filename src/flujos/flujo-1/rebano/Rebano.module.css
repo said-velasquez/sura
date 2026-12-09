@@ -1,0 +1,77 @@
+/* Pantallas de Rebaño (3.0 y 3.1): fondo de la app, "Contenido" con margen 16 y separación 24. */
+.pantalla {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: var(--zona-segura-arriba);
+  background: var(--color-fondo-app);
+  animation: entrar var(--movimiento-pantalla) var(--movimiento-curva);
+}
+
+.contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-24);
+  min-height: 0;
+  padding: var(--espacio-16);
+  overflow-y: auto;
+}
+
+.repartido {
+  justify-content: space-between;
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.titulo {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-1-semibold);
+}
+
+.resumen {
+  color: var(--color-texto-secundario);
+  font: var(--texto-cuerpo-regular);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+}
+
+.nota,
+.tituloDeGrupo {
+  color: var(--color-texto-secundario);
+}
+
+.nota {
+  font: var(--texto-leyenda-regular);
+}
+
+.tituloDeGrupo {
+  font: var(--texto-sobrelinea);
+}
+
+.detalle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-16);
+}
+
+.botones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+  }
+}

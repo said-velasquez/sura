@@ -1,0 +1,60 @@
+.tarjeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--espacio-16);
+  border: 0;
+  border-radius: var(--radio-lg);
+  background: var(--color-fondo-superficie);
+  box-shadow: var(--sombra-tarjeta);
+  text-align: left;
+  cursor: pointer;
+}
+
+.seleccionado {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: calc(var(--espacio-2) * -1);
+  padding: calc(var(--espacio-16) + var(--espacio-2));
+}
+
+.tarjeta:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: var(--espacio-2);
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.nombre {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-3-semibold);
+}
+
+.detalle {
+  color: var(--color-texto-secundario);
+  font: var(--texto-leyenda-regular);
+}
+
+.estado {
+  display: flex;
+  gap: var(--espacio-4);
+  align-items: center;
+  color: var(--color-estado-correcto-texto);
+  font: var(--texto-leyenda-regular);
+}
+
+.punto {
+  width: var(--espacio-8);
+  height: var(--espacio-8);
+  border-radius: var(--radio-total);
+  background: var(--color-estado-correcto);
+}
+
+.icono {
+  flex-shrink: 0;
+  color: var(--color-texto-secundario);
+}

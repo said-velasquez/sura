@@ -1,0 +1,30 @@
+/* Indicador de batería, de señal y Zero Shock: icono de 20 px y valor en Etiqueta/Medium, del mismo color. */
+.indicador {
+  display: inline-flex;
+  gap: var(--espacio-4);
+  align-items: center;
+  font: var(--texto-etiqueta-medium);
+  white-space: nowrap;
+}
+
+.indicador svg {
+  flex-shrink: 0;
+  width: var(--icono-indicador);
+  height: var(--icono-indicador);
+}
+
+.correcto {
+  color: var(--color-estado-correcto-texto);
+}
+
+.normal {
+  color: var(--color-texto-principal);
+}
+
+.aviso {
+  color: var(--color-estado-aviso-texto);
+}
+
+.neutro {
+  color: var(--color-estado-neutro);
+}
