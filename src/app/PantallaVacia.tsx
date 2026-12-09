@@ -5,7 +5,10 @@
 // Textos de los botones: si en Figma la acción es un Botón, se usa su texto tal cual
 // ("Siguiente", "Ver dónde buscarlo"...). Si en Figma se llega tocando otra cosa (el chip del lote,
 // un botón de herramienta, una tarjeta, una papelera o un tiempo de espera), el botón lleva el
-// número y el nombre de la pantalla a la que va.
+// número y el nombre de la pantalla a la que va. Cuando lo que se toca en Figma es un componente
+// propio (el Campo de búsqueda, un Resultado de búsqueda...), la pantalla lo pasa como contenido
+// y se muestra encima de los botones.
+import type { ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import Boton from '../componentes/Boton'
 import type { EstadoDeBoton, TipoDeBoton } from '../componentes/Boton'
@@ -20,6 +23,8 @@ export type BotonDeNavegacion = {
   atras?: boolean
   tipo?: TipoDeBoton
   estado?: EstadoDeBoton
+  /** Icono de Lucide, si el Botón de Figma lo lleva. */
+  icono?: ReactNode
   /** Se ejecuta antes de navegar (solo para el estado de navegación del store). */
   alPulsar?: () => void
 }
@@ -31,6 +36,8 @@ type Props = {
   /** Muestra el mapa de fondo (pantallas sobre el mapa). */
   sobreElMapa?: boolean
   botones: BotonDeNavegacion[]
+  /** Componentes de Figma que se tocan para navegar y no son un Botón. */
+  children?: ReactNode
 }
 
 /**
@@ -43,7 +50,7 @@ export function useEstadoDePantalla<T extends string>(estados: readonly T[]): T 
   return estados.find((e) => e === pedido) ?? estados[0]
 }
 
-export default function PantallaVacia({ numero, nombre, estado, sobreElMapa = false, botones }: Props) {
+export default function PantallaVacia({ numero, nombre, estado, sobreElMapa = false, botones, children }: Props) {
   const navegar = useNavigate()
 
   return (
@@ -53,6 +60,7 @@ export default function PantallaVacia({ numero, nombre, estado, sobreElMapa = fa
         {numero && <p className={estilos.numero}>{numero}</p>}
         <h1 className={estilos.nombre}>{nombre}</h1>
         {estado && <p className={estilos.estado}>Estado: {estado}</p>}
+        {children && <div className={estilos.contenido}>{children}</div>}
         <div className={estilos.botones}>
           {botones.map((b) => (
             <Boton
@@ -61,6 +69,7 @@ export default function PantallaVacia({ numero, nombre, estado, sobreElMapa = fa
               texto={b.texto}
               tipo={b.tipo}
               estado={b.estado}
+              icono={b.icono}
               onClick={() => {
                 b.alPulsar?.()
                 if (b.atras) navegar(-1)

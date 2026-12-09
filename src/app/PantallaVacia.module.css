@@ -36,6 +36,13 @@
   font: var(--texto-leyenda-regular);
 }
 
+.contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+  margin-top: var(--espacio-16);
+}
+
 .botones {
   display: flex;
   flex-direction: column;

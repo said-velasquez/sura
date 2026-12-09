@@ -1,0 +1,53 @@
+.campo {
+  display: flex;
+  gap: var(--espacio-8);
+  align-items: center;
+  width: 100%;
+  height: var(--tamano-toque-min);
+  padding: var(--espacio-12) var(--espacio-16);
+  border: var(--campo-borde) solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background: var(--color-fondo-superficie);
+  box-shadow: var(--sombra-flotante);
+  font: var(--texto-cuerpo-regular);
+  text-align: left;
+  cursor: text;
+}
+
+.campo:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: var(--espacio-2);
+}
+
+.escribiendo {
+  border: var(--campo-borde-foco) solid var(--color-borde-foco);
+}
+
+.icono {
+  flex-shrink: 0;
+  width: var(--tamano-icono);
+  height: var(--tamano-icono);
+  color: var(--color-texto-principal);
+}
+
+.pista,
+.texto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pista {
+  color: var(--color-texto-secundario);
+}
+
+.texto {
+  color: var(--color-texto-principal);
+}
+
+.cursor {
+  flex-shrink: 0;
+  width: var(--campo-cursor-ancho);
+  height: var(--campo-cursor-alto);
+  background: var(--color-borde-foco);
+}

@@ -203,6 +203,11 @@
   --modal-ancho: 345px;
   --barra-progreso-alto: 4px;
   --borde-fino: 1px;
+  --campo-borde: 1.5px;
+  --campo-borde-foco: 2px;
+  --campo-cursor-ancho: 2px;
+  --campo-cursor-alto: 22px;
+  --resultado-busqueda-alto: 54px;
   --logo-completo-ancho: 137.219px;
   --logo-completo-alto: 40.152px;
   --logo-inicio-ancho: 44.971px;
