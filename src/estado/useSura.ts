@@ -9,17 +9,18 @@ import lotes from '../datos/lotes.json'
 import lideres from '../datos/lideres.json'
 import alertas from '../datos/alertas.json'
 import datosDeSectores from '../datos/sectores.json'
-import zonas from '../datos/zonas.json'
 import collaresAlta from '../datos/collares-alta.json'
 import loteNuevo from '../datos/lote-nuevo.json'
 import type { VistaDelMapa } from '../componentes/MapaDeFondo'
+import { horaActual, nombrarZonas, type ClaveDeZona, type EstadoDeEnvio, type ZonasDelLote } from './zonas'
+
+export type { EstadoDeEnvio, ZonasDelLote } from './zonas'
 
 export type Usuario = typeof usuario
 export type Lote = (typeof lotes)[number]
 export type Lider = (typeof lideres)[number]
 export type Alerta = (typeof alertas)[number]
 export type Sector = (typeof datosDeSectores.sectores)[number]
-export type Zona = (typeof zonas)[number]
 export type CollaresAlta = typeof collaresAlta
 export type LoteNuevo = typeof loteNuevo
 
@@ -33,10 +34,6 @@ export type Franja = { desde: Punto; hasta: Punto }
 /** Lo que se dibuja en el modo edición (1.2 a 1.4) y todavía no se ha enviado a los collares. */
 export type Borrador = { potrero: Punto[] | null; bloqueos: Franja[]; ruta: Punto[] }
 
-/** Activa: los collares tienen la ruta. Pendiente de envío: guardada en el móvil sin cobertura. */
-export type EstadoDeEnvio = 'Activa' | 'Pendiente de envío'
-/** Zonas que ya se han enviado (o que esperan cobertura para enviarse). */
-export type ZonasEnviadas = Borrador & { estado: EstadoDeEnvio }
 
 const BORRADOR_VACIO: Borrador = { potrero: null, bloqueos: [], ruta: [] }
 
@@ -48,7 +45,6 @@ type EstadoDeSura = {
   alertas: Alerta[]
   sectores: Sector[]
   ultimaSincronizacion: string
-  zonas: Zona[]
   collaresAlta: CollaresAlta
   /** Lote que se crea en Añadir lote (Novillas) y sus collares. */
   loteNuevo: LoteNuevo
@@ -85,12 +81,18 @@ type EstadoDeSura = {
   deshacer: () => void
   /** Descartar los cambios: borra la zona, los bloqueos y la ruta sin enviar. */
   descartarBorrador: () => void
-  /** Zonas enviadas que se ven en 1.0 (null hasta el primer envío). */
-  zonasEnviadas: ZonasEnviadas | null
-  /** Termina el envío: el borrador pasa a zonas activas o pendientes de envío. */
+  /** Zonas enviadas de cada lote, por id del lote (vacío hasta el primer envío). Se ven en 1.0 y en Zonas. */
+  zonasPorLote: Record<string, ZonasDelLote>
+  /** Termina el envío: el borrador pasa a ser las zonas del lote activo, con sus nombres. */
   enviarBorrador: (estado: EstadoDeEnvio) => void
   /** Al recuperar la cobertura, las zonas pendientes se envían. */
   confirmarEnvioPendiente: () => void
+  /** Zonas (5.1): "Editar forma" o "Dibujar" abre el modo edición del lote con lo que se conserva. */
+  editarZonas: (loteId: string, borrador: Borrador) => void
+  /** Zonas (5.2): cambia el nombre de una zona. */
+  cambiarNombreDeZona: (loteId: string, clave: ClaveDeZona, nombre: string) => void
+  /** Zonas (5.3): elimina una zona. Sin potrero, el lote también pierde su ruta. */
+  eliminarZona: (loteId: string, clave: ClaveDeZona) => void
 
   // Alertas
   /** Hay una alerta de fuga abierta: la pestaña Alertas muestra el contador y 2.2. */
@@ -115,7 +117,6 @@ export const useSura = create<EstadoDeSura>()((set) => ({
   alertas,
   sectores: datosDeSectores.sectores,
   ultimaSincronizacion: datosDeSectores.ultimaSincronizacion,
-  zonas,
   collaresAlta,
   loteNuevo,
 
@@ -149,11 +150,51 @@ export const useSura = create<EstadoDeSura>()((set) => ({
         : {},
     ),
   descartarBorrador: () => set({ borrador: BORRADOR_VACIO, historialDelBorrador: [] }),
-  zonasEnviadas: null,
+  zonasPorLote: {},
   enviarBorrador: (estado) =>
-    set((s) => ({ zonasEnviadas: { ...s.borrador, estado }, borrador: BORRADOR_VACIO, historialDelBorrador: [] })),
+    set((s) => {
+      const { borrador } = s
+      const nombres = nombrarZonas(s.zonasPorLote[s.loteActivoId], borrador)
+      const zonas: ZonasDelLote = {
+        potrero: borrador.potrero && { nombre: nombres.potrero, puntos: borrador.potrero },
+        bloqueos: borrador.bloqueos.map((franja, i) => ({ nombre: nombres.bloqueos[i], franja })),
+        ruta: borrador.ruta.length ? { nombre: nombres.ruta, puntos: borrador.ruta } : null,
+        estado,
+        hora: horaActual(),
+      }
+      return { zonasPorLote: { ...s.zonasPorLote, [s.loteActivoId]: zonas }, borrador: BORRADOR_VACIO, historialDelBorrador: [] }
+    }),
   confirmarEnvioPendiente: () =>
-    set((s) => (s.zonasEnviadas?.estado === 'Pendiente de envío' ? { zonasEnviadas: { ...s.zonasEnviadas, estado: 'Activa' } } : {})),
+    set((s) => ({
+      zonasPorLote: Object.fromEntries(
+        Object.entries(s.zonasPorLote).map(([id, z]) => [id, z.estado === 'Pendiente de envío' ? { ...z, estado: 'Activa' } : z]),
+      ),
+    })),
+  editarZonas: (loteActivoId, borrador) => set({ loteActivoId, borrador, historialDelBorrador: [] }),
+  cambiarNombreDeZona: (loteId, clave, nombre) =>
+    set((s) => {
+      const z = s.zonasPorLote[loteId]
+      if (!z) return {}
+      const cambiadas: ZonasDelLote =
+        clave === 'potrero'
+          ? { ...z, potrero: z.potrero && { ...z.potrero, nombre } }
+          : clave === 'ruta'
+            ? { ...z, ruta: z.ruta && { ...z.ruta, nombre } }
+            : { ...z, bloqueos: z.bloqueos.map((b, i) => (`bloqueo-${i}` === clave ? { ...b, nombre } : b)) }
+      return { zonasPorLote: { ...s.zonasPorLote, [loteId]: cambiadas } }
+    }),
+  eliminarZona: (loteId, clave) =>
+    set((s) => {
+      const z = s.zonasPorLote[loteId]
+      if (!z) return {}
+      const sinLaZona: ZonasDelLote =
+        clave === 'potrero'
+          ? { ...z, potrero: null, ruta: null }
+          : clave === 'ruta'
+            ? { ...z, ruta: null }
+            : { ...z, bloqueos: z.bloqueos.filter((_, i) => `bloqueo-${i}` !== clave) }
+      return { zonasPorLote: { ...s.zonasPorLote, [loteId]: sinLaZona } }
+    }),
 
   alertaAbierta: false,
   alertaResuelta: false,

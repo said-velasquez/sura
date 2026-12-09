@@ -18,6 +18,7 @@ import RebanoEnElMapa from '../../../componentes/RebanoEnElMapa'
 import ZonaBloqueada from '../../../componentes/ZonaBloqueada'
 import ZonaDePasto from '../../../componentes/ZonaDePasto'
 import { useLoteActivo, useSura } from '../../../estado/useSura'
+import { tieneZonas } from '../../../estado/zonas'
 
 type Props = {
   /** 1.1: solo se ven los líderes y el Botón Solo líderes va encendido. */
@@ -29,22 +30,33 @@ type Props = {
 export default function MapaInicio({ soloLideres = false, children }: Props) {
   const navegar = useNavigate()
   const lote = useLoteActivo()
-  const zonas = useSura((s) => s.zonasEnviadas)
+  const zonas = useSura((s) => s.zonasPorLote[s.loteActivoId])
   // Sin zonas enviadas, el chip dice cuántos líderes tienen el collar conectado.
-  const estado: EstadoDeCabecera = zonas ? (zonas.estado === 'Activa' ? 'Zonas activas' : 'Pendiente de envío') : 'Normal'
+  const estado: EstadoDeCabecera = tieneZonas(zonas)
+    ? zonas.estado === 'Activa'
+      ? 'Zonas activas'
+      : 'Pendiente de envío'
+    : 'Normal'
 
   return (
     <PantallaDelMapa
       mapa={
         <>
-          {zonas?.potrero && <ZonaDePasto puntos={zonas.potrero} estado={zonas.estado} />}
+          {/* Las zonas enviadas llevan su nombre (SCRUM-168: el nombre cambiado en Zonas se ve en el mapa). */}
+          {zonas?.potrero && (
+            <ZonaDePasto
+              puntos={zonas.potrero.puntos}
+              estado={zonas.estado}
+              etiqueta={zonas.estado === 'Activa' ? zonas.potrero.nombre : `${zonas.potrero.nombre}: pendiente de envío`}
+            />
+          )}
           {zonas?.bloqueos.map((b, i) => (
             <ZonaBloqueada
               key={i}
-              desde={b.desde}
-              hasta={b.hasta}
+              desde={b.franja.desde}
+              hasta={b.franja.hasta}
               estado={zonas.estado === 'Activa' ? 'Activa' : 'Borrador'}
-              etiqueta="Carretera bloqueada"
+              etiqueta={b.nombre}
             />
           ))}
           <RebanoEnElMapa soloLideres={soloLideres} lideres={lote.lideres} />

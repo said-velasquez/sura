@@ -6,11 +6,13 @@
 import { useNavigate } from 'react-router'
 import Modal from '../../../componentes/Modal'
 import { useSura } from '../../../estado/useSura'
-import { nombresDeLasZonas } from './nombres'
+import { enumerar, nombrarZonas } from '../../../estado/zonas'
 
 export default function SincronizacionCompletada() {
   const navegar = useNavigate()
-  const bloqueos = useSura((s) => s.borrador.bloqueos.length)
+  const previas = useSura((s) => s.zonasPorLote[s.loteActivoId])
+  const borrador = useSura((s) => s.borrador)
+  const nombres = nombrarZonas(previas, borrador)
   const enviarBorrador = useSura((s) => s.enviarBorrador)
   const terminar = (destino: string) => {
     navegar(destino, { replace: true })
@@ -20,7 +22,7 @@ export default function SincronizacionCompletada() {
     <Modal
       tipo="Éxito"
       titulo="Mapas guardados y collares actualizados"
-      texto={`Los líderes ya tienen la ruta y el mapa funciona aunque te quedes sin cobertura. Se guardan como ${nombresDeLasZonas(bloqueos)}: puedes cambiarlos en la pestaña Zonas.`}
+      texto={`Los líderes ya tienen la ruta y el mapa funciona aunque te quedes sin cobertura. Se guardan como ${enumerar([nombres.potrero, ...nombres.bloqueos, nombres.ruta])}: puedes cambiarlos en la pestaña Zonas.`}
       accionPrincipal={{ texto: 'Aceptar', onClick: () => terminar('/mapa') }}
       accionSecundaria={{ texto: 'Ver en Zonas', onClick: () => terminar('/zonas') }}
     />

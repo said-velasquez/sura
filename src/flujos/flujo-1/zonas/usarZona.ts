@@ -1,12 +1,23 @@
-// Zona de la ruta (/zonas/:zonaId/...). Su tipo (Potrero, Zona bloqueada o Ruta) decide
+// Zona de la ruta (/zonas/:loteId/:clave/...). Su tipo (Potrero, Zona bloqueada o Ruta) decide
 // qué versión de Figma se muestra en 5.1, 5.2 y 5.3.
 import { useParams } from 'react-router'
 import { useSura } from '../../../estado/useSura'
+import { zonaDeLaClave } from '../../../estado/zonas'
 
 export function useZonaDeLaRuta() {
-  const { zonaId } = useParams()
-  return useSura((s) => s.zonas.find((z) => z.id === zonaId))
+  const { loteId = '', clave = '' } = useParams()
+  const lote = useSura((s) => s.lotes.find((l) => l.id === loteId))
+  const zonas = useSura((s) => s.zonasPorLote[loteId])
+  const zona = zonaDeLaClave(zonas, clave)
+  return { lote, zonas, clave, zona, volver: `/zonas?lote=${loteId}` }
 }
 
-/** Vuelta a 5.0 con las zonas guardadas. */
-export const VOLVER_A_ZONAS = '/zonas?estado=con-zonas'
+/** "del Lote Producción" o "del lote Vacas Secas". */
+export function delLote(nombre: string) {
+  return nombre.startsWith('Lote ') ? `del ${nombre}` : `del lote ${nombre}`
+}
+
+/** "El Lote Producción" o "El lote Vacas Secas". */
+export function elLote(nombre: string) {
+  return nombre.startsWith('Lote ') ? `El ${nombre}` : `El lote ${nombre}`
+}

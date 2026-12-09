@@ -28,6 +28,22 @@
   animation: subir var(--movimiento-pantalla) var(--movimiento-curva);
 }
 
+.compacta {
+  gap: var(--espacio-8);
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: var(--espacio-8) 0;
+}
+
+.subtitulo {
+  color: var(--color-texto-secundario);
+  font: var(--texto-leyenda-regular);
+}
+
 .agarre {
   align-self: center;
   width: var(--agarre-ancho);

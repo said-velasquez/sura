@@ -217,6 +217,12 @@
   --insignia-tamano: 44px;
   --agarre-ancho: 36px;
   --hoja-padding-abajo: 40px;
+  /* Tarjeta de zona: el fondo de la miniatura de Zona bloqueada es el color de alerta al 12 %. */
+  --tarjeta-zona-bloqueada-opacidad: 12%;
+  --tarjeta-zona-sin-potrero-borde: 1.5px;
+  /* Estado vacío de Zonas (5.0b): círculo de 72 px con el icono de 36 px. */
+  --estado-vacio-circulo: 72px;
+  --estado-vacio-icono: 36px;
   --mensaje-separacion-compacta: 20px;
   --mapa-finca-alto: 220px;
   --punto-finca-tamano: 40px;

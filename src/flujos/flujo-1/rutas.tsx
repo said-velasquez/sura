@@ -76,7 +76,7 @@ export const rutasFlujo1ConPestanas: RouteObject[] = [
   { path: 'rebano', element: <ListaDeLotes /> },
   { path: 'rebano/:loteId', element: <DetalleDeLote /> },
   { path: 'zonas', element: <Zonas /> },
-  { path: 'zonas/:zonaId/opciones', element: <OpcionesDeZona /> },
-  { path: 'zonas/:zonaId/nombre', element: <CambiarNombre /> },
-  { path: 'zonas/:zonaId/eliminar', element: <ConfirmarEliminacion /> },
+  { path: 'zonas/:loteId/:clave/opciones', element: <OpcionesDeZona /> },
+  { path: 'zonas/:loteId/:clave/nombre', element: <CambiarNombre /> },
+  { path: 'zonas/:loteId/:clave/eliminar', element: <ConfirmarEliminacion /> },
 ]

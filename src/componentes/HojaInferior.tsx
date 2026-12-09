@@ -1,26 +1,38 @@
-// Hoja inferior (0.5c y 3.3c "Escribe el número de serie"): sube desde abajo sobre la pantalla
-// oscurecida con el velo. Tocar fuera la cierra. Lleva el agarre, el título, su contenido y los
-// botones en fila.
+// Hoja inferior (0.5c y 3.3c "Escribe el número de serie", 5.1 Opciones y 5.2 Cambiar nombre):
+// sube desde abajo sobre la pantalla oscurecida con el velo. Tocar fuera la cierra. Lleva el agarre,
+// el título, su contenido y los botones en fila.
+// Compacta (5.1): separación de 8 entre filas y una cabecera con el título y un subtítulo.
 import type { ReactNode } from 'react'
 import estilos from './HojaInferior.module.css'
 
 type Props = {
   titulo: string
+  /** Leyenda debajo del título (5.1: "Potrero activo del Lote Producción, desde hoy 10:15"). */
+  subtitulo?: string
+  /** Separación de 8 entre filas, como la hoja de opciones de 5.1. */
+  compacta?: boolean
   onCerrar: () => void
   children: ReactNode
   /** Botones de la hoja, en fila. */
-  acciones: ReactNode
+  acciones?: ReactNode
 }
 
-export default function HojaInferior({ titulo, onCerrar, children, acciones }: Props) {
+export default function HojaInferior({ titulo, subtitulo, compacta = false, onCerrar, children, acciones }: Props) {
   return (
     <div className={estilos.velo}>
       <button type="button" className={estilos.fuera} aria-label="Cerrar" onClick={onCerrar} />
-      <div className={estilos.hoja} role="dialog" aria-modal="true" aria-label={titulo}>
+      <div className={`${estilos.hoja} ${compacta ? estilos.compacta : ''}`} role="dialog" aria-modal="true" aria-label={titulo}>
         <span className={estilos.agarre} aria-hidden="true" />
-        <h2 className={estilos.titulo}>{titulo}</h2>
+        {subtitulo ? (
+          <div className={estilos.cabecera}>
+            <h2 className={estilos.titulo}>{titulo}</h2>
+            <p className={estilos.subtitulo}>{subtitulo}</p>
+          </div>
+        ) : (
+          <h2 className={estilos.titulo}>{titulo}</h2>
+        )}
         {children}
-        <div className={estilos.acciones}>{acciones}</div>
+        {acciones && <div className={estilos.acciones}>{acciones}</div>}
       </div>
     </div>
   )

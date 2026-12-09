@@ -1,0 +1,182 @@
+/* Pantallas de Zonas (5.0 a 5.3): fondo de la app, "Contenido" con margen 16 y separación 24. */
+.pantalla {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: var(--zona-segura-arriba);
+  background: var(--color-fondo-app);
+}
+
+.contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-24);
+  min-height: 0;
+  padding: var(--espacio-16);
+  overflow-y: auto;
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.titulo {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-1-semibold);
+}
+
+.resumen {
+  color: var(--color-texto-secundario);
+  font: var(--texto-cuerpo-regular);
+}
+
+/* Chips de los lotes: el elegido en petróleo; el resto, superficie con borde sutil. */
+.lotes {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--espacio-8);
+  align-items: center;
+  overflow-x: auto;
+}
+
+.lote {
+  flex-shrink: 0;
+  padding: var(--espacio-8) var(--espacio-16);
+  border: var(--borde-fino) solid var(--color-borde-sutil);
+  border-radius: var(--radio-total);
+  background: var(--color-fondo-superficie);
+  color: var(--color-texto-principal);
+  font: var(--texto-etiqueta-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.loteElegido {
+  border-color: var(--color-accion-principal);
+  background: var(--color-accion-principal);
+  color: var(--color-texto-invertido);
+}
+
+.lote:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: var(--espacio-2);
+}
+
+.zonas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-24);
+}
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+}
+
+.tituloDeSeccion,
+.nota {
+  color: var(--color-texto-secundario);
+}
+
+.tituloDeSeccion {
+  font: var(--texto-sobrelinea);
+}
+
+.nota {
+  font: var(--texto-leyenda-regular);
+}
+
+/* 5.0b: lote sin zonas. */
+.sinZonas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-16);
+  align-items: center;
+  padding-top: var(--espacio-48);
+  text-align: center;
+}
+
+.icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--estado-vacio-circulo);
+  height: var(--estado-vacio-circulo);
+  border-radius: var(--radio-total);
+  background: var(--color-accion-secundaria);
+  color: var(--color-accion-principal);
+}
+
+.icono svg {
+  width: var(--estado-vacio-icono);
+  height: var(--estado-vacio-icono);
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+}
+
+.tituloVacio {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-3-semibold);
+}
+
+/* 5.1: filas de opciones de la hoja. */
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+}
+
+.opcion {
+  display: flex;
+  gap: var(--espacio-16);
+  align-items: center;
+  width: 100%;
+  min-height: var(--tamano-boton-alto);
+  padding: var(--espacio-12) 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-texto-principal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.opcion:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: var(--espacio-2);
+}
+
+.opcion > svg {
+  flex-shrink: 0;
+}
+
+.textosDeOpcion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.nombreDeOpcion {
+  font: var(--texto-cuerpo-grande-medium);
+}
+
+.detalleDeOpcion {
+  color: var(--color-texto-secundario);
+  font: var(--texto-leyenda-regular);
+}
+
+.peligro {
+  color: var(--color-estado-alerta);
+}
+
+.peligro .nombreDeOpcion {
+  color: var(--color-estado-alerta-texto);
+}

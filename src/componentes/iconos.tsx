@@ -34,3 +34,8 @@ export const IconoRuta = createLucideIcon('Ruta', [
     },
   ],
 ])
+
+/** Editar: lápiz para cambiar el nombre de una zona (5.1). */
+export const IconoEditar = createLucideIcon('Editar', [
+  ['path', { d: 'M13.5 4.5L17.5 8.5M4 18V14L15 3L19 7L8 18H4Z', key: 'editar' }],
+])
