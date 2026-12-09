@@ -40,10 +40,11 @@
   pointer-events: none;
 }
 
-/* Fila de abajo: la atribución a la izquierda y las herramientas a la derecha, alineadas abajo. */
+/* Fila de abajo: la atribución a la izquierda y las herramientas a la derecha, alineadas abajo.
+   Hueco de 8 para que la atribución quepa en una línea a 390 px junto a la columna de botones. */
 .fila {
   display: flex;
-  gap: var(--espacio-12);
+  gap: var(--espacio-8);
   align-items: flex-end;
   justify-content: flex-end;
   align-self: stretch;

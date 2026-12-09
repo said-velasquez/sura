@@ -6,7 +6,8 @@ import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import type { Map as MapaMapLibre } from 'maplibre-gl'
 import { MapPin } from 'lucide-react'
-import { cargarMapLibre, estiloDeSatelite, plegarAtribucion } from '../../../componentes/MapaDeFondo'
+import { cargarMapLibre, estiloDeSatelite } from '../../../componentes/MapaDeFondo'
+import AtribucionDelMapa from '../../../componentes/AtribucionDelMapa'
 import type { Coordenadas } from '../../../estado/useSura'
 import estilos from './MapaDeLaFinca.module.css'
 
@@ -46,12 +47,12 @@ export default function MapaDeLaFinca({ punto, volarA, nombreDeFinca, onMarcar, 
         center: inicial && !destino ? inicial : VISTA_GENERAL.centro,
         zoom: inicial && !destino ? ZOOM_FINCA : VISTA_GENERAL.zoom,
         interactive: false,
-        attributionControl: { compact: true },
+        // La atribución de Esri va como texto fijo (AtribucionDelMapa), no con el control de MapLibre.
+        attributionControl: false,
         style: estiloDeSatelite(CLAVE_ARCGIS),
       })
       // El punto está 10 px por encima del centro del mapa, como en Figma.
       m.setPadding({ top: 0, bottom: 20, left: 0, right: 0 })
-      plegarAtribucion(m)
       mapa.current = m
       m.on('click', (e) => {
         if (!ultimo.current.punto) return
@@ -99,6 +100,9 @@ export default function MapaDeLaFinca({ punto, volarA, nombreDeFinca, onMarcar, 
             <span className={estilos.etiqueta}>{nombreDeFinca}</span>
           </>
         )}
+        <div className={estilos.atribucion}>
+          <AtribucionDelMapa />
+        </div>
       </div>
       {children}
     </div>

@@ -1,17 +1,15 @@
+/* Texto blanco sin fondo, con una sombra oscura suave para que se lea sobre el satélite. */
 .atribucion {
   flex: 0 1 auto;
   min-width: 0;
-  padding: var(--espacio-2) var(--espacio-8);
-  border-radius: var(--radio-sm);
-  background: color-mix(in srgb, var(--color-fondo-superficie) var(--atribucion-opacidad-fondo), transparent);
-  color: var(--color-texto-principal);
+  color: var(--color-texto-invertido);
   font: var(--texto-leyenda-regular);
+  text-shadow: var(--sombra-texto-mapa);
   pointer-events: none;
 }
 
-.linea {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
+/* Cada parte va entera: si no cabe todo en una línea, se corta entre las dos partes. */
+.parte {
+  display: inline-block;
   white-space: nowrap;
 }

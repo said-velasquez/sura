@@ -178,6 +178,8 @@
   --sombra-tarjeta: 0px 2px 8px 0px #1414170d, 0px 1px 2px 0px #1414170d;
   --sombra-flotante: 0px 6px 16px 0px #1414172e, 0px 1px 3px 0px #1414171f;
   --sombra-modal: 0px 16px 40px 0px #14141747, 0px 4px 12px 0px #1414171f;
+  /* Texto sobre el satélite (atribución de Esri): sombra oscura suave para que se lea el blanco. */
+  --sombra-texto-mapa: 0px 1px 2px #141417b3, 0px 0px 6px #14141780;
 
   /* ===== Retícula/Móvil 4 columnas ===== */
 
@@ -245,8 +247,6 @@
   /* Barra de progreso de la descarga (4.1): pista de 8 px. */
   --barra-descarga-alto: 8px;
   --icono-estado: 16px;
-  /* Atribución de Esri sobre el satélite: fondo blanco al 80 % para que se lea. */
-  --atribucion-opacidad-fondo: 80%;
   --paso-recorrido-ancho: 288px;
   --marcador-lider-tamano: 36px;
   --marcador-lider-corona-ancho: 20px;

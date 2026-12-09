@@ -17,6 +17,15 @@
   height: 100%;
 }
 
+/* Atribución de Esri: abajo a la izquierda, sin recibir el dedo. */
+.atribucion {
+  position: absolute;
+  bottom: var(--espacio-8);
+  left: var(--espacio-8);
+  max-width: calc(100% - 2 * var(--espacio-8));
+  pointer-events: none;
+}
+
 /* "Punto de la finca": 40 × 40, centrado y con su centro 10 px por encima del centro del mapa. */
 .punto {
   position: absolute;
