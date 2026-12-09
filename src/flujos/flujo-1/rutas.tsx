@@ -9,6 +9,7 @@ import Recorrido from './bienvenida-y-recorrido/Recorrido'
 import Entrar from './cuenta-y-alta/0-1-Entrar'
 import CrearCuenta from './cuenta-y-alta/0-2-CrearCuenta'
 import AltaFinca from './cuenta-y-alta/0-3-AltaFinca'
+import BuscarUbicacion from './cuenta-y-alta/0-3b-BuscarUbicacion'
 import AltaPrimerLote from './cuenta-y-alta/0-4-AltaPrimerLote'
 import AltaBuscandoCollares from './cuenta-y-alta/0-5-AltaBuscandoCollares'
 import CollaresEncontrados from './cuenta-y-alta/0-5b-CollaresEncontrados'
@@ -44,6 +45,7 @@ export const rutasFlujo1SinPestanas: RouteObject[] = [
   { path: 'entrar', element: <Entrar /> },
   { path: 'crear-cuenta', element: <CrearCuenta /> },
   { path: 'alta/finca', element: <AltaFinca /> },
+  { path: 'alta/finca/buscar', element: <BuscarUbicacion /> },
   { path: 'alta/lote', element: <AltaPrimerLote /> },
   { path: 'alta/collares', element: <AltaBuscandoCollares /> },
   { path: 'alta/collares-encontrados', element: <CollaresEncontrados /> },

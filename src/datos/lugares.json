@@ -1,0 +1,8 @@
+{
+  "busqueda": "Los Altos",
+  "resultados": [
+    { "lugar": "Los Altos", "detalle": "Paraje, Burgos" },
+    { "lugar": "Puerto de Los Altos", "detalle": "Puerto de montaña, Cantabria" },
+    { "lugar": "Los Altos de la Sierra", "detalle": "Paraje, Ávila" }
+  ]
+}

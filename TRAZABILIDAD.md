@@ -8,7 +8,7 @@ Cada historia de Jira (proyecto SCRUM) tiene su fila de pantallas en el archivo 
 | SCRUM-87 | Enviar la ruta a los collares de los líderes | Flujo 1 - Enviar la ruta a los collares de los líderes | `src/flujos/flujo-1/ruta-y-envio/` | SCRUM-143 |
 | SCRUM-122 | Consultar mis lotes y los collares de sus líderes | Flujo 1 - Consultar mis lotes y los collares de sus líderes | `src/flujos/flujo-1/rebano/` | SCRUM-144 |
 | SCRUM-123 | Entender Sura la primera vez que la abro | Flujo 1 - Entender Sura la primera vez que la abro | `src/flujos/flujo-1/bienvenida-y-recorrido/` | SCRUM-145 |
-| SCRUM-167 | Crear mi cuenta y dejar lista mi finca la primera vez | Flujo 1 - Crear mi cuenta y dejar lista mi finca la primera vez (0.6 Todo listo está en la fila de la bienvenida) | `src/flujos/flujo-1/cuenta-y-alta/` | SCRUM-184 |
+| SCRUM-167 | Crear mi cuenta y dejar lista mi finca la primera vez | Flujo 1 - Crear mi cuenta y dejar lista mi finca la primera vez (0.6 Todo listo está en la fila de la bienvenida; desde el 3 dic el paso 1 tiene tres pantallas: 0.3 Sin marcar, 0.3b Buscar la ubicación y 0.3 Dónde está tu finca) | `src/flujos/flujo-1/cuenta-y-alta/` | SCRUM-184 |
 | SCRUM-168 | Ver, renombrar, editar y eliminar mis zonas guardadas | Flujo 1 - Ver, renombrar, editar y eliminar mis zonas guardadas | `src/flujos/flujo-1/zonas/` | SCRUM-185 |
 | SCRUM-88 | Enterarse al momento de que un animal se ha separado | Flujo 2 - Alerta de fuga | `src/flujos/flujo-2/aviso-de-fuga/` | SCRUM-148 |
 | SCRUM-89 | Saber dónde buscar al animal y dar el aviso por cerrado | Flujo 2 - Alerta de fuga | `src/flujos/flujo-2/buscar-y-cerrar/` | SCRUM-149 |
@@ -26,3 +26,9 @@ Algunas pantallas de Figma son estados de una misma pantalla de la app. Van en u
 ## Esqueleto de la app
 
 El esqueleto (entorno, componentes base, datos simulados y navegación entre las pantallas vacías de los tres flujos) se hizo en la tarea SCRUM-141, con las subtareas SCRUM-163 (entorno), SCRUM-164 (Flujo 1), SCRUM-165 (Flujo 2) y SCRUM-166 (Flujo 3).
+
+## Pendiente al programar las pantallas con su diseño
+
+En el esqueleto, las pantallas que en Figma pasan solas a la siguiente llevan un botón con el nombre de la pantalla de destino. Al programarlas con su diseño se cambia ese botón por el temporizador de Figma:
+
+- 0.5 Alta 3 de 3 - Buscando collares pasa sola a 0.5b a los 1,8 s (SCRUM-184).

@@ -10,7 +10,7 @@ export default function AltaPrimerLote() {
       nombre="Alta 2 de 3 - Tu primer lote"
       botones={[
         { texto: 'Siguiente', a: '/alta/collares' },
-        { texto: 'Atrás', tipo: 'Texto', a: '/alta/finca' },
+        { texto: 'Atrás', tipo: 'Texto', a: '/alta/finca?estado=finca-marcada' },
       ]}
     />
   )
