@@ -1,0 +1,30 @@
+// Marcador de líder - Figma: página Components, nodo 33:132.
+// Círculo de 36 px con la corona y el nombre del líder debajo. Estados: Normal, Seleccionado
+// (borde de foco) o Sin señal (círculo gris).
+import estilos from './MarcadorDeLider.module.css'
+
+export type EstadoDeLider = 'Normal' | 'Seleccionado' | 'Sin señal'
+
+type Props = {
+  nombre: string
+  estado?: EstadoDeLider
+}
+
+const clase: Record<EstadoDeLider, string> = {
+  Normal: '',
+  Seleccionado: estilos.seleccionado,
+  'Sin señal': estilos.sinSenal,
+}
+
+export default function MarcadorDeLider({ nombre, estado = 'Normal' }: Props) {
+  return (
+    <span className={`${estilos.marcador} ${clase[estado]}`} role="img" aria-label={`Líder ${nombre}`}>
+      <span className={estilos.circulo}>
+        <svg className={estilos.corona} viewBox="0 0 20 18" aria-hidden="true">
+          <path d="M1.81818 5.72732L5.90909 9.00004L9.99999 2.45459L14.0909 9.00004L18.1818 5.72732L16.5454 15.5455H3.45454L1.81818 5.72732Z" />
+        </svg>
+      </span>
+      <span className={estilos.nombre}>{nombre}</span>
+    </span>
+  )
+}

@@ -54,7 +54,9 @@ type EstadoDeSura = {
   setAltaCollarExtra: (extra: boolean) => void
 
   // Mapa
+  /** Lote que se ve en el mapa y en Rebaño (por defecto, Lote Producción). */
   loteActivoId: string
+  setLoteActivo: (id: string) => void
   /** Vista del mapa de fondo: la finca (por defecto) o el sector que se descarga en Offline. */
   vistaDelMapa: VistaDelMapa
   setVistaDelMapa: (vista: VistaDelMapa) => void
@@ -101,6 +103,7 @@ export const useSura = create<EstadoDeSura>()((set) => ({
   setAltaCollarExtra: (altaCollarExtra) => set({ altaCollarExtra }),
 
   loteActivoId: usuario.loteActivoPorDefecto,
+  setLoteActivo: (loteActivoId) => set({ loteActivoId }),
   vistaDelMapa: 'finca',
   setVistaDelMapa: (vistaDelMapa) => set({ vistaDelMapa }),
 

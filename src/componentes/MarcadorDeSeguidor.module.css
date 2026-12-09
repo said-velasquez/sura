@@ -1,0 +1,13 @@
+.punto {
+  display: block;
+  width: var(--espacio-12);
+  height: var(--espacio-12);
+  border: var(--campo-borde) solid var(--color-texto-principal);
+  border-radius: var(--radio-total);
+  background: var(--color-mapa-seguidor);
+}
+
+.separado {
+  border-color: var(--color-mapa-seguidor);
+  background: var(--color-estado-alerta);
+}

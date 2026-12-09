@@ -1,0 +1,13 @@
+{
+  "_nota": "Posiciones del rebaño sobre el mapa, en px de la pantalla de diseño (393 x 852), copiadas de 1.0 Mapa - Inicio en Figma. Seguidores: esquina de arriba a la izquierda del punto de 12 px. Líderes: centro horizontal y borde de arriba del marcador.",
+  "seguidores": [
+    [20, 530], [60, 524], [88, 560], [96, 596], [16, 622], [48, 628], [82, 640], [104, 532], [100, 700],
+    [140, 706], [176, 690], [182, 650], [186, 720], [62, 690], [120, 600], [206, 580], [246, 574],
+    [284, 590], [290, 636], [282, 676], [240, 684], [206, 660], [296, 712], [230, 722], [150, 548], [196, 540]
+  ],
+  "lideres": {
+    "L-01": [49.5, 548],
+    "L-02": [141, 628],
+    "L-03": [248.5, 600]
+  }
+}

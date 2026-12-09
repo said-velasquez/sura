@@ -1,0 +1,18 @@
+.capa {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--pantalla-ancho);
+  height: var(--pantalla-alto);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.punto {
+  position: absolute;
+}
+
+/* Centrado en horizontal sobre x (los marcadores de líder). */
+.centrado {
+  transform: translateX(-50%);
+}

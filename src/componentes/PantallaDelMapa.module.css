@@ -1,0 +1,54 @@
+.pantalla {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: var(--zona-segura-arriba);
+  /* La capa del mapa mide toda la pantalla y no debe hacer que se desplace. */
+  overflow: hidden;
+}
+
+.controles {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: var(--controles-superiores-alto);
+  padding: 0 var(--tamano-margen-pantalla);
+  pointer-events: none;
+}
+
+.area {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-12);
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: var(--espacio-16);
+  pointer-events: none;
+}
+
+/* Las zonas vacías de los controles dejan pasar el dedo al mapa (para dibujar en modo edición). */
+.controles > *,
+.area > * {
+  pointer-events: auto;
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+}
+
+.separada {
+  gap: var(--espacio-12);
+}
+
+.recorrido {
+  display: flex;
+}

@@ -1,0 +1,62 @@
+.selector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: var(--espacio-4);
+  border-radius: var(--radio-lg);
+  background: var(--color-fondo-superficie);
+  box-shadow: var(--sombra-flotante);
+  animation: desplegar var(--movimiento-modal) var(--movimiento-curva);
+  transform-origin: top left;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--espacio-12) var(--espacio-16);
+  border: 0;
+  border-radius: var(--radio-md);
+  background: var(--color-fondo-superficie);
+  text-align: left;
+  cursor: pointer;
+}
+
+.opcion:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: calc(var(--espacio-2) * -1);
+}
+
+.seleccionada {
+  background: var(--color-accion-secundaria);
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+}
+
+.nombre {
+  color: var(--color-texto-principal);
+  font: var(--texto-cuerpo-semibold);
+}
+
+.detalle {
+  color: var(--color-texto-secundario);
+  font: var(--texto-leyenda-regular);
+}
+
+.icono {
+  flex-shrink: 0;
+  width: var(--tamano-icono);
+  height: var(--tamano-icono);
+  color: var(--color-accion-principal);
+}
+
+@keyframes desplegar {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}

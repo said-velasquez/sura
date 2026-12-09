@@ -3,6 +3,8 @@
   gap: var(--espacio-12);
   align-items: center;
   max-width: var(--cabecera-mapa-ancho-max);
+  /* En las pantallas de Figma el chip mide 56 px de alto, como los botones del mapa. */
+  min-height: var(--tamano-boton-alto);
   padding: var(--espacio-12) var(--espacio-16);
   border-radius: var(--radio-total);
   background: var(--color-fondo-superficie);

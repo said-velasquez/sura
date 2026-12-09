@@ -1,0 +1,18 @@
+.fuera {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+/* "Posición bajo la cabecera": 64 px por debajo de la barra de estado, margen 16. */
+.posicion {
+  position: absolute;
+  top: calc(var(--zona-segura-arriba) + var(--espacio-64));
+  right: var(--tamano-margen-pantalla);
+  left: var(--tamano-margen-pantalla);
+  z-index: 6;
+}

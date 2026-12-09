@@ -1,39 +1,71 @@
 // 1.0 Mapa - Inicio - SCRUM-86
 // Figma (página App), un solo frame que cambia según el estado:
 //   1.0 Mapa - Inicio (100:3) - fila "Flujo 1 - Delimitar el nuevo potrero y bloquear la carretera"
-//   1.0 Mapa con las zonas activas (101:1412) - fila "Flujo 1 - Enviar la ruta a los collares de los líderes" (SCRUM-87)
-//   1.0 Mapa con las zonas pendientes de envío (101:1563) - misma fila (SCRUM-87)
-//   1.0 Mapa con la alerta abierta (101:1865) - fila "Flujo 2 - Alerta de fuga" (SCRUM-88)
-//   1.0 Mapa con la alerta resuelta (101:2299) - fila "Flujo 2 - Alerta de fuga" (SCRUM-89)
-// En Figma, la alerta de fuga (1.0.1) aparece sola sobre cualquier pantalla.
-import PantallaVacia, { useEstadoDePantalla } from '../../../app/PantallaVacia'
+//   1.1 Ver solo líderes (100:173), con soloLideres (ver 1-1-VerSoloLideres.tsx)
+// El chip del lote abre el selector, Solo líderes cambia entre 1.0 y 1.1, "?" abre el recorrido y
+// Polígono empieza el modo edición (1.2). Bloquear zona y Ruta se activan al dibujar el potrero.
+import type { ReactNode } from 'react'
+import { useNavigate } from 'react-router'
+import { CircleQuestionMark } from 'lucide-react'
+import BotonDeHerramienta from '../../../componentes/BotonDeHerramienta'
+import BotonSoloLideres from '../../../componentes/BotonSoloLideres'
+import CabeceraDelMapa from '../../../componentes/CabeceraDelMapa'
+import { IconoBloquearZona, IconoPoligono, IconoRuta } from '../../../componentes/iconos'
+import PantallaDelMapa, { ColumnaDeBotones, ParaElRecorrido } from '../../../componentes/PantallaDelMapa'
+import RebanoEnElMapa from '../../../componentes/RebanoEnElMapa'
+import { useLoteActivo } from '../../../estado/useSura'
 
-const estados = ['inicio', 'zonas-activas', 'zonas-pendientes', 'alerta-abierta', 'alerta-resuelta'] as const
-type Estado = (typeof estados)[number]
-
-const nombreDelEstado: Record<Estado, string> = {
-  inicio: 'Mapa - Inicio',
-  'zonas-activas': 'Mapa con las zonas activas',
-  'zonas-pendientes': 'Mapa con las zonas pendientes de envío',
-  'alerta-abierta': 'Mapa con la alerta abierta',
-  'alerta-resuelta': 'Mapa con la alerta resuelta',
+type Props = {
+  /** 1.1: solo se ven los líderes y el Botón Solo líderes va encendido. */
+  soloLideres?: boolean
+  /** Lo que se abre encima del mapa (selector de lote, recorrido, modales...). */
+  children?: ReactNode
 }
 
-export default function MapaInicio() {
-  const estado = useEstadoDePantalla(estados)
+export default function MapaInicio({ soloLideres = false, children }: Props) {
+  const navegar = useNavigate()
+  const lote = useLoteActivo()
+
   return (
-    <PantallaVacia
-      numero="1.0"
-      nombre="Mapa - Inicio"
-      estado={nombreDelEstado[estado]}
-      sobreElMapa
-      botones={[
-        { texto: 'Selector de lote desplegado', tipo: 'Secundario', a: '/mapa/selector-de-lote' },
-        { texto: '1.1 Ver solo líderes', tipo: 'Secundario', a: '/mapa/solo-lideres' },
-        { texto: '1.2 Polígono - vacío', a: '/editar/poligono' },
-        { texto: 'Recorrido 1 - Elige el lote', tipo: 'Texto', a: '/recorrido/1' },
-        { texto: '1.0.1 Modal: Alerta de fuga', tipo: 'Texto', a: '/mapa/alerta-de-fuga' },
-      ]}
-    />
+    <PantallaDelMapa
+      mapa={<RebanoEnElMapa soloLideres={soloLideres} lideres={lote.lideres} />}
+      arriba={
+        <>
+          <ParaElRecorrido foco="lote">
+            <CabeceraDelMapa
+              lote={lote.nombre}
+              resumen={`${lote.lideres}/${lote.lideres} líderes`}
+              onAbrirSelector={() => navegar(soloLideres ? '/mapa/solo-lideres/selector-de-lote' : '/mapa/selector-de-lote')}
+            />
+          </ParaElRecorrido>
+          <ColumnaDeBotones>
+            <ParaElRecorrido foco="solo-lideres">
+              <BotonSoloLideres
+                encendido={soloLideres}
+                onClick={() => navegar(soloLideres ? '/mapa' : '/mapa/solo-lideres', { replace: true })}
+              />
+            </ParaElRecorrido>
+            <ParaElRecorrido foco="ayuda">
+              <BotonDeHerramienta icono={<CircleQuestionMark />} etiqueta="Ayuda" onClick={() => navegar('/recorrido/1')} />
+            </ParaElRecorrido>
+          </ColumnaDeBotones>
+        </>
+      }
+      abajo={
+        <ColumnaDeBotones separacion={12}>
+          <ParaElRecorrido foco="potrero">
+            <BotonDeHerramienta icono={<IconoPoligono />} etiqueta="Polígono" onClick={() => navegar('/editar/poligono')} />
+          </ParaElRecorrido>
+          <ParaElRecorrido foco="bloquear">
+            <BotonDeHerramienta icono={<IconoBloquearZona />} etiqueta="Bloquear zona" estado="Desactivado" />
+          </ParaElRecorrido>
+          <ParaElRecorrido foco="ruta">
+            <BotonDeHerramienta icono={<IconoRuta />} etiqueta="Ruta" estado="Desactivado" />
+          </ParaElRecorrido>
+        </ColumnaDeBotones>
+      }
+    >
+      {children}
+    </PantallaDelMapa>
   )
 }

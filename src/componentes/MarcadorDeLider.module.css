@@ -1,0 +1,41 @@
+.marcador {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  align-items: center;
+}
+
+.circulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--marcador-lider-tamano);
+  height: var(--marcador-lider-tamano);
+  border: var(--punto-finca-borde) solid var(--color-mapa-seguidor);
+  border-radius: var(--radio-total);
+  background: var(--color-mapa-lider);
+  box-shadow: var(--sombra-flotante);
+}
+
+.corona {
+  width: var(--marcador-lider-corona-ancho);
+  height: var(--marcador-lider-corona-alto);
+  fill: var(--color-texto-invertido);
+}
+
+.nombre {
+  padding: var(--espacio-2) var(--espacio-8);
+  border-radius: var(--radio-sm);
+  background: var(--color-fondo-superficie);
+  color: var(--color-texto-principal);
+  font: var(--texto-etiqueta-medium);
+  white-space: nowrap;
+}
+
+.seleccionado .circulo {
+  border: var(--espacio-4) solid var(--color-borde-foco);
+}
+
+.sinSenal .circulo {
+  background: var(--color-estado-neutro);
+}
