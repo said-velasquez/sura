@@ -4,11 +4,13 @@
 //   1.1 Ver solo líderes (100:173), con soloLideres (ver 1-1-VerSoloLideres.tsx)
 //   1.0 Mapa con las zonas activas (101:1412) y con las zonas pendientes de envío (101:1563),
 //   fila "Flujo 1 - Enviar la ruta a los collares de los líderes"
+//   1.0 Mapa con la alerta abierta (101:1865) y con la alerta resuelta (101:2299), fila "Flujo 2 - Alerta de fuga"
 // El chip del lote abre el selector, Solo líderes cambia entre 1.0 y 1.1, "?" abre el recorrido y
 // Polígono empieza el modo edición (1.2). Bloquear zona y Ruta se activan al dibujar el potrero.
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { CircleQuestionMark } from 'lucide-react'
+import AvisoEnLinea from '../../../componentes/AvisoEnLinea'
 import BotonDeHerramienta from '../../../componentes/BotonDeHerramienta'
 import BotonSoloLideres from '../../../componentes/BotonSoloLideres'
 import CabeceraDelMapa, { type EstadoDeCabecera } from '../../../componentes/CabeceraDelMapa'
@@ -32,6 +34,8 @@ export default function MapaInicio({ soloLideres = false, children }: Props) {
   const lote = useLoteActivo()
   const zonas = useSura((s) => s.zonasPorLote[s.loteActivoId])
   const alertaAbierta = useSura((s) => s.alertaAbierta)
+  // SCRUM-89: tras "Ya lo encontré", 1.0 dice que el aviso se ha cerrado.
+  const avisoCerrado = useSura((s) => (s.avisoCerradoVisible ? s.alertas[0] : null))
   // Con una alerta abierta (SCRUM-88), el chip lo dice. Sin zonas enviadas, dice cuántos líderes
   // tienen el collar conectado.
   const estado: EstadoDeCabecera = alertaAbierta
@@ -88,6 +92,15 @@ export default function MapaInicio({ soloLideres = false, children }: Props) {
             </ParaElRecorrido>
           </ColumnaDeBotones>
         </>
+      }
+      avisoArriba={
+        avisoCerrado && (
+          <AvisoEnLinea
+            tipo="Éxito"
+            titulo="Aviso cerrado"
+            detalle={`${avisoCerrado.animal}, encontrado hoy a las ${avisoCerrado.horaResuelta}`}
+          />
+        )
       }
       abajo={
         <ColumnaDeBotones separacion={12}>

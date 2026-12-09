@@ -1,0 +1,15 @@
+/* "Acciones" de 1.5: tarjeta blanca flotante con Volver y Ya lo encontré, a todo el ancho. */
+.acciones {
+  display: flex;
+  gap: var(--espacio-12);
+  align-self: stretch;
+  padding: var(--espacio-12);
+  border-radius: var(--radio-lg);
+  background: var(--color-fondo-superficie);
+  box-shadow: var(--sombra-flotante);
+}
+
+.acciones > * {
+  flex: 1 1 0;
+  min-width: 0;
+}

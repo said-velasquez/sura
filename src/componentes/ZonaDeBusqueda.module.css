@@ -1,0 +1,38 @@
+.zona {
+  position: relative;
+  width: var(--zona-de-busqueda-tamano);
+  height: var(--zona-de-busqueda-tamano);
+}
+
+.circulo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.relleno {
+  fill: var(--color-mapa-ruta);
+  fill-opacity: var(--zona-de-busqueda-opacidad);
+}
+
+.borde {
+  fill: none;
+  stroke: var(--color-mapa-ruta);
+  stroke-dasharray: 10 8;
+  stroke-width: var(--zona-de-busqueda-borde);
+}
+
+.etiqueta {
+  position: absolute;
+  top: calc(var(--espacio-12) + var(--espacio-2));
+  left: 50%;
+  padding: var(--espacio-2) var(--espacio-8);
+  border-radius: var(--radio-sm);
+  background: var(--color-fondo-superficie);
+  color: var(--color-texto-principal);
+  font: var(--texto-etiqueta-medium);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}

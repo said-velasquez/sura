@@ -55,6 +55,7 @@ function MapaDeSatelite({ clave }: { clave: string }) {
   const contenedor = useRef<HTMLDivElement>(null)
   const mapa = useRef<MapaMapLibre | null>(null)
   const vista = useSura((s) => s.vistaDelMapa)
+  const [dx, dy] = useSura((s) => s.desplazamientoDelMapa)
 
   useEffect(() => {
     let cancelado = false
@@ -88,6 +89,18 @@ function MapaDeSatelite({ clave }: { clave: string }) {
       easing: (t) => 1 - Math.pow(1 - t, 3),
     })
   }, [vista])
+
+  // 1.5: el mapa se mueve (dx px a la derecha y dy px hacia abajo) para centrarse en el pin, a la
+  // vez que la capa del mapa (250 ms, la curva de la app).
+  useEffect(() => {
+    const destino = vistas[useSura.getState().vistaDelMapa]
+    mapa.current?.easeTo({
+      center: destino.centro as [number, number],
+      offset: [dx, dy],
+      duration: 250,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+    })
+  }, [dx, dy])
 
   // MapLibre pone position: relative a su contenedor, así que va dentro de la capa del fondo.
   return (

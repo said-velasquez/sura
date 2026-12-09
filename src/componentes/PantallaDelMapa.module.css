@@ -20,6 +20,13 @@
   pointer-events: none;
 }
 
+.avisoArriba {
+  position: absolute;
+  top: calc(var(--controles-superiores-alto) + var(--espacio-12));
+  right: var(--tamano-margen-pantalla);
+  left: var(--tamano-margen-pantalla);
+}
+
 .area {
   position: relative;
   display: flex;

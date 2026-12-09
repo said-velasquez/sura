@@ -1,0 +1,29 @@
+.pin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  align-items: center;
+}
+
+.datos {
+  padding: var(--espacio-2) var(--espacio-8);
+  border-radius: var(--radio-sm);
+  background: var(--color-fondo-superficie);
+  color: var(--color-texto-principal);
+  font: var(--texto-etiqueta-medium);
+  white-space: nowrap;
+}
+
+.icono {
+  overflow: visible;
+}
+
+.gota {
+  fill: var(--color-estado-neutro);
+  stroke: var(--color-texto-invertido);
+  stroke-width: 3;
+}
+
+.centro {
+  fill: var(--color-texto-invertido);
+}

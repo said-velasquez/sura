@@ -11,6 +11,8 @@ type Props = {
   mapa?: ReactNode
   /** Fila de arriba: el chip o la Cabecera de paso a la izquierda y los botones a la derecha. */
   arriba?: ReactNode
+  /** Aviso en línea debajo de la fila de arriba, a todo el ancho (1.0 con la alerta resuelta). */
+  avisoArriba?: ReactNode
   /** Abajo a la derecha: las herramientas. */
   abajo?: ReactNode
   /** Superficie para dibujar con el dedo (modo edición), entre el mapa y los controles. */
@@ -21,12 +23,15 @@ type Props = {
   children?: ReactNode
 }
 
-export default function PantallaDelMapa({ mapa, superficie, arriba, abajo, pie, children }: Props) {
+export default function PantallaDelMapa({ mapa, superficie, arriba, avisoArriba, abajo, pie, children }: Props) {
   return (
     <div className={estilos.pantalla}>
       {mapa && <CapaDelMapa>{mapa}</CapaDelMapa>}
       {superficie}
-      <div className={estilos.controles}>{arriba}</div>
+      <div className={estilos.controles}>
+        {arriba}
+        {avisoArriba && <div className={estilos.avisoArriba}>{avisoArriba}</div>}
+      </div>
       <div className={estilos.area}>{abajo}</div>
       {pie}
       {children}
