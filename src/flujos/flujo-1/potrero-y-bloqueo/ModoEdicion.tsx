@@ -9,7 +9,7 @@ import BarraDeEdicion from '../../../componentes/BarraDeEdicion'
 import BotonDeHerramienta from '../../../componentes/BotonDeHerramienta'
 import CabeceraDePaso, { type PasoDeEdicion } from '../../../componentes/CabeceraDePaso'
 import { IconoBloquearZona, IconoPoligono, IconoRuta } from '../../../componentes/iconos'
-import PantallaDelMapa, { ColumnaDeBotones } from '../../../componentes/PantallaDelMapa'
+import PantallaDelMapa, { ColumnaDeBotones, ConAtribucion } from '../../../componentes/PantallaDelMapa'
 import RebanoEnElMapa from '../../../componentes/RebanoEnElMapa'
 import ZonaBloqueada from '../../../componentes/ZonaBloqueada'
 import ZonaDePasto from '../../../componentes/ZonaDePasto'
@@ -82,10 +82,12 @@ export default function ModoEdicion({
       }
       superficie={superficie}
       arriba={
-        <div className={estilos.arriba}>
-          <CabeceraDePaso paso={paso} />
-          {aviso}
-        </div>
+        <ConAtribucion ancha>
+          <div className={estilos.arriba}>
+            <CabeceraDePaso paso={paso} />
+            {aviso}
+          </div>
+        </ConAtribucion>
       }
       abajo={
         <ColumnaDeBotones separacion={12}>

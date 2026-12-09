@@ -40,11 +40,10 @@
   pointer-events: none;
 }
 
-/* Fila de abajo: la atribución a la izquierda y las herramientas a la derecha, alineadas abajo.
-   Hueco de 8 para que la atribución quepa en una línea a 390 px junto a la columna de botones. */
+/* Fila de abajo: las herramientas a la derecha. */
 .fila {
   display: flex;
-  gap: var(--espacio-8);
+  gap: var(--espacio-12);
   align-items: flex-end;
   justify-content: flex-end;
   align-self: stretch;
@@ -71,10 +70,30 @@
   pointer-events: none;
 }
 
-/* La atribución va a la izquierda y nunca recibe el dedo (va encima de lo que se dibuja). */
-.fila > [data-atribucion-del-mapa] {
-  margin-right: auto;
+/* Cabecera con la atribución debajo. Solo la cabecera recibe el dedo: la atribución y el hueco entre
+   las dos lo dejan pasar al mapa, para poder dibujar debajo. */
+.conAtribucion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.controles > .conAtribucion {
   pointer-events: none;
+}
+
+.conAtribucion > :not([data-atribucion-del-mapa]) {
+  pointer-events: auto;
+}
+
+.ancha {
+  flex: 1;
+}
+
+.ancha > :not([data-atribucion-del-mapa]) {
+  align-self: stretch;
 }
 
 .columna {

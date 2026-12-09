@@ -2,8 +2,8 @@
 // Igual que en Figma: la capa del mapa detrás, los "Controles superiores" (120 px, margen 16) y el
 // "Área del mapa" con lo que va abajo a la derecha (las herramientas). El fondo es transparente
 // para que se vea el mapa de satélite.
-// Abajo a la izquierda, a la altura del borde de abajo de las herramientas, va la atribución de Esri:
-// así queda siempre por encima de la barra de abajo y de los botones a todo el ancho, sin tapar ninguno.
+// La atribución de Esri va arriba a la izquierda, justo debajo de la cabecera de cada pantalla
+// (ConAtribucion): ahí no tapa el rebaño, que está abajo, ni ningún botón.
 import type { ReactNode } from 'react'
 import AtribucionDelMapa from './AtribucionDelMapa'
 import CapaDelMapa from './CapaDelMapa'
@@ -38,14 +38,24 @@ export default function PantallaDelMapa({ mapa, superficie, arriba, avisoArriba,
         {avisoArriba && <div className={estilos.avisoArriba}>{avisoArriba}</div>}
       </div>
       <div className={estilos.area}>
-        <div className={estilos.fila}>
-          <AtribucionDelMapa />
-          {abajo}
-        </div>
+        <div className={estilos.fila}>{abajo}</div>
         {acciones && <div className={estilos.acciones}>{acciones}</div>}
       </div>
       {pie}
       {children}
+    </div>
+  )
+}
+
+/**
+ * Cabecera de la pantalla con la atribución de Esri justo debajo. Con `ancha`, la cabecera ocupa todo
+ * el ancho (Cabecera de paso con su aviso, aviso de 1.5); sin ella, mide lo que su contenido (chip del lote).
+ */
+export function ConAtribucion({ ancha = false, children }: { ancha?: boolean; children: ReactNode }) {
+  return (
+    <div className={`${estilos.conAtribucion} ${ancha ? estilos.ancha : ''}`}>
+      {children}
+      <AtribucionDelMapa />
     </div>
   )
 }

@@ -9,7 +9,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router'
 import AvisoEnLinea from '../../../componentes/AvisoEnLinea'
 import Boton from '../../../componentes/Boton'
 import { EnElMapa } from '../../../componentes/CapaDelMapa'
-import PantallaDelMapa from '../../../componentes/PantallaDelMapa'
+import PantallaDelMapa, { ConAtribucion } from '../../../componentes/PantallaDelMapa'
 import PinDeUltimaPosicion from '../../../componentes/PinDeUltimaPosicion'
 import RebanoEnElMapa from '../../../componentes/RebanoEnElMapa'
 import ZonaDeBusqueda from '../../../componentes/ZonaDeBusqueda'
@@ -57,10 +57,12 @@ export default function PinUltimaPosicion() {
         </>
       }
       arriba={
-        <AvisoEnLinea
-          titulo="Busca dentro del círculo"
-          detalle={`El pin marca la última señal del ${alerta.animal.toLowerCase()}. La corona es su líder, ${alerta.lider}.`}
-        />
+        <ConAtribucion ancha>
+          <AvisoEnLinea
+            titulo="Busca dentro del círculo"
+            detalle={`El pin marca la última señal del ${alerta.animal.toLowerCase()}. La corona es su líder, ${alerta.lider}.`}
+          />
+        </ConAtribucion>
       }
       acciones={
         <div className={estilos.acciones} data-pin-de-ultima-posicion>

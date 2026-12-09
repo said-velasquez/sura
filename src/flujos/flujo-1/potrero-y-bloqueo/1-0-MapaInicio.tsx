@@ -15,7 +15,7 @@ import BotonDeHerramienta from '../../../componentes/BotonDeHerramienta'
 import BotonSoloLideres from '../../../componentes/BotonSoloLideres'
 import CabeceraDelMapa, { type EstadoDeCabecera } from '../../../componentes/CabeceraDelMapa'
 import { IconoBloquearZona, IconoPoligono, IconoRuta } from '../../../componentes/iconos'
-import PantallaDelMapa, { ColumnaDeBotones, ParaElRecorrido } from '../../../componentes/PantallaDelMapa'
+import PantallaDelMapa, { ColumnaDeBotones, ConAtribucion, ParaElRecorrido } from '../../../componentes/PantallaDelMapa'
 import RebanoEnElMapa from '../../../componentes/RebanoEnElMapa'
 import ZonaBloqueada from '../../../componentes/ZonaBloqueada'
 import ZonaDePasto from '../../../componentes/ZonaDePasto'
@@ -72,14 +72,16 @@ export default function MapaInicio({ soloLideres = false, children }: Props) {
       }
       arriba={
         <>
-          <ParaElRecorrido foco="lote">
-            <CabeceraDelMapa
-              estado={estado}
-              lote={lote.nombre}
-              resumen={estado === 'Normal' ? `${lote.lideres}/${lote.lideres} líderes` : undefined}
-              onAbrirSelector={() => navegar(soloLideres ? '/mapa/solo-lideres/selector-de-lote' : '/mapa/selector-de-lote')}
-            />
-          </ParaElRecorrido>
+          <ConAtribucion>
+            <ParaElRecorrido foco="lote">
+              <CabeceraDelMapa
+                estado={estado}
+                lote={lote.nombre}
+                resumen={estado === 'Normal' ? `${lote.lideres}/${lote.lideres} líderes` : undefined}
+                onAbrirSelector={() => navegar(soloLideres ? '/mapa/solo-lideres/selector-de-lote' : '/mapa/selector-de-lote')}
+              />
+            </ParaElRecorrido>
+          </ConAtribucion>
           <ColumnaDeBotones>
             <ParaElRecorrido foco="solo-lideres">
               <BotonSoloLideres
