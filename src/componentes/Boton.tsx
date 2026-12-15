@@ -2,6 +2,7 @@
 // Tipo Principal, Secundario, Texto o Peligro; Estado Por defecto, Pulsado o Desactivado; con o sin icono.
 // Alto 56 px, pensado para pulsar con guantes. El estado Pulsado se ve al tocarlo (:active)
 // y también se puede forzar con la prop "estado".
+// Flotante: sobre el mapa lleva la sombra flotante ("Nuevo potrero" en 1.0, SCRUM-216).
 import type { ReactNode } from 'react'
 import estilos from './Boton.module.css'
 
@@ -16,6 +17,8 @@ type Props = {
   icono?: ReactNode
   /** Ocupa todo el ancho disponible (como en los modales). */
   anchoCompleto?: boolean
+  /** Va sobre el mapa: con la sombra flotante. */
+  flotante?: boolean
   onClick?: () => void
 }
 
@@ -32,6 +35,7 @@ export default function Boton({
   estado = 'Por defecto',
   icono,
   anchoCompleto = false,
+  flotante = false,
   onClick,
 }: Props) {
   const clases = [
@@ -39,6 +43,7 @@ export default function Boton({
     claseDeTipo[tipo],
     estado === 'Pulsado' ? estilos.pulsado : '',
     anchoCompleto ? estilos.anchoCompleto : '',
+    flotante ? estilos.flotante : '',
   ].join(' ')
 
   return (

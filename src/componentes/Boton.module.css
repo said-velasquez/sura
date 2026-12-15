@@ -22,6 +22,10 @@
   width: 100%;
 }
 
+.flotante {
+  box-shadow: var(--sombra-flotante);
+}
+
 .icono {
   display: inline-flex;
   width: var(--tamano-icono);

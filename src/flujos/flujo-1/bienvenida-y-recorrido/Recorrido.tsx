@@ -9,6 +9,7 @@
 //   Recorrido 7 - Botón Ayuda (343:5524)
 // Se abre desde 0.6 Todo listo ("Empezar el recorrido") y desde el botón "?" del mapa. Va sobre
 // 1.0 de verdad: el velo deja ver cada botón. "Saltar" y "Terminar" vuelven al mapa.
+// Explica las tres herramientas, así que las enseña aunque el lote tenga zonas (SCRUM-216).
 import type { CSSProperties } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import PasoDelRecorrido from '../../../componentes/PasoDelRecorrido'
@@ -81,7 +82,7 @@ export default function Recorrido() {
   const alMapa = () => navegar('/mapa', { replace: true })
 
   return (
-    <MapaInicio>
+    <MapaInicio conHerramientas>
       <VeloDelRecorrido foco={foco}>
         <PasoDelRecorrido
           key={paso}

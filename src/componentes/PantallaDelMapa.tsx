@@ -64,9 +64,24 @@ export function ConAtribucion({ ancha = false, children }: { ancha?: boolean; ch
   )
 }
 
-/** Columna de botones redondos (Solo líderes y Ayuda: separación 8; herramientas: 12). */
-export function ColumnaDeBotones({ separacion = 8, children }: { separacion?: 8 | 12; children: ReactNode }) {
-  return <div className={`${estilos.columna} ${separacion === 12 ? estilos.separada : ''}`}>{children}</div>
+/**
+ * Columna de botones redondos (Solo líderes y Ayuda: separación 8; herramientas: 12). Centrados, o a la
+ * derecha con alDerecha (el zoom sobre "Nuevo potrero", que es más ancho).
+ */
+export function ColumnaDeBotones({
+  separacion = 8,
+  alDerecha = false,
+  children,
+}: {
+  separacion?: 8 | 12
+  alDerecha?: boolean
+  children: ReactNode
+}) {
+  return (
+    <div className={`${estilos.columna} ${separacion === 12 ? estilos.separada : ''} ${alDerecha ? estilos.alDerecha : ''}`}>
+      {children}
+    </div>
+  )
 }
 
 /**

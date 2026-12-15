@@ -108,6 +108,10 @@
   gap: var(--espacio-12);
 }
 
+.alDerecha {
+  align-items: flex-end;
+}
+
 .recorrido {
   display: flex;
 }

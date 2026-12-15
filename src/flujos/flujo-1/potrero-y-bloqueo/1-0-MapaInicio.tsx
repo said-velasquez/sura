@@ -9,10 +9,15 @@
 // Polígono empieza el modo edición (1.2). Bloquear zona y Ruta se activan al dibujar el potrero.
 // SCRUM-213 y SCRUM-214: el mapa se arrastra y se acerca con los dedos, la rueda o el Control de
 // zoom, que va encima de las herramientas (separación 12, como en Figma).
+// SCRUM-216: si el lote activo tiene zonas enviadas o pendientes, no se ven Polígono, Bloquear zona ni
+// Ruta: en su lugar, debajo del zoom, el botón "Nuevo potrero" (101:1412 y 101:1563), que abre 1.2
+// con el borrador vacío. Lo ya enviado solo se edita desde Zonas. El recorrido explica las tres
+// herramientas, así que con él abierto se ven siempre (conHerramientas).
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { CircleQuestionMark } from 'lucide-react'
 import AvisoEnLinea from '../../../componentes/AvisoEnLinea'
+import Boton from '../../../componentes/Boton'
 import BotonDeHerramienta from '../../../componentes/BotonDeHerramienta'
 import BotonSoloLideres from '../../../componentes/BotonSoloLideres'
 import CabeceraDelMapa, { type EstadoDeCabecera } from '../../../componentes/CabeceraDelMapa'
@@ -28,15 +33,18 @@ import { tieneZonas } from '../../../estado/zonas'
 type Props = {
   /** 1.1: solo se ven los líderes y el Botón Solo líderes va encendido. */
   soloLideres?: boolean
+  /** Enseña las tres herramientas aunque el lote tenga zonas (durante el recorrido). */
+  conHerramientas?: boolean
   /** Lo que se abre encima del mapa (selector de lote, recorrido, modales...). */
   children?: ReactNode
 }
 
-export default function MapaInicio({ soloLideres = false, children }: Props) {
+export default function MapaInicio({ soloLideres = false, conHerramientas = false, children }: Props) {
   const navegar = useNavigate()
   const lote = useLoteActivo()
   const zonas = useSura((s) => s.zonasPorLote[s.loteActivoId])
   const alertaAbierta = useSura((s) => s.alertaAbierta)
+  const descartarBorrador = useSura((s) => s.descartarBorrador)
   // SCRUM-89: tras "Ya lo encontré", 1.0 dice que el aviso se ha cerrado.
   const avisoCerrado = useSura((s) => (s.avisoCerradoVisible ? s.alertas[0] : null))
   // Con una alerta abierta (SCRUM-88), el chip lo dice. Sin zonas enviadas, dice cuántos líderes
@@ -48,6 +56,7 @@ export default function MapaInicio({ soloLideres = false, children }: Props) {
       ? 'Zonas activas'
       : 'Pendiente de envío'
     : 'Normal'
+  const nuevoPotrero = tieneZonas(zonas) && !conHerramientas
 
   return (
     <PantallaDelMapa
@@ -108,18 +117,33 @@ export default function MapaInicio({ soloLideres = false, children }: Props) {
         )
       }
       abajo={
-        <ColumnaDeBotones separacion={12}>
-          <ZoomDelMapa />
-          <ParaElRecorrido foco="potrero">
-            <BotonDeHerramienta icono={<IconoPoligono />} etiqueta="Polígono" onClick={() => navegar('/editar/poligono')} />
-          </ParaElRecorrido>
-          <ParaElRecorrido foco="bloquear">
-            <BotonDeHerramienta icono={<IconoBloquearZona />} etiqueta="Bloquear zona" estado="Desactivado" />
-          </ParaElRecorrido>
-          <ParaElRecorrido foco="ruta">
-            <BotonDeHerramienta icono={<IconoRuta />} etiqueta="Ruta" estado="Desactivado" />
-          </ParaElRecorrido>
-        </ColumnaDeBotones>
+        nuevoPotrero ? (
+          <ColumnaDeBotones separacion={12} alDerecha>
+            <ZoomDelMapa />
+            <Boton
+              flotante
+              texto="Nuevo potrero"
+              icono={<IconoPoligono />}
+              onClick={() => {
+                descartarBorrador()
+                navegar('/editar/poligono')
+              }}
+            />
+          </ColumnaDeBotones>
+        ) : (
+          <ColumnaDeBotones separacion={12}>
+            <ZoomDelMapa />
+            <ParaElRecorrido foco="potrero">
+              <BotonDeHerramienta icono={<IconoPoligono />} etiqueta="Polígono" onClick={() => navegar('/editar/poligono')} />
+            </ParaElRecorrido>
+            <ParaElRecorrido foco="bloquear">
+              <BotonDeHerramienta icono={<IconoBloquearZona />} etiqueta="Bloquear zona" estado="Desactivado" />
+            </ParaElRecorrido>
+            <ParaElRecorrido foco="ruta">
+              <BotonDeHerramienta icono={<IconoRuta />} etiqueta="Ruta" estado="Desactivado" />
+            </ParaElRecorrido>
+          </ColumnaDeBotones>
+        )
       }
     >
       {children}
