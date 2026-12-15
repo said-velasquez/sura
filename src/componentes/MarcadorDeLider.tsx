@@ -1,6 +1,9 @@
 // Marcador de líder - Figma: página Components, nodo 33:132.
-// Círculo de 36 px con la corona y el nombre del líder debajo. Estados: Normal, Seleccionado
-// (borde de foco) o Sin señal (círculo gris). En el mapa se coloca por el centro del círculo.
+// Círculo de 36 px con la vaca rellena y, arriba a la derecha, la insignia de líder con la corona
+// (SCRUM-223), y el nombre del líder debajo. Estados: Normal, Seleccionado (borde de foco) o Sin señal
+// (círculo gris). En el mapa se coloca por el centro del círculo; la insignia y la sombra sobresalen
+// sin recortarse.
+import { IconoVacaRellena } from './iconos'
 import estilos from './MarcadorDeLider.module.css'
 
 export type EstadoDeLider = 'Normal' | 'Seleccionado' | 'Sin señal'
@@ -22,8 +25,11 @@ export default function MarcadorDeLider({ nombre, estado = 'Normal', conNombre =
   return (
     <span className={`${estilos.marcador} ${clase[estado]}`} role="img" aria-label={`Líder ${nombre}`}>
       <span className={estilos.circulo}>
-        <svg className={estilos.corona} viewBox="0 0 20 18" aria-hidden="true">
-          <path d="M1.81818 5.72732L5.90909 9.00004L9.99999 2.45459L14.0909 9.00004L18.1818 5.72732L16.5454 15.5455H3.45454L1.81818 5.72732Z" />
+        <IconoVacaRellena className={estilos.vaca} />
+      </span>
+      <span className={estilos.insignia}>
+        <svg className={estilos.corona} viewBox="0 0 11 9.9" aria-hidden="true">
+          <path d="M1 3.15L3.25 4.95L5.5 1.35L7.75 4.95L10 3.15L9.1 8.55H1.9L1 3.15Z" />
         </svg>
       </span>
       {conNombre && <span className={estilos.nombre}>{nombre}</span>}

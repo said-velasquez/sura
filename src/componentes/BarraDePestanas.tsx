@@ -1,9 +1,10 @@
 // Barra de pestañas - Figma: página Components, nodo 30:197.
 // Cinco pestañas: Mapa, Alertas, Rebaño, Zonas y Offline. Una variante por pestaña activa.
 // El contador aparece en la pestaña Alertas cuando hay alertas abiertas (regla R9),
-// sea cual sea la pestaña activa. Iconos de Lucide: inactivos en texto secundario y
-// activos en acción principal con trazo de 2,5 px.
-import { Bell, CloudOff, Crown, Layers, Map } from 'lucide-react'
+// sea cual sea la pestaña activa. Iconos de Lucide (Rebaño, la vaca de línea de Sura, SCRUM-223):
+// inactivos en texto secundario y activos en acción principal con trazo de 2,5 px.
+import { Bell, CloudOff, Layers, Map } from 'lucide-react'
+import { IconoVaca } from './iconos'
 import type { LucideIcon } from 'lucide-react'
 import estilos from './BarraDePestanas.module.css'
 
@@ -19,7 +20,7 @@ type Props = {
 const pestanas: { nombre: Pestana; icono: LucideIcon }[] = [
   { nombre: 'Mapa', icono: Map },
   { nombre: 'Alertas', icono: Bell },
-  { nombre: 'Rebaño', icono: Crown },
+  { nombre: 'Rebaño', icono: IconoVaca },
   { nombre: 'Zonas', icono: Layers },
   { nombre: 'Offline', icono: CloudOff },
 ]

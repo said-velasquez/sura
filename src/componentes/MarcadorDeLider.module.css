@@ -9,12 +9,35 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   width: var(--marcador-lider-tamano);
   height: var(--marcador-lider-tamano);
   border: var(--punto-finca-borde) solid var(--color-mapa-seguidor);
   border-radius: var(--radio-total);
   background: var(--color-mapa-lider);
   box-shadow: var(--sombra-flotante);
+}
+
+.vaca {
+  width: var(--marcador-lider-vaca);
+  height: var(--marcador-lider-vaca);
+  color: var(--color-texto-invertido);
+}
+
+/* Insignia de líder: círculo petróleo de 16 px con la corona, arriba a la derecha del marcador. */
+.insignia {
+  position: absolute;
+  top: var(--marcador-lider-insignia-y);
+  left: var(--marcador-lider-insignia-x);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--marcador-lider-insignia);
+  height: var(--marcador-lider-insignia);
+  border: var(--campo-borde) solid var(--color-mapa-seguidor);
+  border-radius: var(--radio-total);
+  background: var(--color-accion-principal);
 }
 
 .corona {

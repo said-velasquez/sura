@@ -243,8 +243,16 @@
   --icono-estado: 16px;
   --paso-recorrido-ancho: 288px;
   --marcador-lider-tamano: 36px;
-  --marcador-lider-corona-ancho: 20px;
-  --marcador-lider-corona-alto: 18px;
+  /* Marcadores del rebaño (SCRUM-223): vaca rellena dentro del círculo; el líder lleva la insignia
+     con la corona arriba a la derecha, que sobresale 4 px del círculo. */
+  --marcador-lider-vaca: 22px;
+  --marcador-lider-insignia: 16px;
+  --marcador-lider-insignia-x: 24px;
+  --marcador-lider-insignia-y: -4px;
+  --marcador-lider-corona-ancho: 11px;
+  --marcador-lider-corona-alto: 9.9px;
+  --marcador-seguidor-tamano: 20px;
+  --marcador-seguidor-vaca: 14px;
   --logo-completo-ancho: 137.219px;
   --logo-completo-alto: 40.152px;
   --logo-inicio-ancho: 44.971px;

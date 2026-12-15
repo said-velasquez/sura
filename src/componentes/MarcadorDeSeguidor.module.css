@@ -1,13 +1,25 @@
 .punto {
-  display: block;
-  width: var(--espacio-12);
-  height: var(--espacio-12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--marcador-seguidor-tamano);
+  height: var(--marcador-seguidor-tamano);
   border: var(--campo-borde) solid var(--color-texto-principal);
   border-radius: var(--radio-total);
   background: var(--color-mapa-seguidor);
+  color: var(--color-texto-principal);
+}
+
+/* En Figma la vaca va medio píxel por encima del centro. */
+.vaca {
+  width: var(--marcador-seguidor-vaca);
+  height: var(--marcador-seguidor-vaca);
+  transform: translateY(calc(var(--espacio-2) / -4));
 }
 
 .separado {
   border-color: var(--color-mapa-seguidor);
   background: var(--color-estado-alerta);
+  color: var(--color-texto-invertido);
 }
