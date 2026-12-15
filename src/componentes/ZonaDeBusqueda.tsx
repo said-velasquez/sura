@@ -1,6 +1,7 @@
 // Zona de búsqueda - Figma: página Components (Mapa).
 // Círculo de 220 px alrededor de la última señal de un animal separado (1.5): relleno del color de lo
 // que se dibuja sobre el mapa al 14 %, borde discontinuo y la etiqueta "Zona de búsqueda" arriba.
+// En el mapa se coloca por su centro, la última señal del animal.
 import estilos from './ZonaDeBusqueda.module.css'
 
 export default function ZonaDeBusqueda() {

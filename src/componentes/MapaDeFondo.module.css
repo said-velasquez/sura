@@ -2,17 +2,18 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  transform: translateY(var(--mapa-desplazamiento, 0px));
-  transition: transform var(--movimiento-pantalla) var(--movimiento-curva);
+}
+
+.lienzo,
+.imagen {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
 
-.lienzo {
-  width: 100%;
-  height: 100%;
+/* La imagen fija cubre el marco desde su centro (la cámara convierte igual, ver estado/mapa.ts). */
+.imagen {
+  object-fit: cover;
 }
 
 .provisional {

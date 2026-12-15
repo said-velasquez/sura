@@ -1,14 +1,7 @@
 .capa {
   position: absolute;
   top: 0;
-  left: 50%;
-  width: var(--pantalla-ancho);
-  height: var(--pantalla-alto);
-  transform: translate(
-    calc(-50% + var(--capa-desplazamiento-x, 0px)),
-    calc(var(--mapa-desplazamiento, 0px) + var(--capa-desplazamiento-y, 0px))
-  );
-  transition: transform var(--movimiento-pantalla) var(--movimiento-curva);
+  left: 0;
   pointer-events: none;
 }
 
@@ -16,7 +9,10 @@
   position: absolute;
 }
 
-/* Centrado en horizontal sobre x (los marcadores de líder). */
-.centrado {
-  transform: translateX(-50%);
+.centro {
+  transform: translate(-50%, -50%);
+}
+
+.abajo {
+  transform: translate(-50%, -100%);
 }

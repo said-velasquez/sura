@@ -1,17 +1,21 @@
 // El rebaño del lote sobre el mapa: los seguidores (puntos blancos) y los líderes con su nombre, en
-// las posiciones de 1.0 en Figma (src/datos/posiciones.json). Con Solo líderes encendido, solo se
-// ven los líderes (1.1).
+// las posiciones de 1.0 en Figma pasadas a coordenadas del terreno (src/datos/posiciones.json). Cada
+// marcador se coloca por su centro, así que no se descoloca al mover el mapa. Con Solo líderes
+// encendido, solo se ven los líderes (1.1).
 import posiciones from '../datos/posiciones.json'
+import type { Coordenadas } from '../estado/mapa'
 import { EnElMapa } from './CapaDelMapa'
 import MarcadorDeLider from './MarcadorDeLider'
 import MarcadorDeSeguidor from './MarcadorDeSeguidor'
-import type { Punto } from '../estado/useSura'
 
-/** Centro del círculo de cada líder en la capa del mapa (el marcador mide 36 px). */
-export const centrosDeLideres = (lideres = 3): Punto[] =>
-  Object.values(posiciones.lideres)
-    .slice(0, lideres)
-    .map(([x, y]) => [x, y + 18])
+const seguidores = posiciones.seguidores as Coordenadas[]
+const lideres = Object.entries(posiciones.lideres) as [string, Coordenadas][]
+
+/** Centro del círculo de cada líder, en coordenadas (la ruta arranca del más cercano). */
+export const centrosDeLideres = (cuantos = 3): Coordenadas[] => lideres.slice(0, cuantos).map(([, centro]) => centro)
+
+/** Todo el rebaño (seguidores y líderes), para centrar el mapa en él. */
+export const rebanoCompleto = (): Coordenadas[] => [...seguidores, ...lideres.map(([, centro]) => centro)]
 
 type Props = {
   soloLideres?: boolean
@@ -21,18 +25,17 @@ type Props = {
   seleccionado?: string
 }
 
-export default function RebanoEnElMapa({ soloLideres = false, lideres = 3, seleccionado }: Props) {
-  const marcadores = Object.entries(posiciones.lideres).slice(0, lideres)
+export default function RebanoEnElMapa({ soloLideres = false, lideres: cuantos = 3, seleccionado }: Props) {
   return (
     <>
       {!soloLideres &&
-        posiciones.seguidores.map(([x, y]) => (
-          <EnElMapa key={`${x}-${y}`} x={x} y={y}>
+        seguidores.map((centro) => (
+          <EnElMapa key={centro.join()} en={centro}>
             <MarcadorDeSeguidor />
           </EnElMapa>
         ))}
-      {marcadores.map(([nombre, [x, y]]) => (
-        <EnElMapa key={nombre} x={x} y={y} centrado>
+      {lideres.slice(0, cuantos).map(([nombre, centro]) => (
+        <EnElMapa key={nombre} en={centro}>
           <MarcadorDeLider nombre={nombre} estado={nombre === seleccionado ? 'Seleccionado' : 'Normal'} />
         </EnElMapa>
       ))}

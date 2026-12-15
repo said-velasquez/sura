@@ -4,6 +4,10 @@
 // El mapa se centra en el pin "Arete #405, última señal 10:42" con la zona de búsqueda y su líder,
 // L-02, seleccionado. "Ya lo encontré" cierra la alerta y "Volver" la deja abierta; los dos vuelven
 // a la pantalla de origen (el aviso 1.0.1 en cualquier pantalla o la pestaña Alertas).
+// SCRUM-213: el pin, la zona de búsqueda y el rebaño están en coordenadas del terreno. Al entrar, el
+// mapa se centra en la zona de búsqueda con la curva de la app, donde la pone Figma (3,5 px a la
+// derecha y 96 px por encima del centro, para dejar sitio a los botones), y al salir vuelve a la
+// vista que tenía. Se puede arrastrar, como 1.0.
 import { useEffect, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import AvisoEnLinea from '../../../componentes/AvisoEnLinea'
@@ -14,11 +18,14 @@ import PinDeUltimaPosicion from '../../../componentes/PinDeUltimaPosicion'
 import RebanoEnElMapa from '../../../componentes/RebanoEnElMapa'
 import ZonaDeBusqueda from '../../../componentes/ZonaDeBusqueda'
 import posiciones from '../../../datos/posiciones.json'
+import { irA, vistaActual, volverA, VISTA_INICIAL, type Coordenadas, type Punto } from '../../../estado/mapa'
 import { useLoteActivo, useSura } from '../../../estado/useSura'
 import estilos from './PinUltimaPosicion.module.css'
 
-/** Lo que mueve el mapa para centrarlo en el pin (--mapa-desplazamiento-pin-x/y en tokens.css). */
-const DESPLAZAMIENTO_AL_PIN: [number, number] = [60, -73]
+const ZONA_DE_BUSQUEDA = posiciones.alerta.zonaDeBusqueda as Coordenadas
+const PIN = posiciones.alerta.pin as Coordenadas
+/** Dónde queda el centro de la zona de búsqueda respecto al centro de la pantalla, como en Figma. */
+const SITIO_DE_LA_ZONA: Punto = [3.5, -96]
 
 export default function PinUltimaPosicion() {
   const navegar = useNavigate()
@@ -26,32 +33,30 @@ export default function PinUltimaPosicion() {
   const alerta = useSura((s) => s.alertas[0])
   const alertaAbierta = useSura((s) => s.alertaAbierta)
   const resolverAlerta = useSura((s) => s.resolverAlerta)
-  const setDesplazamientoDelMapa = useSura((s) => s.setDesplazamientoDelMapa)
   const lote = useLoteActivo()
   // Se mira solo al entrar: al pulsar "Ya lo encontré" la alerta se cierra antes de salir.
   const [habiaAlerta] = useState(alertaAbierta)
 
   useEffect(() => {
-    setDesplazamientoDelMapa(DESPLAZAMIENTO_AL_PIN)
-    return () => setDesplazamientoDelMapa([0, 0])
-  }, [setDesplazamientoDelMapa])
+    const anterior = vistaActual()
+    irA(ZONA_DE_BUSQUEDA, { zoom: VISTA_INICIAL.zoom, desplazamiento: SITIO_DE_LA_ZONA })
+    return () => volverA(anterior)
+  }, [])
 
   if (!habiaAlerta) return <Navigate to="/alertas" replace />
 
   // Vuelve a donde se pulsó "Ver dónde buscarlo"; si se ha entrado directamente, a 1.0.
   const volver = () => (state?.desde ? navegar(-1) : navegar('/mapa', { replace: true }))
-  const [x, y] = posiciones.alerta.zonaDeBusqueda
-  const [xPin, yPin] = posiciones.alerta.pin
 
   return (
     <PantallaDelMapa
       mapa={
         <>
-          <EnElMapa x={x} y={y}>
+          <EnElMapa en={ZONA_DE_BUSQUEDA}>
             <ZonaDeBusqueda />
           </EnElMapa>
           <RebanoEnElMapa lideres={lote.lideres} seleccionado={alerta.lider} />
-          <EnElMapa x={xPin} y={yPin} centrado>
+          <EnElMapa en={PIN} ancla="abajo">
             <PinDeUltimaPosicion datos={`${alerta.animal}, última señal ${alerta.horaPerdida}`} />
           </EnElMapa>
         </>
@@ -65,7 +70,7 @@ export default function PinUltimaPosicion() {
         </ConAtribucion>
       }
       acciones={
-        <div className={estilos.acciones} data-pin-de-ultima-posicion>
+        <div className={estilos.acciones}>
           <Boton tipo="Secundario" texto="Volver" onClick={volver} />
           <Boton
             texto="Ya lo encontré"

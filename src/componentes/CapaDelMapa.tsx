@@ -1,19 +1,30 @@
-// Capa de lo que se dibuja sobre el mapa (rebaño, zonas, ruta, pines...). Mide lo mismo que la
-// pantalla de diseño (393 × 852) y va centrada y pegada arriba, así que todo se coloca con las
-// mismas coordenadas que en Figma. El mapa de fondo no se mueve, por eso no hace falta convertir
-// coordenadas geográficas.
+// Capa de lo que se dibuja sobre el mapa (rebaño, zonas, ruta, pines...). Mide lo mismo que el
+// contenedor del mapa y va en su misma esquina, así que los píxeles de la cámara (src/estado/mapa.ts)
+// valen en cualquier móvil. Lo que va dentro se guarda en coordenadas del terreno y se recoloca cada
+// vez que el mapa se mueve, a la vez que el satélite y sin transición.
 import type { ReactNode } from 'react'
+import { useProyeccion, type Coordenadas } from '../estado/mapa'
 import estilos from './CapaDelMapa.module.css'
 
-/** Coloca algo en la capa del mapa en la posición (x, y) de Figma. */
-export function EnElMapa({ x, y, centrado = false, children }: { x: number; y: number; centrado?: boolean; children: ReactNode }) {
+/** Qué punto del elemento cae sobre las coordenadas: su centro o el centro de su borde de abajo (el pin). */
+export type Ancla = 'centro' | 'abajo'
+
+/** Coloca algo en la capa del mapa sobre un punto del terreno. No cambia de tamaño con el zoom. */
+export function EnElMapa({ en, ancla = 'centro', children }: { en: Coordenadas; ancla?: Ancla; children: ReactNode }) {
+  const { aPixel } = useProyeccion()
+  const [x, y] = aPixel(en)
   return (
-    <div className={`${estilos.punto} ${centrado ? estilos.centrado : ''}`} style={{ left: x, top: y }}>
+    <div className={`${estilos.punto} ${estilos[ancla]}`} style={{ left: x, top: y }}>
       {children}
     </div>
   )
 }
 
 export default function CapaDelMapa({ children }: { children: ReactNode }) {
-  return <div className={estilos.capa}>{children}</div>
+  const { ancho, alto } = useProyeccion()
+  return (
+    <div className={estilos.capa} style={{ width: ancho, height: alto }}>
+      {children}
+    </div>
+  )
 }

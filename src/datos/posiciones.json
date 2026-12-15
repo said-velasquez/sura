@@ -1,17 +1,45 @@
 {
-  "_nota": "Posiciones del rebaño sobre el mapa, en px de la pantalla de diseño (393 x 852), copiadas de 1.0 Mapa - Inicio en Figma. Seguidores: esquina de arriba a la izquierda del punto de 12 px. Líderes: centro horizontal y borde de arriba del marcador.",
+  "_nota": "Posiciones del rebaño en [longitud, latitud]. Salen de las de 1.0 Mapa - Inicio en Figma (px de la pantalla de 393 x 852), convertidas con la vista inicial: el píxel (196,5, 426) es [-3.52, 43.0588] a zoom 16,3 y el mundo de MapLibre mide 512 x 2^zoom px. Cada punto es el centro del marcador.",
   "seguidores": [
-    [20, 530], [60, 524], [88, 560], [96, 596], [16, 622], [48, 628], [82, 640], [104, 532], [100, 700],
-    [140, 706], [176, 690], [182, 650], [186, 720], [62, 690], [120, 600], [206, 580], [246, 574],
-    [284, 590], [290, 636], [282, 676], [240, 684], [206, 660], [296, 712], [230, 722], [150, 548], [196, 540]
+    [-3.521486, 43.0581],
+    [-3.521137, 43.058138],
+    [-3.520893, 43.057909],
+    [-3.520824, 43.057679],
+    [-3.521521, 43.057514],
+    [-3.521242, 43.057476],
+    [-3.520946, 43.057399],
+    [-3.520754, 43.058087],
+    [-3.520789, 43.057017],
+    [-3.52044, 43.056979],
+    [-3.520126, 43.057081],
+    [-3.520074, 43.057336],
+    [-3.520039, 43.05689],
+    [-3.52112, 43.057081],
+    [-3.520614, 43.057654],
+    [-3.519865, 43.057781],
+    [-3.519516, 43.057819],
+    [-3.519185, 43.057718],
+    [-3.519133, 43.057425],
+    [-3.519203, 43.05717],
+    [-3.519569, 43.057119],
+    [-3.519865, 43.057272],
+    [-3.519081, 43.056941],
+    [-3.519656, 43.056877],
+    [-3.520353, 43.057985],
+    [-3.519952, 43.058036]
   ],
   "lideres": {
-    "L-01": [49.5, 548],
-    "L-02": [141, 628],
-    "L-03": [248.5, 600]
+    "L-01": [-3.521281, 43.057909],
+    "L-02": [-3.520484, 43.057399],
+    "L-03": [-3.519547, 43.057577]
   },
-  "_notaAlerta": "1.5 Pin de última posición: zona de búsqueda (esquina de arriba a la izquierda, 220 px) y pin (centro horizontal y borde de arriba de los datos), en las coordenadas de 1.0: las de 1.5 en Figma menos el desplazamiento del mapa (60, -73).",
-  "alerta": { "zonaDeBusqueda": [30, 293], "pin": [140, 347] },
-  "_notaSector": "4.1 Descargar sector: esquina de arriba a la izquierda del Recuadro de selección (220 x 160).",
-  "sector": { "recuadro": [86, 150] }
+  "_notaAlerta": "1.5 Pin de última posición: centro de la Zona de búsqueda y punta del pin (el pin se dibuja encima de este punto).",
+  "alerta": {
+    "zonaDeBusqueda": [-3.520492, 43.058946],
+    "pin": [-3.520492, 43.058845]
+  },
+  "_notaSector": "4.1 Descargar sector: centro del Recuadro de selección (220 x 160), convertido con la vista del sector (zoom 14,6).",
+  "sector": {
+    "recuadro": [-3.520014, 43.062855]
+  }
 }

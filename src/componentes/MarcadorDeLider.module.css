@@ -1,8 +1,8 @@
+/* El marcador mide lo que su círculo, para colocarlo en el mapa por su centro; el nombre cuelga
+   debajo, a 4 px, sin cambiar su tamaño. */
 .marcador {
+  position: relative;
   display: inline-flex;
-  flex-direction: column;
-  gap: var(--espacio-4);
-  align-items: center;
 }
 
 .circulo {
@@ -24,6 +24,10 @@
 }
 
 .nombre {
+  position: absolute;
+  top: calc(100% + var(--espacio-4));
+  left: 50%;
+  transform: translateX(-50%);
   padding: var(--espacio-2) var(--espacio-8);
   border-radius: var(--radio-sm);
   background: var(--color-fondo-superficie);

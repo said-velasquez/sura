@@ -11,6 +11,8 @@
 // Tocar (o arrastrar sobre) el mapa elige la zona y volver a tocarlo la quita. Descargar se activa con
 // la zona elegida y un nombre. El progreso pasa de 0 a 50 % y a 100 % como en Figma (0,8 s cada
 // tramo) y, 1 s después, vuelve a 4.0 con el sector descargado.
+// SCRUM-213: al entrar, el mapa se aleja hasta la vista del sector y, al salir, vuelve a la vista que
+// tenía. El Recuadro de selección está en coordenadas del terreno.
 import { useEffect, useState } from 'react'
 import { Download } from 'lucide-react'
 import { useNavigate } from 'react-router'
@@ -22,12 +24,16 @@ import CapaDelMapa, { EnElMapa } from '../../../componentes/CapaDelMapa'
 import RecuadroDeSeleccion from '../../../componentes/RecuadroDeSeleccion'
 import TarjetaDeSector from '../../../componentes/TarjetaDeSector'
 import posiciones from '../../../datos/posiciones.json'
+import { irA, vistaActual, volverA, VISTA_DEL_SECTOR, type Coordenadas } from '../../../estado/mapa'
 import { useSura } from '../../../estado/useSura'
 import estilos from './Offline.module.css'
 
 /** Tiempos del prototipo: 0 % → 50 % → 100 % y vuelta a 4.0. */
 const TRAMO_DE_DESCARGA_MS = 800
 const ESPERA_AL_TERMINAR_MS = 1000
+/** Al alejarse hasta el sector, el mapa tarda lo mismo que antes (600 ms). */
+const DURACION_AL_SECTOR_MS = 600
+const RECUADRO = posiciones.sector.recuadro as Coordenadas
 
 export default function DescargarSector() {
   const navegar = useNavigate()
@@ -40,10 +46,11 @@ export default function DescargarSector() {
   const [progreso, setProgreso] = useState<number | null>(null)
   const nombreFinal = nombre.trim()
 
-  // El mapa se aleja para ver la zona alta mientras se está en 4.1.
+  // El mapa se aleja para ver la zona alta mientras se está en 4.1 y luego vuelve donde estaba.
   useEffect(() => {
-    useSura.getState().setVistaDelMapa('sector')
-    return () => useSura.getState().setVistaDelMapa('finca')
+    const anterior = vistaActual()
+    irA(VISTA_DEL_SECTOR.centro, { zoom: VISTA_DEL_SECTOR.zoom, duracion: DURACION_AL_SECTOR_MS })
+    return () => volverA(anterior, DURACION_AL_SECTOR_MS)
   }, [])
 
   useEffect(() => {
@@ -59,7 +66,6 @@ export default function DescargarSector() {
     return () => clearTimeout(temporizador)
   }, [progreso, descargarSector, navegar, sector.id, nombreFinal])
 
-  const [x, y] = posiciones.sector.recuadro
   const etiqueta = yaDescargado
     ? `${sector.nombre}, descargado`
     : `${progreso !== null || nombreFinal ? nombreFinal : 'Zona elegida'}, ${sector.tamanoMB} MB`
@@ -69,7 +75,7 @@ export default function DescargarSector() {
     <div className={estilos.sobreElMapa}>
       <CapaDelMapa>
         {(zonaElegida || yaDescargado) && (
-          <EnElMapa x={x} y={y}>
+          <EnElMapa en={RECUADRO}>
             <RecuadroDeSeleccion etiqueta={etiqueta} />
           </EnElMapa>
         )}

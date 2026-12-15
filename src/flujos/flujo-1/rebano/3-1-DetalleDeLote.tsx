@@ -4,10 +4,13 @@
 // Los líderes del lote con sus aretes vinculados, batería, señal y Zero Shock. "Ver en mapa" elige
 // este lote en el mapa y lo abre con Solo líderes encendido; "Volver" vuelve a la lista.
 // Los datos simulados solo tienen los collares del Lote Producción: en el resto se ve el resumen.
+// "Ver en mapa" centra el mapa en el rebaño (SCRUM-213).
 import { Navigate, useNavigate, useParams } from 'react-router'
 import Boton from '../../../componentes/Boton'
+import { rebanoCompleto } from '../../../componentes/RebanoEnElMapa'
 import TarjetaDeLider from '../../../componentes/TarjetaDeLider'
 import type { NivelDeSenal } from '../../../componentes/IndicadorDeSenal'
+import { centroDe, irA } from '../../../estado/mapa'
 import { useSura } from '../../../estado/useSura'
 import estilos from './Rebano.module.css'
 
@@ -55,6 +58,7 @@ export default function DetalleDeLote() {
             anchoCompleto
             onClick={() => {
               setLoteActivo(lote.id)
+              irA(centroDe(rebanoCompleto()))
               navegar('/mapa/solo-lideres')
             }}
           />

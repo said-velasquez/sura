@@ -2,16 +2,17 @@
 // Zona que los animales no pueden cruzar (carreteras, barrancos o cultivos): franja de 32 px de
 // alto, rellena de rojo arcilla con rayado fino blanco (trazo de 2 px) y borde de 1,5 px.
 // Borrador: borde blanco discontinuo. Activa: borde y relleno arcilla más intenso.
-// Va de un punto a otro de la capa del mapa (lo que el dedo ha pintado), girada lo necesario.
+// Va de un punto a otro del terreno (lo que el dedo ha pintado), girada lo necesario: su largo sigue
+// al terreno al mover el mapa.
 import { useId } from 'react'
-import type { Punto } from '../estado/useSura'
+import { useProyeccion, type Coordenadas } from '../estado/mapa'
 import estilos from './ZonaBloqueada.module.css'
 
 export type EstadoDeZonaBloqueada = 'Borrador' | 'Activa'
 
 type Props = {
-  desde: Punto
-  hasta: Punto
+  desde: Coordenadas
+  hasta: Coordenadas
   estado?: EstadoDeZonaBloqueada
   /** Texto de la etiqueta; por defecto, el del estado. */
   etiqueta?: string
@@ -21,8 +22,10 @@ const ALTO = 32
 
 export default function ZonaBloqueada({ desde, hasta, estado = 'Borrador', etiqueta }: Props) {
   const id = useId()
+  const { aPixel } = useProyeccion()
+  const [inicio, fin] = [aPixel(desde), aPixel(hasta)]
   // La etiqueta siempre se lee de izquierda a derecha.
-  const [a, b] = hasta[0] < desde[0] ? [hasta, desde] : [desde, hasta]
+  const [a, b] = fin[0] < inicio[0] ? [fin, inicio] : [inicio, fin]
   const largo = Math.max(Math.hypot(b[0] - a[0], b[1] - a[1]), ALTO)
   const angulo = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI
   const texto = etiqueta ?? (estado === 'Borrador' ? 'Zona bloqueada: borrador' : 'Carretera bloqueada')

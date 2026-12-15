@@ -4,14 +4,16 @@
 //   1.3 Bloquear zona - carretera bloqueada (100:607)
 // Paso opcional: se pinta con el dedo la zona peligrosa (por ejemplo la carretera) y queda bloqueada
 // con rayado rojo, en borrador. Se pueden pintar varias. Sin potrero no se puede llegar aquí.
+// La franja se mide en px al soltarla y se guarda en coordenadas del terreno (SCRUM-213).
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import SuperficieDeDibujo from '../../../componentes/SuperficieDeDibujo'
-import { useSura, type Punto } from '../../../estado/useSura'
+import { aCoordenadas, type Punto } from '../../../estado/mapa'
+import { useSura } from '../../../estado/useSura'
 import ModoEdicion from './ModoEdicion'
 import { longitud } from './trazo'
 
-/** Largo mínimo de la franja pintada, en px de la pantalla de diseño. */
+/** Largo mínimo de la franja pintada, en px de la pantalla (se mide al soltar). */
 const LARGO_MINIMO = 32
 
 export default function BloquearZona() {
@@ -26,7 +28,7 @@ export default function BloquearZona() {
 
   const terminarFranja = ([desde, hasta]: Punto[]) => {
     if (longitud([desde, hasta]) < LARGO_MINIMO) return
-    cambiarBorrador((b) => ({ ...b, bloqueos: [...b.bloqueos, { desde, hasta }] }))
+    cambiarBorrador((b) => ({ ...b, bloqueos: [...b.bloqueos, { desde: aCoordenadas(desde), hasta: aCoordenadas(hasta) }] }))
   }
   const aLaRuta = () => navegar('/editar/ruta', { replace: true })
 

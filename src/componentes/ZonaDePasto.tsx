@@ -2,8 +2,9 @@
 // El potrero sobre el mapa: relleno verde y contorno con su etiqueta en el centro.
 // Borrador: contorno blanco discontinuo hasta sincronizar. Activa: contorno verde continuo.
 // Pendiente de envío: guardada en el móvil sin cobertura, en color de aviso y discontinua.
-// Se dibuja en la capa del mapa, con las coordenadas de la pantalla de diseño.
-import type { Punto } from '../estado/useSura'
+// Se dibuja en la capa del mapa: sus puntos son coordenadas del terreno, así que sigue al terreno al
+// mover el mapa. La etiqueta va en el centro y no cambia de tamaño.
+import { useProyeccion, type Coordenadas } from '../estado/mapa'
 import estilos from './ZonaDePasto.module.css'
 
 export type EstadoDeZonaDePasto = 'Borrador' | 'Activa' | 'Pendiente de envío'
@@ -21,13 +22,15 @@ const clase: Record<EstadoDeZonaDePasto, string> = {
 }
 
 type Props = {
-  puntos: Punto[]
+  puntos: Coordenadas[]
   estado?: EstadoDeZonaDePasto
   /** Texto de la etiqueta; por defecto, el del estado. */
   etiqueta?: string
 }
 
-export default function ZonaDePasto({ puntos, estado = 'Borrador', etiqueta }: Props) {
+export default function ZonaDePasto({ puntos: coordenadas, estado = 'Borrador', etiqueta }: Props) {
+  const { aPixel } = useProyeccion()
+  const puntos = coordenadas.map(aPixel)
   const xs = puntos.map((p) => p[0])
   const ys = puntos.map((p) => p[1])
   const centro = { left: (Math.min(...xs) + Math.max(...xs)) / 2, top: (Math.min(...ys) + Math.max(...ys)) / 2 }

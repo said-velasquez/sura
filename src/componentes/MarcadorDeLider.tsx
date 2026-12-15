@@ -1,6 +1,6 @@
 // Marcador de líder - Figma: página Components, nodo 33:132.
 // Círculo de 36 px con la corona y el nombre del líder debajo. Estados: Normal, Seleccionado
-// (borde de foco) o Sin señal (círculo gris).
+// (borde de foco) o Sin señal (círculo gris). En el mapa se coloca por el centro del círculo.
 import estilos from './MarcadorDeLider.module.css'
 
 export type EstadoDeLider = 'Normal' | 'Seleccionado' | 'Sin señal'

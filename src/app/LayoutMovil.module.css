@@ -18,18 +18,6 @@
   box-shadow: var(--sombra-modal);
 }
 
-/* En el modo edición el mapa (y lo que se dibuja encima) sube. */
-.movil:has([data-barra-de-edicion]) {
-  --mapa-desplazamiento: var(--mapa-desplazamiento-edicion);
-}
-
-/* 1.5 Pin de última posición: el mapa se centra en el pin (MapLibre mueve el satélite y la capa del
-   mapa se desplaza lo mismo). */
-.movil:has([data-pin-de-ultima-posicion]) {
-  --capa-desplazamiento-x: var(--mapa-desplazamiento-pin-x);
-  --capa-desplazamiento-y: var(--mapa-desplazamiento-pin-y);
-}
-
 .pantallas {
   position: relative;
   z-index: 1;

@@ -1,6 +1,6 @@
 // Pin de última posición - Figma: página Components (Mapa).
 // Los datos de la última señal ("Arete #405, última señal 10:42") en una etiqueta blanca y, debajo,
-// el pin. Se coloca con su centro horizontal en el punto.
+// el pin. En el mapa se coloca con la punta del pin sobre la última posición (EnElMapa con ancla abajo).
 import estilos from './PinDeUltimaPosicion.module.css'
 
 export default function PinDeUltimaPosicion({ datos }: { datos: string }) {

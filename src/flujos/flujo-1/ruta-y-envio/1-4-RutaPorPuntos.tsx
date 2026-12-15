@@ -6,13 +6,16 @@
 // Mientras el último punto no está dentro del potrero, un aviso lo recuerda; cuando lo está, la
 // ruta queda completa y sale "Enviar ruta a los 3 collares líderes", que abre 1.4.1 Sincronizando.
 // Los modales del envío (1.4.1, 1.4.2 y 1.4.3) se abren encima de esta pantalla.
+// Los puntos se guardan en coordenadas del terreno (SCRUM-213); el punto se pone al levantar el dedo,
+// para que dos dedos muevan el mapa sin poner ninguno.
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import AvisoEnLinea from '../../../componentes/AvisoEnLinea'
 import { centrosDeLideres } from '../../../componentes/RebanoEnElMapa'
 import RutaEnElMapa from '../../../componentes/RutaEnElMapa'
 import SuperficieDeDibujo from '../../../componentes/SuperficieDeDibujo'
-import { useLoteActivo, useSura, type Punto } from '../../../estado/useSura'
+import { aCoordenadas, aPixel, type Coordenadas, type Punto } from '../../../estado/mapa'
+import { useLoteActivo, useSura } from '../../../estado/useSura'
 import ModoEdicion from '../potrero-y-bloqueo/ModoEdicion'
 import Sincronizando from './1-4-1-Sincronizando'
 import SincronizacionCompletada from './1-4-2-SincronizacionCompletada'
@@ -41,7 +44,7 @@ export default function RutaPorPuntos({ modal }: { modal?: ModalDelEnvio }) {
 
   const anadirPunto = ([punto]: Punto[]) => {
     if (completa) return
-    cambiarBorrador((b) => ({ ...b, ruta: [...b.ruta, punto] }))
+    cambiarBorrador((b) => ({ ...b, ruta: [...b.ruta, aCoordenadas(punto)] }))
   }
 
   return (
@@ -72,4 +75,8 @@ export default function RutaPorPuntos({ modal }: { modal?: ModalDelEnvio }) {
   )
 }
 
-const distancia = (a: Punto, b: Punto) => Math.hypot(a[0] - b[0], a[1] - b[1])
+/** Distancia en la pantalla entre dos puntos del terreno (para elegir el líder más cercano). */
+function distancia(a: Coordenadas, b: Coordenadas) {
+  const [pa, pb]: Punto[] = [aPixel(a), aPixel(b)]
+  return Math.hypot(pa[0] - pb[0], pa[1] - pb[1])
+}

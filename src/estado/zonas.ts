@@ -1,15 +1,16 @@
 // Zonas guardadas de cada lote (pestaña Zonas, SCRUM-168) y sus nombres automáticos.
 // Al enviar una ruta, el potrero, cada zona bloqueada y la ruta se guardan con un nombre
-// (Potrero 1, Carretera 1, Ruta a Potrero 1) que luego se puede cambiar en Zonas.
-import type { Borrador, Franja, Punto } from './useSura'
+// (Potrero 1, Carretera 1, Ruta a Potrero 1) que luego se puede cambiar en Zonas. Sus puntos son
+// coordenadas del terreno (SCRUM-213).
+import type { Borrador, Coordenadas, Franja } from './useSura'
 
 /** Activa: los collares tienen la ruta. Pendiente de envío: guardada en el móvil sin cobertura. */
 export type EstadoDeEnvio = 'Activa' | 'Pendiente de envío'
 
 export type ZonasDelLote = {
-  potrero: { nombre: string; puntos: Punto[] } | null
+  potrero: { nombre: string; puntos: Coordenadas[] } | null
   bloqueos: { nombre: string; franja: Franja }[]
-  ruta: { nombre: string; puntos: Punto[] } | null
+  ruta: { nombre: string; puntos: Coordenadas[] } | null
   estado: EstadoDeEnvio
   /** Hora del envío (por ejemplo "10:15"). */
   hora: string

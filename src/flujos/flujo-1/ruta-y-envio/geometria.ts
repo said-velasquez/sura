@@ -1,7 +1,9 @@
 // ¿Está el punto dentro del polígono? (algoritmo del rayo)
-import type { Punto } from '../../../estado/useSura'
+// Trabaja con coordenadas del terreno [longitud, latitud]: en una finca, tratarlas como un plano no
+// cambia la respuesta.
+import type { Coordenadas } from '../../../estado/mapa'
 
-export function dentroDe([x, y]: Punto, poligono: Punto[]) {
+export function dentroDe([x, y]: Coordenadas, poligono: Coordenadas[]) {
   let dentro = false
   for (let i = 0, j = poligono.length - 1; i < poligono.length; j = i++) {
     const [xi, yi] = poligono[i]

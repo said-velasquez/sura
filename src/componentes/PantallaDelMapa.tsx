@@ -2,15 +2,19 @@
 // Igual que en Figma: la capa del mapa detrás, los "Controles superiores" (120 px, margen 16) y el
 // "Área del mapa" con lo que va abajo a la derecha (las herramientas). El fondo es transparente
 // para que se vea el mapa de satélite.
+// SCRUM-213: entre la capa y los controles va la superficie que recibe el dedo. Por defecto es la
+// SuperficieDelMapa (arrastrar mueve el mapa); en el modo edición, la SuperficieDeDibujo del paso.
+// Los huecos de los controles dejan pasar el dedo a la superficie y solo los controles lo reciben.
 // La atribución de Esri va arriba a la izquierda, justo debajo de la cabecera de cada pantalla
 // (ConAtribucion): ahí no tapa el rebaño, que está abajo, ni ningún botón.
 import type { ReactNode } from 'react'
 import AtribucionDelMapa from './AtribucionDelMapa'
 import CapaDelMapa from './CapaDelMapa'
+import SuperficieDelMapa from './SuperficieDelMapa'
 import estilos from './PantallaDelMapa.module.css'
 
 type Props = {
-  /** Lo que se dibuja sobre el mapa, con las coordenadas de Figma. */
+  /** Lo que se dibuja sobre el mapa, en coordenadas del terreno (ver CapaDelMapa). */
   mapa?: ReactNode
   /** Fila de arriba: el chip o la Cabecera de paso a la izquierda y los botones a la derecha. */
   arriba?: ReactNode
@@ -20,7 +24,7 @@ type Props = {
   abajo?: ReactNode
   /** Debajo de las herramientas, a todo el ancho (botón del paso en modo edición, acciones de 1.5). */
   acciones?: ReactNode
-  /** Superficie para dibujar con el dedo (modo edición), entre el mapa y los controles. */
+  /** Superficie para dibujar con el dedo (modo edición); por defecto, la que mueve el mapa. */
   superficie?: ReactNode
   /** Lo que va pegado abajo en lugar de la Barra de pestañas (la Barra de edición). */
   pie?: ReactNode
@@ -32,7 +36,7 @@ export default function PantallaDelMapa({ mapa, superficie, arriba, avisoArriba,
   return (
     <div className={estilos.pantalla}>
       {mapa && <CapaDelMapa>{mapa}</CapaDelMapa>}
-      {superficie}
+      {superficie ?? <SuperficieDelMapa />}
       <div className={estilos.controles}>
         {arriba}
         {avisoArriba && <div className={estilos.avisoArriba}>{avisoArriba}</div>}

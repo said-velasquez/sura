@@ -11,10 +11,11 @@ import alertas from '../datos/alertas.json'
 import datosDeSectores from '../datos/sectores.json'
 import collaresAlta from '../datos/collares-alta.json'
 import loteNuevo from '../datos/lote-nuevo.json'
-import type { VistaDelMapa } from '../componentes/MapaDeFondo'
+import type { Coordenadas } from './mapa'
 import { horaActual, nombrarZonas, type ClaveDeZona, type EstadoDeEnvio, type ZonasDelLote } from './zonas'
 
 export type { EstadoDeEnvio, ZonasDelLote } from './zonas'
+export type { Coordenadas, Punto } from './mapa'
 
 export type Usuario = typeof usuario
 export type Lote = (typeof lotes)[number]
@@ -32,15 +33,13 @@ export type Sector = {
 export type CollaresAlta = typeof collaresAlta
 export type LoteNuevo = typeof loteNuevo
 
-/** Punto de la finca en el mapa del alta: longitud y latitud. */
-export type Coordenadas = [number, number]
-
-/** Punto sobre el mapa con las coordenadas de la pantalla de diseño (393 × 852), como en Figma. */
-export type Punto = [number, number]
-/** Zona bloqueada: franja pintada con el dedo de un punto a otro. */
-export type Franja = { desde: Punto; hasta: Punto }
-/** Lo que se dibuja en el modo edición (1.2 a 1.4) y todavía no se ha enviado a los collares. */
-export type Borrador = { potrero: Punto[] | null; bloqueos: Franja[]; ruta: Punto[] }
+/** Zona bloqueada: franja pintada con el dedo de un punto a otro del terreno. */
+export type Franja = { desde: Coordenadas; hasta: Coordenadas }
+/**
+ * Lo que se dibuja en el modo edición (1.2 a 1.4) y todavía no se ha enviado a los collares, en
+ * coordenadas del terreno (SCRUM-213): se queda en su sitio aunque se mueva el mapa.
+ */
+export type Borrador = { potrero: Coordenadas[] | null; bloqueos: Franja[]; ruta: Coordenadas[] }
 
 
 const BORRADOR_VACIO: Borrador = { potrero: null, bloqueos: [], ruta: [] }
@@ -75,12 +74,6 @@ type EstadoDeSura = {
   /** Lote que se ve en el mapa y en Rebaño (por defecto, Lote Producción). */
   loteActivoId: string
   setLoteActivo: (id: string) => void
-  /** Vista del mapa de fondo: la finca (por defecto) o el sector que se descarga en Offline. */
-  vistaDelMapa: VistaDelMapa
-  setVistaDelMapa: (vista: VistaDelMapa) => void
-  /** Cuánto se mueve el mapa, en px de la pantalla (1.5 lo centra en el pin). */
-  desplazamientoDelMapa: Punto
-  setDesplazamientoDelMapa: (desplazamiento: Punto) => void
 
   // Modo edición (1.2 a 1.4)
   borrador: Borrador
@@ -174,10 +167,6 @@ export const useSura = create<EstadoDeSura>()((set) => ({
 
   loteActivoId: usuario.loteActivoPorDefecto,
   setLoteActivo: (loteActivoId) => set({ loteActivoId }),
-  vistaDelMapa: 'finca',
-  setVistaDelMapa: (vistaDelMapa) => set({ vistaDelMapa }),
-  desplazamientoDelMapa: [0, 0],
-  setDesplazamientoDelMapa: (desplazamientoDelMapa) => set({ desplazamientoDelMapa }),
 
   borrador: BORRADOR_VACIO,
   historialDelBorrador: [],

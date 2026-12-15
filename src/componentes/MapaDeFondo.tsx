@@ -1,24 +1,22 @@
 // Fondo del mapa (la capa "Mapa" de las pantallas de Figma).
 // Hay un solo mapa, detrás de toda la app (lo pone LayoutMovil). Las pantallas que no van sobre el
-// mapa lo tapan con su fondo. La vista es fija: lo que se dibuja encima (zonas, ruta, marcadores)
-// va en coordenadas de la pantalla de diseño (ver CapaDelMapa), como en Figma.
+// mapa lo tapan con su fondo. Lo que se dibuja encima (zonas, ruta, rebaño, pin) va en coordenadas
+// del terreno y se coloca con la cámara de src/estado/mapa.ts, así que se mueve con el satélite.
 // Con VITE_ARCGIS_KEY en .env.local carga MapLibre GL JS con las teselas de satélite de Esri World
-// Imagery. Sin clave, usa la imagen fija public/mapa/fondo-mapa.png y, si tampoco está, un fondo gris.
+// Imagery. El mapa no tiene los gestos de MapLibre: los mueve la app (SuperficieDelMapa y
+// SuperficieDeDibujo), para poder dibujar con un dedo y mover con dos. Nunca gira ni se inclina.
+// Sin clave, usa la imagen fija public/mapa/fondo-mapa.png (que no se mueve) y, si tampoco está, un
+// fondo gris.
 import { useEffect, useRef, useState } from 'react'
-import type { Map as MapaMapLibre } from 'maplibre-gl'
-import vistas from '../datos/mapa.json'
-import { useSura } from '../estado/useSura'
+import { registrarMapa, registrarTamano, VISTA_INICIAL } from '../estado/mapa'
 import estilos from './MapaDeFondo.module.css'
 
 const IMAGEN_FIJA = '/mapa/fondo-mapa.png'
 const CLAVE_ARCGIS = import.meta.env.VITE_ARCGIS_KEY
 
-/** El fondo es el satélite de Esri (hay clave); si no, es la imagen fija. */
-export const HAY_MAPA_DE_SATELITE = Boolean(CLAVE_ARCGIS)
+export { HAY_MAPA_DE_SATELITE } from '../estado/mapa'
 /** Fuentes de las teselas de Esri World Imagery, que se citan en la atribución del mapa. */
 export const FUENTES_DE_ESRI = 'Esri, Maxar, Earthstar Geographics'
-
-export type VistaDelMapa = keyof typeof vistas
 
 /** Estilo de MapLibre con las teselas de satélite de Esri. */
 export function estiloDeSatelite(clave: string) {
@@ -51,76 +49,62 @@ export async function cargarMapLibre() {
 
 function MapaDeSatelite({ clave }: { clave: string }) {
   const contenedor = useRef<HTMLDivElement>(null)
-  const mapa = useRef<MapaMapLibre | null>(null)
-  const vista = useSura((s) => s.vistaDelMapa)
-  const [dx, dy] = useSura((s) => s.desplazamientoDelMapa)
 
   useEffect(() => {
     let cancelado = false
+    let quitar = () => {}
     cargarMapLibre().then((maplibregl) => {
       if (cancelado || !contenedor.current) return
-      const inicial = vistas[useSura.getState().vistaDelMapa]
-      mapa.current = new maplibregl.Map({
+      const mapa = new maplibregl.Map({
         container: contenedor.current,
-        center: inicial.centro as [number, number],
-        zoom: inicial.zoom,
+        center: VISTA_INICIAL.centro,
+        zoom: VISTA_INICIAL.zoom,
         interactive: false,
         // La atribución es texto fijo en las pantallas (AtribucionDelMapa), no el control plegable de
         // MapLibre: el mapa va debajo de las pantallas y su "i" no se podía tocar.
         attributionControl: false,
         style: estiloDeSatelite(clave),
       })
+      registrarMapa(mapa)
+      quitar = () => {
+        registrarMapa(null)
+        mapa.remove()
+      }
     })
     return () => {
       cancelado = true
-      mapa.current?.remove()
-      mapa.current = null
+      quitar()
     }
   }, [clave])
 
-  // Al cambiar de vista (finca o sector), el mapa se acerca o se aleja con la curva de la app.
-  useEffect(() => {
-    const destino = vistas[vista]
-    mapa.current?.easeTo({
-      center: destino.centro as [number, number],
-      zoom: destino.zoom,
-      duration: 600,
-      easing: (t) => 1 - Math.pow(1 - t, 3),
-    })
-  }, [vista])
-
-  // 1.5: el mapa se mueve (dx px a la derecha y dy px hacia abajo) para centrarse en el pin, a la
-  // vez que la capa del mapa (250 ms, la curva de la app).
-  useEffect(() => {
-    const destino = vistas[useSura.getState().vistaDelMapa]
-    mapa.current?.easeTo({
-      center: destino.centro as [number, number],
-      offset: [dx, dy],
-      duration: 250,
-      easing: (t) => 1 - Math.pow(1 - t, 3),
-    })
-  }, [dx, dy])
-
   // MapLibre pone position: relative a su contenedor, así que va dentro de la capa del fondo.
-  return (
-    <div className={estilos.mapa}>
-      <div ref={contenedor} className={estilos.lienzo} />
-    </div>
-  )
+  return <div ref={contenedor} className={estilos.lienzo} />
 }
 
 export default function MapaDeFondo() {
+  const fondo = useRef<HTMLDivElement>(null)
   const [sinImagen, setSinImagen] = useState(false)
 
-  if (CLAVE_ARCGIS) return <MapaDeSatelite clave={CLAVE_ARCGIS} />
+  // El tamaño del contenedor es el de la capa del mapa: con él se convierten las coordenadas.
+  useEffect(() => {
+    const elemento = fondo.current
+    if (!elemento) return
+    const medir = () => registrarTamano(elemento.clientWidth, elemento.clientHeight)
+    medir()
+    const observador = new ResizeObserver(medir)
+    observador.observe(elemento)
+    return () => observador.disconnect()
+  }, [])
 
-  if (sinImagen) {
-    return (
-      <div className={`${estilos.mapa} ${estilos.provisional}`}>
+  return (
+    <div ref={fondo} className={`${estilos.mapa} ${!CLAVE_ARCGIS && sinImagen ? estilos.provisional : ''}`}>
+      {CLAVE_ARCGIS ? (
+        <MapaDeSatelite clave={CLAVE_ARCGIS} />
+      ) : sinImagen ? (
         <span>Mapa</span>
-      </div>
-    )
-  }
-
-  return <img className={estilos.mapa} src={IMAGEN_FIJA} alt="" onError={() => setSinImagen(true)} />
+      ) : (
+        <img className={estilos.imagen} src={IMAGEN_FIJA} alt="" onError={() => setSinImagen(true)} />
+      )}
+    </div>
+  )
 }

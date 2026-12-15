@@ -3,7 +3,7 @@
 // primero. Si los bordes se cruzan o la zona es demasiado pequeña, el trazo no es válido.
 import type { Punto } from '../../../estado/useSura'
 
-/** Área mínima del potrero, en px² de la pantalla de diseño (unos 60 × 60 px). */
+/** Área mínima del potrero, en px² de la pantalla al dibujarlo (unos 60 × 60 px). */
 const AREA_MINIMA = 3600
 /** Si el dedo vuelve a menos de esta distancia del inicio, el trazo se corta ahí (se pasó de largo). */
 const DISTANCIA_DE_CIERRE = 24

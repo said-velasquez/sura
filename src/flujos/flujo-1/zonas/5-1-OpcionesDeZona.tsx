@@ -6,6 +6,7 @@
 //   5.1 Opciones - Ruta (424:4667)
 // Hoja sobre 5.0: Ver en el mapa, Cambiar nombre (5.2), Editar forma o Editar puntos (modo edición
 // con lo demás ya dibujado) y Eliminar (5.3). Cancelar o tocar fuera vuelve a 5.0.
+// "Ver en el mapa" abre 1.0 con el mapa centrado en la zona (SCRUM-213).
 import { Map as IconoMapa, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Navigate, useNavigate } from 'react-router'
@@ -13,6 +14,7 @@ import SobreLaPantalla from '../../../app/SobreLaPantalla'
 import Boton from '../../../componentes/Boton'
 import HojaInferior from '../../../componentes/HojaInferior'
 import { IconoBloquearZona, IconoEditar, IconoPoligono, IconoRuta } from '../../../componentes/iconos'
+import { centroDe, irA } from '../../../estado/mapa'
 import { useSura } from '../../../estado/useSura'
 import Zonas from './5-0-Zonas'
 import { delLote, useZonaDeLaRuta } from './usarZona'
@@ -50,6 +52,14 @@ export default function OpcionesDeZona() {
     Ruta: `Última ruta ${delLote(lote.nombre)}, ${pendiente ? 'pendiente de envío' : `enviada hoy ${zonas.hora}`}`,
   }[zona.tipo]
 
+  // Puntos de la zona, para centrar el mapa en ella.
+  const puntosDeLaZona =
+    zona.tipo === 'Potrero'
+      ? zonas.potrero!.puntos
+      : zona.tipo === 'Ruta'
+        ? zonas.ruta!.puntos
+        : (({ desde, hasta }) => [desde, hasta])(zonas.bloqueos[Number(clave.replace('bloqueo-', ''))].franja)
+
   // Editar: el modo edición se abre con lo que se conserva y la zona elegida por dibujar de nuevo.
   const franjas = zonas.bloqueos.map((b) => b.franja)
   const editar = () => {
@@ -75,6 +85,7 @@ export default function OpcionesDeZona() {
               nombre="Ver en el mapa"
               onClick={() => {
                 setLoteActivo(lote.id)
+                irA(centroDe(puntosDeLaZona))
                 navegar('/mapa')
               }}
             />

@@ -1,6 +1,9 @@
 // "Mapa de la finca" de 0.3 y 0.3b: mapa de satélite pequeño (361 × 220) donde se marca la finca.
 // Con la finca marcada, el "Punto de la finca" y su etiqueta quedan fijos en el centro y el mapa se
 // mueve debajo: tocar el mapa lleva ese sitio bajo el punto (es como mover el punto).
+// SCRUM-213: el mapa se arrastra con un dedo o con el ratón. Con la finca marcada, el punto sigue en
+// el centro y, al soltar, la finca queda en el nuevo centro; sin marcar, arrastrar solo mueve el mapa.
+// No gira ni se inclina.
 // Sin clave de ArcGIS, se ve el fondo gris de la app con el punto encima.
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
@@ -46,7 +49,15 @@ export default function MapaDeLaFinca({ punto, volarA, nombreDeFinca, onMarcar, 
         container: contenedor.current,
         center: inicial && !destino ? inicial : VISTA_GENERAL.centro,
         zoom: inicial && !destino ? ZOOM_FINCA : VISTA_GENERAL.zoom,
-        interactive: false,
+        // Solo se arrastra: sin girar, inclinar, teclado ni zoom.
+        dragRotate: false,
+        pitchWithRotate: false,
+        touchPitch: false,
+        touchZoomRotate: false,
+        scrollZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        keyboard: false,
         // La atribución de Esri va como texto fijo (AtribucionDelMapa), no con el control de MapLibre.
         attributionControl: false,
         style: estiloDeSatelite(CLAVE_ARCGIS),
@@ -59,6 +70,12 @@ export default function MapaDeLaFinca({ punto, volarA, nombreDeFinca, onMarcar, 
         const nuevo: Coordenadas = [e.lngLat.lng, e.lngLat.lat]
         m.easeTo({ center: nuevo, duration: 400, easing: CURVA })
         ultimo.current.onMarcar(nuevo)
+      })
+      // Al soltar el arrastre, el sitio que ha quedado bajo el punto es la finca.
+      m.on('dragend', () => {
+        if (!ultimo.current.punto) return
+        const { lng, lat } = m.getCenter()
+        ultimo.current.onMarcar([lng, lat])
       })
       if (destino) {
         m.once('load', () => {

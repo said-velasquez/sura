@@ -1,13 +1,9 @@
 .superficie {
   position: absolute;
   top: 0;
-  left: 50%;
-  width: var(--pantalla-ancho);
-  height: var(--pantalla-alto);
-  /* Se mueve con la capa del mapa, así que los puntos salen en sus mismas coordenadas. */
-  transform: translate(-50%, var(--mapa-desplazamiento, 0px));
+  left: 0;
   cursor: crosshair;
-  /* El dedo dibuja: el navegador no debe desplazar ni hacer zoom. */
+  /* El dedo dibuja o mueve el mapa: el navegador no debe desplazar la página ni hacer zoom. */
   touch-action: none;
   user-select: none;
 }
