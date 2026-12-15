@@ -2,7 +2,9 @@
 // Igual que en Figma: fondo papel; "Contenido" con margen 16/16/48/16 y separación 24; arriba el
 // "Mensaje" (Logo o Paso, Textos y el formulario) y abajo las "Acciones".
 // Si el mensaje no cabe en la pantalla, se desplaza y las acciones se quedan abajo.
+// En 0.1 y 0.2 las acciones llevan además "O continúa con" Google y Apple (SCRUM-222).
 import type { ReactNode } from 'react'
+import Boton from './Boton'
 import IndicadorDePasos from './IndicadorDePasos'
 import estilos from './PantallaDeFormulario.module.css'
 
@@ -62,7 +64,23 @@ export function FilaDeBotones({ children }: { children: ReactNode }) {
   return <div className={estilos.fila}>{children}</div>
 }
 
-/** Pregunta y botón Texto centrados ("¿Es tu primera vez en Sura?" y "Crear cuenta"). */
+/**
+ * "Otras formas de entrar": "O continúa con" y los botones Secundario Google y Apple, con el mismo
+ * ancho. Solo texto, sin logos.
+ */
+export function OtrasFormasDeEntrar({ onGoogle, onApple }: { onGoogle: () => void; onApple: () => void }) {
+  return (
+    <div className={estilos.otrasFormas}>
+      <p className={estilos.continua}>O continúa con</p>
+      <FilaDeBotones>
+        <Boton tipo="Secundario" texto="Google" etiquetaAccesible="Continuar con Google" onClick={onGoogle} />
+        <Boton tipo="Secundario" texto="Apple" etiquetaAccesible="Continuar con Apple" onClick={onApple} />
+      </FilaDeBotones>
+    </div>
+  )
+}
+
+/** Pregunta y botón Texto centrados en la misma línea ("¿Es tu primera vez en Sura?" y "Crear cuenta"). */
 export function Alternativa({ pregunta, children }: { pregunta: string; children: ReactNode }) {
   return (
     <div className={estilos.alternativa}>

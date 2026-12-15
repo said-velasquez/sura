@@ -29,6 +29,19 @@
   overflow-y: auto;
 }
 
+/* Si no cabe, el mensaje se desplaza: sus piezas (el Logo, sobre todo) nunca se encogen. */
+.mensaje > * {
+  flex-shrink: 0;
+}
+
+/* En móviles bajos (360 x 740) el margen de abajo de Figma, pensado para el indicador de inicio del
+   iPhone, se queda en 16 más la zona segura, para que 0.2 Crear cuenta quepa sin desplazarse. */
+@media (max-height: 760px) {
+  .contenido {
+    padding-bottom: calc(var(--espacio-16) + var(--zona-segura-abajo));
+  }
+}
+
 .compacto {
   gap: var(--mensaje-separacion-compacta);
 }
@@ -90,15 +103,37 @@
   min-width: 0;
 }
 
-.alternativa {
+.otrasFormas {
   display: flex;
   flex-direction: column;
+  gap: var(--espacio-8);
+  align-items: stretch;
+}
+
+.continua {
+  color: var(--color-texto-secundario);
+  font: var(--texto-etiqueta-medium);
+  text-align: center;
+}
+
+.alternativa {
+  display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .pregunta {
+  flex-shrink: 0;
   color: var(--color-texto-secundario);
   font: var(--texto-cuerpo-regular);
+  white-space: nowrap;
+}
+
+/* En móviles de 360 px el botón Texto cede unos píxeles de su margen (no tiene fondo) para que la
+   pregunta y el botón quepan en la misma línea. */
+.alternativa > button {
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 @keyframes entrar {

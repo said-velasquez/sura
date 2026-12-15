@@ -3,12 +3,14 @@
 //   0.2 Crear cuenta - Crea tu cuenta (420:4063)
 // "Crear cuenta" empieza el alta (0.3, sin marcar). "Entrar" vuelve a 0.1.
 // Los campos vienen rellenos con la cuenta de prueba; la contraseña pide al menos 8 caracteres.
+// "O continúa con" Google o Apple (SCRUM-222): simulados, crean la cuenta con los datos de prueba
+// y empiezan el alta igual que "Crear cuenta".
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import Boton from '../../../componentes/Boton'
 import CampoDeTexto from '../../../componentes/CampoDeTexto'
 import Logo from '../../../componentes/Logo'
-import PantallaDeFormulario, { Alternativa, Formulario } from '../../../componentes/PantallaDeFormulario'
+import PantallaDeFormulario, { Alternativa, Formulario, OtrasFormasDeEntrar } from '../../../componentes/PantallaDeFormulario'
 import cuenta from '../../../datos/cuenta.json'
 import { useSura } from '../../../estado/useSura'
 
@@ -23,6 +25,10 @@ export default function CrearCuenta() {
   const [contrasena, setContrasena] = useState(cuenta.contrasenaNueva)
   const contrasenaCorta = contrasena.length > 0 && contrasena.length < MINIMO_DE_CARACTERES
   const completo = nombre.trim() !== '' && correo.trim() !== '' && contrasena.length >= MINIMO_DE_CARACTERES
+  const empezarAlta = () => {
+    setFincaMarcada(null)
+    navegar('/alta/finca')
+  }
 
   return (
     <PantallaDeFormulario
@@ -35,11 +41,9 @@ export default function CrearCuenta() {
             anchoCompleto
             texto="Crear cuenta"
             estado={completo ? 'Por defecto' : 'Desactivado'}
-            onClick={() => {
-              setFincaMarcada(null)
-              navegar('/alta/finca')
-            }}
+            onClick={empezarAlta}
           />
+          <OtrasFormasDeEntrar onGoogle={empezarAlta} onApple={empezarAlta} />
           <Alternativa pregunta="¿Ya tienes cuenta?">
             <Boton tipo="Texto" texto="Entrar" onClick={() => navegar('/entrar')} />
           </Alternativa>

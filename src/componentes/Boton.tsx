@@ -3,6 +3,8 @@
 // Alto 56 px, pensado para pulsar con guantes. El estado Pulsado se ve al tocarlo (:active)
 // y también se puede forzar con la prop "estado".
 // Flotante: sobre el mapa lleva la sombra flotante ("Nuevo potrero" en 1.0, SCRUM-216).
+// etiquetaAccesible: nombre para el lector de pantalla cuando el texto solo no basta ("Google" se
+// lee "Continuar con Google", SCRUM-222).
 import type { ReactNode } from 'react'
 import estilos from './Boton.module.css'
 
@@ -19,6 +21,8 @@ type Props = {
   anchoCompleto?: boolean
   /** Va sobre el mapa: con la sombra flotante. */
   flotante?: boolean
+  /** Nombre accesible si es distinto del texto. */
+  etiquetaAccesible?: string
   onClick?: () => void
 }
 
@@ -36,6 +40,7 @@ export default function Boton({
   icono,
   anchoCompleto = false,
   flotante = false,
+  etiquetaAccesible,
   onClick,
 }: Props) {
   const clases = [
@@ -47,7 +52,13 @@ export default function Boton({
   ].join(' ')
 
   return (
-    <button type="button" className={clases} disabled={estado === 'Desactivado'} onClick={onClick}>
+    <button
+      type="button"
+      className={clases}
+      disabled={estado === 'Desactivado'}
+      aria-label={etiquetaAccesible}
+      onClick={onClick}
+    >
       {icono && <span className={estilos.icono}>{icono}</span>}
       <span>{texto}</span>
     </button>
