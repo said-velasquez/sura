@@ -4,14 +4,15 @@
 // coordenadas del terreno (SCRUM-213). Cada potrero que se crea con "Nuevo potrero" toma el número
 // siguiente (Potrero 2, Potrero 3...) y su ruta también ("Ruta a Potrero 2"); al editar uno desde
 // Zonas conserva su nombre (SCRUM-216).
-import type { Borrador, Coordenadas, Franja } from './useSura'
+import type { Borrador, Coordenadas } from './useSura'
 
 /** Activa: los collares tienen la ruta. Pendiente de envío: guardada en el móvil sin cobertura. */
 export type EstadoDeEnvio = 'Activa' | 'Pendiente de envío'
 
 export type ZonasDelLote = {
   potrero: { nombre: string; puntos: Coordenadas[] } | null
-  bloqueos: { nombre: string; franja: Franja }[]
+  /** Zonas bloqueadas: polígonos marcados punto a punto (SCRUM-217). */
+  bloqueos: { nombre: string; puntos: Coordenadas[] }[]
   ruta: { nombre: string; puntos: Coordenadas[] } | null
   estado: EstadoDeEnvio
   /** Hora del envío (por ejemplo "10:15"). */
@@ -36,8 +37,9 @@ export function nombrarZonas(previas: ZonasDelLote | undefined, borrador: Borrad
   const conservado = nuevoPotrero ? undefined : previas?.potrero?.nombre
   const potrero = conservado ?? `Potrero ${creados + 1}`
   const usados = new Set<string>()
-  const conservados = borrador.bloqueos.map((franja) => {
-    const nombre = previas?.bloqueos.find((b) => b.franja === franja)?.nombre
+  // Una zona bloqueada conserva su nombre si es la misma lista de puntos que se guardó (no se ha tocado).
+  const conservados = borrador.bloqueos.map((puntos) => {
+    const nombre = previas?.bloqueos.find((b) => b.puntos === puntos)?.nombre
     if (nombre) usados.add(nombre)
     return nombre
   })

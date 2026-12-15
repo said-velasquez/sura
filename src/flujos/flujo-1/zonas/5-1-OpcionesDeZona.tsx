@@ -58,19 +58,19 @@ export default function OpcionesDeZona() {
       ? zonas.potrero!.puntos
       : zona.tipo === 'Ruta'
         ? zonas.ruta!.puntos
-        : (({ desde, hasta }) => [desde, hasta])(zonas.bloqueos[Number(clave.replace('bloqueo-', ''))].franja)
+        : zonas.bloqueos[Number(clave.replace('bloqueo-', ''))].puntos
 
   // Editar: el modo edición se abre con lo que se conserva y la zona elegida por dibujar de nuevo.
-  const franjas = zonas.bloqueos.map((b) => b.franja)
+  const bloqueos = zonas.bloqueos.map((b) => b.puntos)
   const editar = () => {
     if (zona.tipo === 'Potrero') {
-      editarZonas(lote.id, { potrero: null, bloqueos: franjas, ruta: [] })
+      editarZonas(lote.id, { potrero: null, bloqueos, ruta: [] })
       navegar('/editar/poligono')
     } else if (zona.tipo === 'Zona bloqueada') {
-      editarZonas(lote.id, { potrero: zonas.potrero?.puntos ?? null, bloqueos: franjas.filter((_, i) => `bloqueo-${i}` !== clave), ruta: [] })
+      editarZonas(lote.id, { potrero: zonas.potrero?.puntos ?? null, bloqueos: bloqueos.filter((_, i) => `bloqueo-${i}` !== clave), ruta: [] })
       navegar(zonas.potrero ? '/editar/bloquear-zona' : '/editar/poligono')
     } else {
-      editarZonas(lote.id, { potrero: zonas.potrero?.puntos ?? null, bloqueos: franjas, ruta: [] })
+      editarZonas(lote.id, { potrero: zonas.potrero?.puntos ?? null, bloqueos, ruta: [] })
       navegar('/editar/ruta')
     }
   }

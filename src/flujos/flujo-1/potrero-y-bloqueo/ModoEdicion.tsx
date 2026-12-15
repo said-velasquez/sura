@@ -2,6 +2,8 @@
 // Figma: el mapa con los líderes y lo dibujado, la Cabecera de paso arriba, las tres herramientas
 // abajo a la derecha con el botón del paso encima de la Barra de edición, que sustituye a la Barra
 // de pestañas. Cancelar abre "¿Descartar los cambios?".
+// SCRUM-217: la zona bloqueada que se está marcando se ve en estado Dibujando; si se cambia de
+// herramienta sin cerrarla, se descarta.
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import Boton, { type TipoDeBoton } from '../../../componentes/Boton'
@@ -31,7 +33,7 @@ type Props = {
   /** Etiqueta de las zonas bloqueadas en este paso (en Figma, 1.3 dice "Zona bloqueada: borrador"). */
   etiquetaDeBloqueo?: string
   /** Botón del paso, encima de la Barra de edición. */
-  botonDelPaso?: { texto: string; tipo?: TipoDeBoton; onClick: () => void }
+  botonDelPaso?: { texto: string; tipo?: TipoDeBoton; desactivado?: boolean; onClick: () => void }
   /** Abre "¿Descartar los cambios?" al entrar (ruta /editar/descartar). */
   descartando?: boolean
   /** Modales del paso (Trazo no válido, Sincronizando...). */
@@ -61,12 +63,17 @@ export default function ModoEdicion({
   const puedeDeshacer = useSura((s) => s.historialDelBorrador.length > 0)
   const deshacer = useSura((s) => s.deshacer)
   const descartarBorrador = useSura((s) => s.descartarBorrador)
+  const descartarBloqueoEnCurso = useSura((s) => s.descartarBloqueoEnCurso)
   const [confirmando, setConfirmando] = useState(descartando)
 
   // Bloquear zona y Ruta se activan cuando hay potrero.
   const estadoDe = (h: Herramienta) =>
     h === herramienta ? 'Activo' : h !== 'poligono' && !borrador.potrero ? 'Desactivado' : 'Por defecto'
-  const ir = (h: Herramienta) => navegar(rutaDe[h], { replace: true })
+  const ir = (h: Herramienta) => {
+    if (h === herramienta) return
+    descartarBloqueoEnCurso()
+    navegar(rutaDe[h], { replace: true })
+  }
 
   return (
     <PantallaDelMapa
@@ -74,8 +81,9 @@ export default function ModoEdicion({
         <>
           {borrador.potrero && <ZonaDePasto puntos={borrador.potrero} />}
           {borrador.bloqueos.map((b, i) => (
-            <ZonaBloqueada key={i} desde={b.desde} hasta={b.hasta} etiqueta={etiquetaDeBloqueo} />
+            <ZonaBloqueada key={i} puntos={b} etiqueta={etiquetaDeBloqueo} />
           ))}
+          {borrador.bloqueoEnCurso.length > 0 && <ZonaBloqueada puntos={borrador.bloqueoEnCurso} estado="Dibujando" />}
           <RebanoEnElMapa soloLideres lideres={lote.lideres} />
           {encima}
         </>
@@ -98,7 +106,13 @@ export default function ModoEdicion({
       }
       acciones={
         botonDelPaso && (
-          <Boton anchoCompleto tipo={botonDelPaso.tipo} texto={botonDelPaso.texto} onClick={botonDelPaso.onClick} />
+          <Boton
+            anchoCompleto
+            tipo={botonDelPaso.tipo}
+            estado={botonDelPaso.desactivado ? 'Desactivado' : 'Por defecto'}
+            texto={botonDelPaso.texto}
+            onClick={botonDelPaso.onClick}
+          />
         )
       }
       pie={<BarraDeEdicion puedeDeshacer={puedeDeshacer} onDeshacer={deshacer} onCancelar={() => setConfirmando(true)} />}

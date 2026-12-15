@@ -74,8 +74,7 @@ export default function MapaInicio({ soloLideres = false, conHerramientas = fals
           {zonas?.bloqueos.map((b, i) => (
             <ZonaBloqueada
               key={i}
-              desde={b.franja.desde}
-              hasta={b.franja.hasta}
+              puntos={b.puntos}
               estado={zonas.estado === 'Activa' ? 'Activa' : 'Borrador'}
               etiqueta={b.nombre}
             />

@@ -33,16 +33,21 @@ export type Sector = {
 export type CollaresAlta = typeof collaresAlta
 export type LoteNuevo = typeof loteNuevo
 
-/** Zona bloqueada: franja pintada con el dedo de un punto a otro del terreno. */
-export type Franja = { desde: Coordenadas; hasta: Coordenadas }
 /**
  * Lo que se dibuja en el modo edición (1.2 a 1.4) y todavía no se ha enviado a los collares, en
  * coordenadas del terreno (SCRUM-213): se queda en su sitio aunque se mueva el mapa.
+ * Cada zona bloqueada es un polígono marcado punto a punto (SCRUM-217); la que se está marcando y
+ * aún no se ha cerrado va aparte, en bloqueoEnCurso.
  */
-export type Borrador = { potrero: Coordenadas[] | null; bloqueos: Franja[]; ruta: Coordenadas[] }
+export type Borrador = {
+  potrero: Coordenadas[] | null
+  bloqueos: Coordenadas[][]
+  bloqueoEnCurso: Coordenadas[]
+  ruta: Coordenadas[]
+}
 
 
-const BORRADOR_VACIO: Borrador = { potrero: null, bloqueos: [], ruta: [] }
+const BORRADOR_VACIO: Borrador = { potrero: null, bloqueos: [], bloqueoEnCurso: [], ruta: [] }
 
 type EstadoDeSura = {
   // Datos simulados
@@ -83,6 +88,8 @@ type EstadoDeSura = {
   cambiarBorrador: (cambio: (borrador: Borrador) => Borrador) => void
   /** Deshacer: quita el último trazo o punto. */
   deshacer: () => void
+  /** Al cambiar de herramienta en 1.3, la zona bloqueada sin cerrar se descarta. */
+  descartarBloqueoEnCurso: () => void
   /** Descartar los cambios: borra la zona, los bloqueos y la ruta sin enviar. */
   descartarBorrador: () => void
   /** El borrador viene de "Nuevo potrero": al enviarlo, el potrero y su ruta llevan un nombre nuevo. */
@@ -96,7 +103,7 @@ type EstadoDeSura = {
   /** Al recuperar la cobertura, las zonas pendientes se envían. */
   confirmarEnvioPendiente: () => void
   /** Zonas (5.1): "Editar forma" o "Dibujar" abre el modo edición del lote con lo que se conserva. */
-  editarZonas: (loteId: string, borrador: Borrador) => void
+  editarZonas: (loteId: string, borrador: Partial<Borrador>) => void
   /** Zonas (5.2): cambia el nombre de una zona. */
   cambiarNombreDeZona: (loteId: string, clave: ClaveDeZona, nombre: string) => void
   /** Zonas (5.3): elimina una zona. Sin potrero, el lote también pierde su ruta. */
@@ -182,6 +189,19 @@ export const useSura = create<EstadoDeSura>()((set) => ({
         ? { borrador: s.historialDelBorrador[s.historialDelBorrador.length - 1], historialDelBorrador: s.historialDelBorrador.slice(0, -1) }
         : {},
     ),
+  descartarBloqueoEnCurso: () =>
+    set((s) => {
+      if (!s.borrador.bloqueoEnCurso.length) return {}
+      const borrador = { ...s.borrador, bloqueoEnCurso: [] }
+      // Del historial salen los puntos de esa zona (los últimos estados) y el de justo antes de
+      // empezarla, que es igual al que queda: Deshacer vuelve a lo que había antes de empezarla.
+      const historialDelBorrador = [...s.historialDelBorrador]
+      while (historialDelBorrador.at(-1)?.bloqueoEnCurso.length) historialDelBorrador.pop()
+      const ultimo = historialDelBorrador.at(-1)
+      if (ultimo && ultimo.potrero === borrador.potrero && ultimo.bloqueos === borrador.bloqueos && ultimo.ruta === borrador.ruta)
+        historialDelBorrador.pop()
+      return { borrador, historialDelBorrador }
+    }),
   descartarBorrador: () => set({ borrador: BORRADOR_VACIO, historialDelBorrador: [], nuevoPotrero: false }),
   nuevoPotrero: false,
   empezarNuevoPotrero: () => set({ borrador: BORRADOR_VACIO, historialDelBorrador: [], nuevoPotrero: true }),
@@ -192,7 +212,7 @@ export const useSura = create<EstadoDeSura>()((set) => ({
       const nombres = nombrarZonas(s.zonasPorLote[s.loteActivoId], borrador, s.nuevoPotrero)
       const zonas: ZonasDelLote = {
         potrero: borrador.potrero && { nombre: nombres.potrero, puntos: borrador.potrero },
-        bloqueos: borrador.bloqueos.map((franja, i) => ({ nombre: nombres.bloqueos[i], franja })),
+        bloqueos: borrador.bloqueos.map((puntos, i) => ({ nombre: nombres.bloqueos[i], puntos })),
         ruta: borrador.ruta.length ? { nombre: nombres.ruta, puntos: borrador.ruta } : null,
         estado,
         hora: horaActual(),
@@ -211,7 +231,8 @@ export const useSura = create<EstadoDeSura>()((set) => ({
         Object.entries(s.zonasPorLote).map(([id, z]) => [id, z.estado === 'Pendiente de envío' ? { ...z, estado: 'Activa' } : z]),
       ),
     })),
-  editarZonas: (loteActivoId, borrador) => set({ loteActivoId, borrador, historialDelBorrador: [], nuevoPotrero: false }),
+  editarZonas: (loteActivoId, borrador) =>
+    set({ loteActivoId, borrador: { ...BORRADOR_VACIO, ...borrador }, historialDelBorrador: [], nuevoPotrero: false }),
   cambiarNombreDeZona: (loteId, clave, nombre) =>
     set((s) => {
       const z = s.zonasPorLote[loteId]

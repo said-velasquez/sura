@@ -2,8 +2,7 @@
 // misma esquina, así que los puntos salen en px de la pantalla; la pantalla los comprueba y los pasa
 // a coordenadas del terreno al aceptarlos.
 // Contorno (1.2): se ve el trazo mientras se dibuja y al soltar se entrega entero.
-// Franja (1.3): se ve la zona bloqueada del primer punto al dedo y al soltar se entrega.
-// Punto (1.4): cada toque entrega un punto (al levantar el dedo, por si llega un segundo dedo).
+// Punto (1.3 y 1.4): cada toque entrega un punto (al levantar el dedo, por si llega un segundo dedo).
 // Mover el mapa (SCRUM-213): un dedo dibuja y dos dedos mueven el mapa. Si llega el segundo dedo a
 // mitad de un trazo, el trazo se cancela sin añadir nada. Con ratón, el botón izquierdo dibuja y el
 // derecho arrastra el mapa, sin menú contextual.
@@ -11,10 +10,9 @@
 import { useRef, useState, type PointerEvent } from 'react'
 import { useProyeccion, type Punto } from '../estado/mapa'
 import { crearGestoDelMapa, useRuedaDelMapa } from './gestoDelMapa'
-import ZonaBloqueada from './ZonaBloqueada'
 import estilos from './SuperficieDeDibujo.module.css'
 
-export type ModoDeDibujo = 'contorno' | 'franja' | 'punto'
+export type ModoDeDibujo = 'contorno' | 'punto'
 
 type Props = {
   modo: ModoDeDibujo
@@ -27,7 +25,7 @@ const PASO = 4
 const MOVIMIENTO_DE_TOQUE = 12
 
 export default function SuperficieDeDibujo({ modo, onTerminar }: Props) {
-  const { ancho, alto, aCoordenadas } = useProyeccion()
+  const { ancho, alto } = useProyeccion()
   const [trazo, setTrazo] = useState<Punto[]>([])
   const gesto = useRef(crearGestoDelMapa()).current
   const superficie = useRef<HTMLDivElement>(null)
@@ -80,8 +78,7 @@ export default function SuperficieDeDibujo({ modo, onTerminar }: Props) {
     const actual = dibujo.current
     if (!actual || actual.id !== e.pointerId) return
     const ultimo = actual.puntos[actual.puntos.length - 1]
-    if (modo === 'franja') actual.puntos = [actual.puntos[0], p]
-    else if (Math.hypot(p[0] - ultimo[0], p[1] - ultimo[1]) >= PASO) actual.puntos = [...actual.puntos, p]
+    if (Math.hypot(p[0] - ultimo[0], p[1] - ultimo[1]) >= PASO) actual.puntos = [...actual.puntos, p]
     if (modo !== 'punto') setTrazo(actual.puntos)
   }
 
@@ -99,7 +96,7 @@ export default function SuperficieDeDibujo({ modo, onTerminar }: Props) {
       if (Math.hypot(p[0] - inicio[0], p[1] - inicio[1]) < MOVIMIENTO_DE_TOQUE) onTerminar([inicio])
       return
     }
-    onTerminar(modo === 'franja' ? [inicio, p] : [...actual.puntos, p])
+    onTerminar([...actual.puntos, p])
   }
 
   return (
@@ -122,7 +119,6 @@ export default function SuperficieDeDibujo({ modo, onTerminar }: Props) {
           <polyline points={trazo.join(' ')} />
         </svg>
       )}
-      {modo === 'franja' && trazo.length > 1 && <ZonaBloqueada desde={aCoordenadas(trazo[0])} hasta={aCoordenadas(trazo[1])} />}
     </div>
   )
 }

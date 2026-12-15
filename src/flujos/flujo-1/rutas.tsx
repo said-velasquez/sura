@@ -55,6 +55,7 @@ export const rutasFlujo1SinPestanas: RouteObject[] = [
   { path: 'editar/poligono', element: <Poligono /> },
   { path: 'editar/trazo-no-valido', element: <Poligono trazoNoValido /> },
   { path: 'editar/bloquear-zona', element: <BloquearZona /> },
+  { path: 'editar/bloquear-zona/no-valida', element: <BloquearZona trazoNoValido /> },
   { path: 'editar/descartar', element: <Poligono descartando /> },
   { path: 'editar/ruta', element: <RutaPorPuntos /> },
   { path: 'editar/sincronizando', element: <RutaPorPuntos modal="sincronizando" /> },

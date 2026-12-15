@@ -8,7 +8,7 @@
 // Mercator, con un mundo de 512 × 2^zoom px) y el mapa no se mueve.
 // Zoom (SCRUM-214): de 13 a 18. Los botones + y - cambian un nivel con la curva de la app; los dos
 // dedos y la rueda acercan alrededor de los dedos o del cursor. Lo que se dibuja con medidas del
-// terreno (zona de búsqueda, franja bloqueada) se convierte de metros a px con pixelesDeMetros().
+// terreno (zona de búsqueda) se convierte de metros a px con pixelesDeMetros().
 import { useSyncExternalStore } from 'react'
 import type { Map as MapaMapLibre } from 'maplibre-gl'
 import vistas from '../datos/mapa.json'
