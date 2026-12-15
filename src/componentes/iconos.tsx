@@ -70,3 +70,8 @@ export function IconoVacaRellena({ className }: { className?: string }) {
     </svg>
   )
 }
+
+/** Mover: cuatro flechas, asa central de una zona en 5.4 (Figma: Icono/Mover, 559:7906). */
+export const IconoMover = createLucideIcon('Mover', [
+  ['path', { d: 'M12 2V12M15 5L12 2L9 5M12 12V22M12 12H2M12 12H22M9 19L12 22L15 19M19 15L22 12L19 9M5 15L2 12L5 9', key: 'mover' }],
+])

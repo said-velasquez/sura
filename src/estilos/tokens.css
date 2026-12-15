@@ -253,6 +253,9 @@
   --marcador-lider-corona-alto: 9.9px;
   --marcador-seguidor-tamano: 20px;
   --marcador-seguidor-vaca: 14px;
+  /* Asa para mover una zona entera en 5.4 (SCRUM-215; Figma: variante Editando de Zona de pasto y de
+     Zona bloqueada). Su zona táctil es --tamano-toque-min. */
+  --asa-tamano: 40px;
   --logo-completo-ancho: 137.219px;
   --logo-completo-alto: 40.152px;
   --logo-inicio-ancho: 44.971px;

@@ -4,7 +4,8 @@
 // Dibujando: los puntos marcados unidos por una línea blanca discontinua, sin relleno; el primero es
 //   más grande porque se toca para cerrar la zona.
 // Borrador: relleno arcilla con rayado blanco fino recortado a la forma y borde blanco discontinuo.
-// Editando: como Borrador, con un punto en cada esquina para arrastrarlo.
+// Editando: como Borrador, con un punto en cada esquina para arrastrarlo; la etiqueta va encima de la
+//   zona para que el Asa para mover (la dibuja la superficie de edición) no la tape.
 // Activa: enviada a los collares; relleno más intenso y borde arcilla continuo.
 // Sigue al terreno al mover y acercar el mapa; los puntos, las rayas y la etiqueta no cambian de tamaño.
 import { useId } from 'react'
@@ -46,10 +47,14 @@ export default function ZonaBloqueada({ puntos: coordenadas, estado = 'Borrador'
     )
   }
 
-  // La etiqueta va a la izquierda de la zona, centrada en su alto, como en Figma.
+  // La etiqueta va a la izquierda de la zona, centrada en su alto, como en Figma; al editarla, encima.
   const xs = puntos.map((p) => p[0])
   const ys = puntos.map((p) => p[1])
-  const posicionDeEtiqueta = { left: Math.min(...xs) + 10, top: (Math.min(...ys) + Math.max(...ys)) / 2 }
+  const posicionDeEtiqueta =
+    estado === 'Editando'
+      ? // Encima de la zona, con 6 px de aire para que no tape los puntos de arriba (24 px de alto).
+        { left: Math.min(...xs) + 12, top: Math.min(...ys) - 30, transform: 'none' }
+      : { left: Math.min(...xs) + 10, top: (Math.min(...ys) + Math.max(...ys)) / 2 }
   const forma = puntos.join(' ')
   return (
     <div className={`${estilos.zona} ${clase[estado]}`} role="img" aria-label={texto}>

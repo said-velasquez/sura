@@ -124,7 +124,7 @@ type EstadoDeSura = {
   enviarBorrador: (estado: EstadoDeEnvio) => void
   /** Al recuperar la cobertura, las zonas pendientes se envían. */
   confirmarEnvioPendiente: () => void
-  /** Zonas (5.1): "Editar forma" o "Dibujar" abre el modo edición del lote con lo que se conserva. */
+  /** Zonas (5.0): "Dibujar", en un lote sin potrero, abre el modo edición del lote con lo que se conserva. */
   editarZonas: (loteId: string, borrador: Partial<Borrador>) => void
   /**
    * Zonas (5.4 y 5.5): guarda la forma nueva de una zona, con su nombre, y la hora del envío. Si al

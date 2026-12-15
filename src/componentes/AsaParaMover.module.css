@@ -1,0 +1,34 @@
+.asa {
+  position: absolute;
+  width: var(--asa-tamano);
+  height: var(--asa-tamano);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: var(--radio-total);
+  background: var(--color-fondo-superficie);
+  color: var(--color-accion-principal);
+  box-shadow: var(--sombra-flotante);
+  transform: translate(-50%, -50%);
+  cursor: move;
+  touch-action: none;
+}
+
+/* Zona táctil de 48 px alrededor del círculo de 40. */
+.asa::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--asa-tamano) - var(--tamano-toque-min)) / 2);
+  border-radius: var(--radio-total);
+}
+
+.asa:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: var(--espacio-2);
+}
+
+.icono {
+  width: var(--tamano-icono);
+  height: var(--tamano-icono);
+}

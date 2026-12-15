@@ -1,4 +1,4 @@
-// 5.4 Editar forma o Editar puntos - SCRUM-168, SCRUM-215
+// 5.4 Mover o editar forma, o Editar puntos - SCRUM-168, SCRUM-215
 // Figma (página App, fila "Flujo 1 - Ver, renombrar, editar y eliminar mis zonas guardadas"),
 // una versión por tipo de zona, y el modal del envío:
 //   5.4 Editar forma - Potrero (549:7867)
@@ -6,7 +6,8 @@
 //   5.4 Editar puntos - Ruta (549:8284)
 //   5.5 Sincronizando la zona editada (549:8485)
 // Edición de una zona guardada en un solo paso, con la pestaña Zonas activa: se arrastran los puntos
-// de esa zona; fuera de los puntos, el dedo mueve el mapa. Las demás zonas del lote (potrero, zonas
+// de esa zona; el potrero y la zona bloqueada, además, se mueven enteros con el asa del centro o
+// arrastrando desde dentro (la ruta no: solo sus puntos). Fuera de la zona, el dedo mueve el mapa. Las demás zonas del lote (potrero, zonas
 // bloqueadas y ruta) se ven de fondo y sin asas, como las capas de Figma que allí dependen de las
 // variables del prototipo. El
 // potrero se edita con 12 puntos como mucho. "Cancelar" vuelve a 5.0 sin cambios; "Guardar y enviar"
@@ -39,10 +40,10 @@ const MAXIMO_DE_PUNTOS_DEL_POTRERO = 12
 const DURACION_DEL_ENVIO_MS = 2000
 
 const avisoDe = {
-  Potrero: { titulo: 'Mueve los puntos del potrero', detalle: 'Arrástralos hasta donde quieras. Al guardar, los collares reciben la zona nueva.' },
+  Potrero: { titulo: 'Mueve el potrero o cambia su forma', detalle: 'Arrastra el centro para llevarlo a otro sitio, o sus puntos para cambiarlo.' },
   'Zona bloqueada': {
-    titulo: 'Mueve los puntos de la zona bloqueada',
-    detalle: 'Arrástralos hasta donde quieras. Al guardar, los collares reciben la zona nueva.',
+    titulo: 'Mueve la zona bloqueada o cambia su forma',
+    detalle: 'Arrastra el centro para llevarla a otro sitio, o sus puntos para cambiarla.',
   },
   Ruta: { titulo: 'Mueve los puntos de la ruta', detalle: 'Arrástralos por donde quieras que pase el rebaño. El último va dentro del potrero.' },
 }
@@ -154,7 +155,23 @@ export default function EditarZona() {
           {zona.tipo === 'Ruta' && <RutaEnElMapa inicio={inicioDe(puntos)} puntos={puntos} />}
         </>
       }
-      superficie={!modal && <SuperficieDeEdicion puntos={puntos} onMover={mover} />}
+      superficie={
+        !modal && (
+          <SuperficieDeEdicion
+            puntos={puntos}
+            onMover={mover}
+            zonaEntera={
+              zona.tipo === 'Ruta'
+                ? undefined
+                : {
+                    etiqueta: `Mover ${zona.nombre}`,
+                    contiene: (p) => dentroDe(aCoordenadas(p), puntos),
+                    onMover: setPuntos,
+                  }
+            }
+          />
+        )
+      }
       arriba={
         <ConAtribucion ancha>
           <AvisoEnLinea tipo={aviso.tipo} titulo={aviso.titulo} detalle={aviso.detalle} />

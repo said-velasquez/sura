@@ -4,8 +4,8 @@
 //   5.1 Opciones - Potrero (424:4276)
 //   5.1 Opciones - Zona bloqueada (424:4473)
 //   5.1 Opciones - Ruta (424:4667)
-// Hoja sobre 5.0: Ver en el mapa, Cambiar nombre (5.2), Editar forma o Editar puntos (5.4, edición de
-// esa zona en un solo paso, SCRUM-215) y Eliminar (5.3). Cancelar o tocar fuera vuelve a 5.0.
+// Hoja sobre 5.0: Ver en el mapa, Cambiar nombre (5.2), Mover o editar forma, o Editar puntos en la
+// ruta (5.4, edición de esa zona en un solo paso, SCRUM-215) y Eliminar (5.3). Cancelar o tocar fuera vuelve a 5.0.
 // "Ver en el mapa" abre 1.0 con el mapa centrado en la zona (SCRUM-213).
 import { Map as IconoMapa, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -81,8 +81,8 @@ export default function OpcionesDeZona() {
             />
             <Opcion
               icono={zona.tipo === 'Potrero' ? <IconoPoligono /> : zona.tipo === 'Ruta' ? <IconoRuta /> : <IconoBloquearZona />}
-              nombre={zona.tipo === 'Ruta' ? 'Editar puntos' : 'Editar forma'}
-              detalle="Mueve sus puntos y envíala a los collares"
+              nombre={zona.tipo === 'Ruta' ? 'Editar puntos' : 'Mover o editar forma'}
+              detalle={zona.tipo === 'Ruta' ? 'Mueve sus puntos y envíala a los collares' : 'Cámbiala en el mapa y envíala a los collares'}
               onClick={() => navegar(`/zonas/${lote.id}/${clave}/editar`, { replace: true })}
             />
             <Opcion
