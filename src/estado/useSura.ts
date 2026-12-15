@@ -5,6 +5,7 @@
 // hace lo que en Figma hace Lote/creado).
 import { create } from 'zustand'
 import usuario from '../datos/usuario.json'
+import datosDeCuenta from '../datos/cuenta.json'
 import lotes from '../datos/lotes.json'
 import lideres from '../datos/lideres.json'
 import alertas from '../datos/alertas.json'
@@ -85,6 +86,20 @@ type EstadoDeSura = {
   collaresAlta: CollaresAlta
   /** Lote que se crea en Añadir lote (Novillas) y sus collares. */
   loteNuevo: LoteNuevo
+
+  // Cuenta y sesión (0.1, 0.2 y 0.7, SCRUM-219)
+  /** Nombre y correo de la cuenta: los de 0.2 al crearla, o el correo con el que se entra en 0.1. */
+  cuenta: { nombre: string; correo: string }
+  setCuenta: (cuenta: { nombre: string; correo: string }) => void
+  /**
+   * Hay sesión. Empieza abierta (los datos simulados ya existen); "Cerrar sesión" en 0.7 la cierra y
+   * entonces las pantallas de dentro llevan a 0.1, y el aviso de fuga no sale.
+   */
+  sesionAbierta: boolean
+  /** Entrar (0.1) o crear la cuenta (0.2). */
+  abrirSesion: () => void
+  /** "Cerrar sesión" (0.7): descarta lo que se estaba dibujando; lotes, zonas y sectores se quedan. */
+  cerrarSesion: () => void
 
   // Alta (0.3 a 0.6)
   /** Nombre de la finca (0.3). */
@@ -196,6 +211,13 @@ export const useSura = create<EstadoDeSura>()((set) => ({
   ultimaSincronizacion: datosDeSectores.ultimaSincronizacion,
   collaresAlta,
   loteNuevo,
+
+  cuenta: { nombre: usuario.nombre, correo: datosDeCuenta.correo },
+  setCuenta: (cuenta) => set({ cuenta }),
+  sesionAbierta: true,
+  abrirSesion: () => set({ sesionAbierta: true }),
+  cerrarSesion: () =>
+    set({ sesionAbierta: false, borrador: BORRADOR_VACIO, historialDelBorrador: [], nuevoPotrero: false, avisoDeFugaVisible: false }),
 
   nombreDeFinca: usuario.finca,
   setNombreDeFinca: (nombreDeFinca) => set({ nombreDeFinca }),

@@ -1,5 +1,5 @@
 // Rutas del Flujo 1 (SCRUM-164): arranque y cuenta, recorrido, mapa y edición, Rebaño, añadir lote
-// (SCRUM-202) y Zonas.
+// (SCRUM-202), Zonas y Cuenta (SCRUM-219).
 import type { RouteObject } from 'react-router'
 
 import Inicio from './bienvenida-y-recorrido/Inicio'
@@ -16,6 +16,7 @@ import AltaBuscandoCollares from './cuenta-y-alta/0-5-AltaBuscandoCollares'
 import CollaresEncontrados from './cuenta-y-alta/0-5b-CollaresEncontrados'
 import NumeroDeSerie from './cuenta-y-alta/0-5c-NumeroDeSerie'
 import TodoListo from './cuenta-y-alta/0-6-TodoListo'
+import Cuenta from './cuenta-y-alta/0-7-Cuenta'
 
 import MapaInicio from './potrero-y-bloqueo/1-0-MapaInicio'
 import SelectorDeLote from './potrero-y-bloqueo/SelectorDeLote'
@@ -39,8 +40,8 @@ import CambiarNombre from './zonas/5-2-CambiarNombre'
 import ConfirmarEliminacion from './zonas/5-3-ConfirmarEliminacion'
 import EditarZona from './zonas/5-4-EditarZona'
 
-/** Pantallas sin Barra de pestañas: arranque, cuenta, modo edición del mapa y añadir lote. */
-export const rutasFlujo1SinPestanas: RouteObject[] = [
+/** Arranque, entrar, crear cuenta y alta: se ven con la sesión cerrada. Sin Barra de pestañas. */
+export const rutasFlujo1DeArranque: RouteObject[] = [
   { index: true, element: <Inicio /> },
   { path: 'bienvenida/1', element: <Bienvenida1 /> },
   { path: 'bienvenida/2', element: <Bienvenida2 /> },
@@ -53,6 +54,11 @@ export const rutasFlujo1SinPestanas: RouteObject[] = [
   { path: 'alta/collares-encontrados', element: <CollaresEncontrados /> },
   { path: 'alta/numero-de-serie', element: <NumeroDeSerie /> },
   { path: 'todo-listo', element: <TodoListo /> },
+]
+
+/** Pantallas sin Barra de pestañas con la sesión abierta: Cuenta, modo edición del mapa y añadir lote. */
+export const rutasFlujo1SinPestanas: RouteObject[] = [
+  { path: 'cuenta', element: <Cuenta /> },
   { path: 'editar/poligono', element: <Poligono /> },
   { path: 'editar/trazo-no-valido', element: <Poligono trazoNoValido /> },
   { path: 'editar/bloquear-zona', element: <BloquearZona /> },

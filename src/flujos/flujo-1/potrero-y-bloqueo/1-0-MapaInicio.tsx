@@ -16,9 +16,10 @@
 // herramientas, así que con él abierto se ven siempre (conHerramientas).
 // SCRUM-223: tocar una vaca líder abre su hoja (Hoja: Líder L-01, 560:7902), en 1.0 y en 1.1. No se
 // abre con algo encima (selector de lote, recorrido, modales).
+// SCRUM-219: debajo de "?" va el botón Cuenta (la persona), que abre 0.7 Cuenta.
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
-import { CircleQuestionMark } from 'lucide-react'
+import { CircleQuestionMark, User } from 'lucide-react'
 import AvisoEnLinea from '../../../componentes/AvisoEnLinea'
 import Boton from '../../../componentes/Boton'
 import BotonDeHerramienta from '../../../componentes/BotonDeHerramienta'
@@ -118,6 +119,7 @@ export default function MapaInicio({ soloLideres = false, conHerramientas = fals
             <ParaElRecorrido foco="ayuda">
               <BotonDeHerramienta icono={<CircleQuestionMark />} etiqueta="Ayuda" onClick={() => navegar('/recorrido/1')} />
             </ParaElRecorrido>
+            <BotonDeHerramienta icono={<User />} etiqueta="Cuenta" onClick={() => navegar('/cuenta')} />
           </ColumnaDeBotones>
         </>
       }

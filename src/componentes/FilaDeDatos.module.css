@@ -1,0 +1,46 @@
+.fila {
+  display: flex;
+  gap: var(--espacio-12);
+  align-items: center;
+  width: 100%;
+  min-height: var(--tamano-boton-alto);
+  padding: var(--espacio-8) 0;
+}
+
+.boton {
+  border: 0;
+  background: transparent;
+  color: var(--color-texto-principal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.boton:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: var(--espacio-2);
+  border-radius: var(--radio-sm);
+}
+
+.textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.etiqueta {
+  color: var(--color-texto-secundario);
+  font: var(--texto-leyenda-regular);
+}
+
+.valor {
+  color: var(--color-texto-principal);
+  font: var(--texto-cuerpo-regular);
+}
+
+.flecha {
+  flex-shrink: 0;
+  width: var(--tamano-icono);
+  height: var(--tamano-icono);
+}

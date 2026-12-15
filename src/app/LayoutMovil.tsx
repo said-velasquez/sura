@@ -16,11 +16,18 @@ import estilos from './LayoutMovil.module.css'
  */
 const ESPERA_DE_LA_FUGA_MS = 30_000
 
+/** Arranque, cuenta y alta: aquí no sale el aviso de fuga (SCRUM-219). */
+const RUTAS_DE_ARRANQUE = ['/bienvenida', '/entrar', '/crear-cuenta', '/alta', '/todo-listo']
+const esDeArranque = (ruta: string) => ruta === '/' || RUTAS_DE_ARRANQUE.some((r) => ruta === r || ruta.startsWith(`${r}/`))
+
 export default function LayoutMovil() {
   const { pathname } = useLocation()
   const hayEnvio = useSura((s) => Object.keys(s.zonasPorLote).length > 0)
   const alertaDisparada = useSura((s) => s.alertaDisparada)
   const avisoDeFugaVisible = useSura((s) => s.avisoDeFugaVisible)
+  // Con la sesión cerrada o durante el alta, la fuga espera: no se dispara ni se ve su aviso.
+  const sesionAbierta = useSura((s) => s.sesionAbierta)
+  const puedeAvisar = sesionAbierta && !esDeArranque(pathname)
 
   // Las zonas guardadas sin cobertura (1.4.3) se envían solas al recuperar la señal.
   useEffect(() => {
@@ -30,10 +37,10 @@ export default function LayoutMovil() {
   }, [])
 
   useEffect(() => {
-    if (!hayEnvio || alertaDisparada) return
+    if (!hayEnvio || alertaDisparada || !puedeAvisar) return
     const temporizador = setTimeout(() => useSura.getState().abrirAlertaDeFuga(), ESPERA_DE_LA_FUGA_MS)
     return () => clearTimeout(temporizador)
-  }, [hayEnvio, alertaDisparada])
+  }, [hayEnvio, alertaDisparada, puedeAvisar])
 
   // "Aviso cerrado" (1.0 con la alerta resuelta) se quita al salir del mapa.
   useEffect(() => {
@@ -52,7 +59,7 @@ export default function LayoutMovil() {
         <div className={estilos.pantallas}>
           <Outlet />
         </div>
-        {avisoDeFugaVisible && <AlertaDeFuga />}
+        {avisoDeFugaVisible && puedeAvisar && <AlertaDeFuga />}
       </div>
     </div>
   )

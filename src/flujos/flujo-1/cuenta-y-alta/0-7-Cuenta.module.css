@@ -1,0 +1,95 @@
+.pantalla {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: var(--zona-segura-arriba);
+  background: var(--color-fondo-app);
+  animation: entrar var(--movimiento-pantalla) var(--movimiento-curva);
+}
+
+/* Como en Figma: margen 16/16/48 y los botones abajo. Si no cabe, el detalle se desplaza. */
+.contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--espacio-24);
+  min-height: 0;
+  padding: var(--espacio-16) var(--tamano-margen-pantalla) var(--espacio-48);
+}
+
+.detalle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-16);
+  min-height: 0;
+  /* Deja sitio al anillo de foco de las filas al desplazarse. */
+  margin: calc(var(--espacio-4) * -1);
+  padding: var(--espacio-4);
+  overflow-y: auto;
+}
+
+.detalle > * {
+  flex-shrink: 0;
+}
+
+.cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+}
+
+.titulo {
+  color: var(--color-texto-principal);
+  font: var(--texto-titulo-1-semibold);
+}
+
+.texto {
+  color: var(--color-texto-secundario);
+  font: var(--texto-cuerpo-regular);
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+}
+
+.sobrelinea {
+  color: var(--color-texto-secundario);
+  font: var(--texto-sobrelinea);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  padding: var(--espacio-4) var(--espacio-16);
+  border-radius: var(--radio-lg);
+  background: var(--color-fondo-superficie);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+/* Separador entre filas. */
+.tarjeta > * + * {
+  border-top: var(--borde-fino) solid var(--color-borde-sutil);
+}
+
+.botones {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: var(--espacio-8);
+}
+
+@media (max-height: 760px) {
+  .contenido {
+    padding-bottom: calc(var(--espacio-16) + var(--zona-segura-abajo));
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+  }
+}
