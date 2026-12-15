@@ -1,7 +1,9 @@
 // Zonas guardadas de cada lote (pestaña Zonas, SCRUM-168) y sus nombres automáticos.
 // Al enviar una ruta, el potrero, cada zona bloqueada y la ruta se guardan con un nombre
 // (Potrero 1, Carretera 1, Ruta a Potrero 1) que luego se puede cambiar en Zonas. Sus puntos son
-// coordenadas del terreno (SCRUM-213).
+// coordenadas del terreno (SCRUM-213). Cada potrero que se crea con "Nuevo potrero" toma el número
+// siguiente (Potrero 2, Potrero 3...) y su ruta también ("Ruta a Potrero 2"); al editar uno desde
+// Zonas conserva su nombre (SCRUM-216).
 import type { Borrador, Coordenadas, Franja } from './useSura'
 
 /** Activa: los collares tienen la ruta. Pendiente de envío: guardada en el móvil sin cobertura. */
@@ -14,6 +16,8 @@ export type ZonasDelLote = {
   estado: EstadoDeEnvio
   /** Hora del envío (por ejemplo "10:15"). */
   hora: string
+  /** Potreros que ha tenido el lote, para numerar el siguiente (Potrero 2, Potrero 3...). */
+  potrerosCreados: number
 }
 
 /** Qué zona del lote se abre en 5.1, 5.2 y 5.3: "potrero", "ruta" o "bloqueo-0", "bloqueo-1"... */
@@ -22,12 +26,15 @@ export type ClaveDeZona = string
 export type TipoDeZona = 'Potrero' | 'Zona bloqueada' | 'Ruta'
 
 /**
- * Nombres con los que se guarda el borrador. Si el lote ya tenía zonas (se está editando una),
- * conservan su nombre: el potrero, la ruta y cada zona bloqueada que no se ha vuelto a dibujar.
- * Las zonas bloqueadas nuevas toman el primer "Carretera N" libre.
+ * Nombres con los que se guarda el borrador. Si se está editando desde Zonas, conservan su nombre
+ * el potrero, la ruta y cada zona bloqueada que no se ha vuelto a dibujar. Un potrero nuevo (con
+ * "Nuevo potrero", o si el lote no tenía potrero) toma el número siguiente y su ruta se llama
+ * "Ruta a" su nombre. Las zonas bloqueadas nuevas toman el primer "Carretera N" libre.
  */
-export function nombrarZonas(previas: ZonasDelLote | undefined, borrador: Borrador) {
-  const potrero = previas?.potrero?.nombre ?? 'Potrero 1'
+export function nombrarZonas(previas: ZonasDelLote | undefined, borrador: Borrador, nuevoPotrero = false) {
+  const creados = previas?.potrerosCreados ?? 0
+  const conservado = nuevoPotrero ? undefined : previas?.potrero?.nombre
+  const potrero = conservado ?? `Potrero ${creados + 1}`
   const usados = new Set<string>()
   const conservados = borrador.bloqueos.map((franja) => {
     const nombre = previas?.bloqueos.find((b) => b.franja === franja)?.nombre
@@ -41,8 +48,9 @@ export function nombrarZonas(previas: ZonasDelLote | undefined, borrador: Borrad
     usados.add(`Carretera ${siguiente}`)
     return `Carretera ${siguiente}`
   })
-  const ruta = previas?.ruta?.nombre ?? `Ruta a ${potrero}`
-  return { potrero, bloqueos, ruta }
+  const ruta = (nuevoPotrero ? undefined : previas?.ruta?.nombre) ?? `Ruta a ${potrero}`
+  const potrerosCreados = borrador.potrero && !conservado ? creados + 1 : creados
+  return { potrero, bloqueos, ruta, potrerosCreados }
 }
 
 /** "Potrero 1, Carretera 1 y Ruta a Potrero 1" (para el modal 1.4.2). */

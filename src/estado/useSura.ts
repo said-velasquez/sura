@@ -85,6 +85,10 @@ type EstadoDeSura = {
   deshacer: () => void
   /** Descartar los cambios: borra la zona, los bloqueos y la ruta sin enviar. */
   descartarBorrador: () => void
+  /** El borrador viene de "Nuevo potrero": al enviarlo, el potrero y su ruta llevan un nombre nuevo. */
+  nuevoPotrero: boolean
+  /** "Nuevo potrero" en 1.0: empieza un borrador vacío para un potrero nuevo. */
+  empezarNuevoPotrero: () => void
   /** Zonas enviadas de cada lote, por id del lote (vacío hasta el primer envío). Se ven en 1.0 y en Zonas. */
   zonasPorLote: Record<string, ZonasDelLote>
   /** Termina el envío: el borrador pasa a ser las zonas del lote activo, con sus nombres. */
@@ -178,20 +182,28 @@ export const useSura = create<EstadoDeSura>()((set) => ({
         ? { borrador: s.historialDelBorrador[s.historialDelBorrador.length - 1], historialDelBorrador: s.historialDelBorrador.slice(0, -1) }
         : {},
     ),
-  descartarBorrador: () => set({ borrador: BORRADOR_VACIO, historialDelBorrador: [] }),
+  descartarBorrador: () => set({ borrador: BORRADOR_VACIO, historialDelBorrador: [], nuevoPotrero: false }),
+  nuevoPotrero: false,
+  empezarNuevoPotrero: () => set({ borrador: BORRADOR_VACIO, historialDelBorrador: [], nuevoPotrero: true }),
   zonasPorLote: {},
   enviarBorrador: (estado) =>
     set((s) => {
       const { borrador } = s
-      const nombres = nombrarZonas(s.zonasPorLote[s.loteActivoId], borrador)
+      const nombres = nombrarZonas(s.zonasPorLote[s.loteActivoId], borrador, s.nuevoPotrero)
       const zonas: ZonasDelLote = {
         potrero: borrador.potrero && { nombre: nombres.potrero, puntos: borrador.potrero },
         bloqueos: borrador.bloqueos.map((franja, i) => ({ nombre: nombres.bloqueos[i], franja })),
         ruta: borrador.ruta.length ? { nombre: nombres.ruta, puntos: borrador.ruta } : null,
         estado,
         hora: horaActual(),
+        potrerosCreados: nombres.potrerosCreados,
       }
-      return { zonasPorLote: { ...s.zonasPorLote, [s.loteActivoId]: zonas }, borrador: BORRADOR_VACIO, historialDelBorrador: [] }
+      return {
+        zonasPorLote: { ...s.zonasPorLote, [s.loteActivoId]: zonas },
+        borrador: BORRADOR_VACIO,
+        historialDelBorrador: [],
+        nuevoPotrero: false,
+      }
     }),
   confirmarEnvioPendiente: () =>
     set((s) => ({
@@ -199,7 +211,7 @@ export const useSura = create<EstadoDeSura>()((set) => ({
         Object.entries(s.zonasPorLote).map(([id, z]) => [id, z.estado === 'Pendiente de envío' ? { ...z, estado: 'Activa' } : z]),
       ),
     })),
-  editarZonas: (loteActivoId, borrador) => set({ loteActivoId, borrador, historialDelBorrador: [] }),
+  editarZonas: (loteActivoId, borrador) => set({ loteActivoId, borrador, historialDelBorrador: [], nuevoPotrero: false }),
   cambiarNombreDeZona: (loteId, clave, nombre) =>
     set((s) => {
       const z = s.zonasPorLote[loteId]

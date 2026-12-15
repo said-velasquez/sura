@@ -11,7 +11,8 @@
 // zoom, que va encima de las herramientas (separación 12, como en Figma).
 // SCRUM-216: si el lote activo tiene zonas enviadas o pendientes, no se ven Polígono, Bloquear zona ni
 // Ruta: en su lugar, debajo del zoom, el botón "Nuevo potrero" (101:1412 y 101:1563), que abre 1.2
-// con el borrador vacío. Lo ya enviado solo se edita desde Zonas. El recorrido explica las tres
+// con el borrador vacío; al enviarlo, el potrero y su ruta toman el número siguiente (Potrero 2,
+// Ruta a Potrero 2). Lo ya enviado solo se edita desde Zonas. El recorrido explica las tres
 // herramientas, así que con él abierto se ven siempre (conHerramientas).
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router'
@@ -44,7 +45,7 @@ export default function MapaInicio({ soloLideres = false, conHerramientas = fals
   const lote = useLoteActivo()
   const zonas = useSura((s) => s.zonasPorLote[s.loteActivoId])
   const alertaAbierta = useSura((s) => s.alertaAbierta)
-  const descartarBorrador = useSura((s) => s.descartarBorrador)
+  const empezarNuevoPotrero = useSura((s) => s.empezarNuevoPotrero)
   // SCRUM-89: tras "Ya lo encontré", 1.0 dice que el aviso se ha cerrado.
   const avisoCerrado = useSura((s) => (s.avisoCerradoVisible ? s.alertas[0] : null))
   // Con una alerta abierta (SCRUM-88), el chip lo dice. Sin zonas enviadas, dice cuántos líderes
@@ -125,7 +126,7 @@ export default function MapaInicio({ soloLideres = false, conHerramientas = fals
               texto="Nuevo potrero"
               icono={<IconoPoligono />}
               onClick={() => {
-                descartarBorrador()
+                empezarNuevoPotrero()
                 navegar('/editar/poligono')
               }}
             />
