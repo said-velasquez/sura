@@ -24,7 +24,7 @@ import RebanoEnElMapa, { liderEn } from '../../../componentes/RebanoEnElMapa'
 import ZonaDeBusqueda from '../../../componentes/ZonaDeBusqueda'
 import posiciones from '../../../datos/posiciones.json'
 import { irA, useProyeccion, vistaActual, volverA, VISTA_INICIAL, type Coordenadas, type Punto } from '../../../estado/mapa'
-import { useLoteActivo, useSura } from '../../../estado/useSura'
+import { useSura } from '../../../estado/useSura'
 import estilos from './PinUltimaPosicion.module.css'
 
 const ZONA_DE_BUSQUEDA = posiciones.alerta.zonaDeBusqueda as Coordenadas
@@ -40,7 +40,8 @@ export default function PinUltimaPosicion() {
   const alerta = useSura((s) => s.alertas[0])
   const alertaAbierta = useSura((s) => s.alertaAbierta)
   const resolverAlerta = useSura((s) => s.resolverAlerta)
-  const lote = useLoteActivo()
+  // El rebaño que se ve es el del lote del arete (Lote Producción), esté activo el que esté (SCRUM-218).
+  const lote = useSura((s) => s.lotes.find((l) => l.id === s.alertas[0].lote) ?? s.lotes[0])
   const { pixelesDeMetros } = useProyeccion()
   // Se mira solo al entrar: al pulsar "Ya lo encontré" la alerta se cierra antes de salir.
   const [habiaAlerta] = useState(alertaAbierta)
@@ -64,14 +65,14 @@ export default function PinUltimaPosicion() {
           <EnElMapa en={ZONA_DE_BUSQUEDA}>
             <ZonaDeBusqueda tamano={pixelesDeMetros(DIAMETRO_DE_BUSQUEDA_EN_METROS, ZONA_DE_BUSQUEDA[1])} />
           </EnElMapa>
-          <RebanoEnElMapa lideres={lote.lideres} seleccionado={alerta.lider} onTocarLider={setLiderAbierto} />
+          <RebanoEnElMapa lote={lote.id} lideres={lote.lideres} seleccionado={alerta.lider} onTocarLider={setLiderAbierto} />
           <EnElMapa en={PIN} ancla="abajo">
             <PinDeUltimaPosicion datos={`${alerta.animal}, última señal ${alerta.horaPerdida}`} />
           </EnElMapa>
         </>
       }
       alTocar={(punto) => {
-        const lider = liderEn(punto, lote.lideres)
+        const lider = liderEn(punto, lote.id, lote.lideres)
         if (lider) setLiderAbierto(lider)
       }}
       arriba={

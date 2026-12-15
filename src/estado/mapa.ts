@@ -26,8 +26,6 @@ const ALTO_DE_DISENO = 852
 export const HAY_MAPA_DE_SATELITE = Boolean(import.meta.env.VITE_ARCGIS_KEY)
 /** Vista con la que se abre el mapa: la finca a zoom 16,3. */
 export const VISTA_INICIAL: Vista = { centro: vistas.finca.centro as Coordenadas, zoom: vistas.finca.zoom }
-/** Vista del sector que se descarga en 4.1. */
-export const VISTA_DEL_SECTOR: Vista = { centro: vistas.sector.centro as Coordenadas, zoom: vistas.sector.zoom }
 
 /** Curva ease-out de la app (cubic-bezier(0.23, 1, 0.32, 1) aproximada) y duración al cambiar de pantalla. */
 export const CURVA = (t: number) => 1 - Math.pow(1 - t, 3)
@@ -46,6 +44,8 @@ let version = 0
 /** Zoom al que va la animación de los botones, para que dos toques seguidos sumen dos niveles. */
 let zoomDeDestino: number | null = null
 const oyentes = new Set<() => void>()
+/** Encuadre pedido antes de que hubiera mapa (al abrir 4.1 recargando la página): se hace al crearlo. */
+let encuadrePendiente: (() => void) | null = null
 
 function avisar() {
   version++
@@ -64,6 +64,11 @@ export function registrarMapa(nuevo: MapaMapLibre | null) {
   nuevo?.on('move', avisar)
   nuevo?.on('resize', avisar)
   avisar()
+  if (nuevo && encuadrePendiente) {
+    const pendiente = encuadrePendiente
+    encuadrePendiente = null
+    pendiente()
+  }
 }
 
 /** MapaDeFondo avisa del tamaño de su contenedor (el marco del móvil). */
@@ -181,8 +186,47 @@ export function irA(centro: Coordenadas, { zoom, desplazamiento, duracion = DURA
   })
 }
 
+/** Márgenes, en px del contenedor del mapa, que deja encuadrar() alrededor de los puntos. */
+export type Margenes = { arriba: number; abajo: number; izquierda: number; derecha: number }
+
+/**
+ * Encuadra unos puntos con la curva de la app (4.1: todos los lotes encima del panel, SCRUM-218).
+ * Nunca acerca más que la vista inicial. Si los márgenes no dejan sitio, se reducen.
+ */
+export function encuadrar(puntos: Coordenadas[], margenes: Margenes, duracion = DURACION_DE_PANTALLA) {
+  if (!puntos.length) return
+  if (!mapa) {
+    encuadrePendiente = HAY_MAPA_DE_SATELITE ? () => encuadrar(puntos, margenes, duracion) : null
+    return
+  }
+  encuadrePendiente = null
+  const lngs = puntos.map((p) => p[0])
+  const lats = puntos.map((p) => p[1])
+  const minimo = 48
+  const escalaX = Math.min(1, (tamano.ancho - minimo) / (margenes.izquierda + margenes.derecha))
+  const escalaY = Math.min(1, (tamano.alto - minimo) / (margenes.arriba + margenes.abajo))
+  mapa.fitBounds(
+    [
+      [Math.min(...lngs), Math.min(...lats)],
+      [Math.max(...lngs), Math.max(...lats)],
+    ],
+    {
+      padding: {
+        top: margenes.arriba * escalaY,
+        bottom: margenes.abajo * escalaY,
+        left: margenes.izquierda * escalaX,
+        right: margenes.derecha * escalaX,
+      },
+      maxZoom: VISTA_INICIAL.zoom,
+      duration: duracion,
+      easing: CURVA,
+    },
+  )
+}
+
 /** Vuelve a una vista guardada con vistaActual(). */
 export function volverA(vista: Vista, duracion = DURACION_DE_PANTALLA) {
+  encuadrePendiente = null
   irA(vista.centro, { zoom: vista.zoom, duracion })
 }
 

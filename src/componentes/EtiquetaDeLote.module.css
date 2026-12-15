@@ -1,0 +1,48 @@
+.etiqueta {
+  display: inline-flex;
+  gap: var(--espacio-8);
+  align-items: center;
+  min-height: var(--tamano-toque-min);
+  padding: 0 var(--espacio-12);
+  border: 0;
+  border-radius: var(--radio-total);
+  background: var(--color-fondo-superficie);
+  box-shadow: var(--sombra-flotante);
+  color: var(--color-texto-principal);
+  font: var(--texto-etiqueta-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--movimiento-modal) var(--movimiento-curva);
+}
+
+.etiqueta:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: var(--espacio-2);
+}
+
+.elegido {
+  background: var(--color-accion-principal);
+  color: var(--color-texto-invertido);
+}
+
+.marca {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--tamano-icono-sm);
+  height: var(--tamano-icono-sm);
+  border: var(--espacio-2) solid var(--color-estado-neutro);
+  border-radius: var(--radio-total);
+}
+
+.elegido .marca {
+  border-color: var(--color-fondo-superficie);
+  background: var(--color-fondo-superficie);
+  color: var(--color-accion-principal);
+}
+
+.icono {
+  width: var(--etiqueta-de-lote-icono);
+  height: var(--etiqueta-de-lote-icono);
+}

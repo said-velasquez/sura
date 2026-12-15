@@ -17,6 +17,8 @@
 // SCRUM-223: tocar una vaca líder abre su hoja (Hoja: Líder L-01, 560:7902), en 1.0 y en 1.1. No se
 // abre con algo encima (selector de lote, recorrido, modales).
 // SCRUM-219: debajo de "?" va el botón Cuenta (la persona), que abre 0.7 Cuenta.
+// SCRUM-218: el rebaño del lote activo está en su sitio de la finca (ver RebanoEnElMapa); al elegir
+// otro lote en el selector, el mapa va hasta él.
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { CircleQuestionMark, User } from 'lucide-react'
@@ -86,13 +88,13 @@ export default function MapaInicio({ soloLideres = false, conHerramientas = fals
               etiqueta={b.nombre}
             />
           ))}
-          <RebanoEnElMapa soloLideres={soloLideres} lideres={lote.lideres} onTocarLider={puedeAbrirLider ? setLiderAbierto : undefined} />
+          <RebanoEnElMapa lote={lote.id} soloLideres={soloLideres} lideres={lote.lideres} onTocarLider={puedeAbrirLider ? setLiderAbierto : undefined} />
         </>
       }
       alTocar={
         puedeAbrirLider
           ? (punto) => {
-              const lider = liderEn(punto, lote.lideres)
+              const lider = liderEn(punto, lote.id, lote.lideres)
               if (lider) setLiderAbierto(lider)
             }
           : undefined

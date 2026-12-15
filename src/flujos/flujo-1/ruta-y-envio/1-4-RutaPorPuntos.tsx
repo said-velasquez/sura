@@ -37,7 +37,7 @@ export default function RutaPorPuntos({ modal }: { modal?: ModalDelEnvio }) {
   if (sinPotreroAlEntrar) return <Navigate to="/editar/poligono" replace />
   if (envioSinRutaAlEntrar) return <Navigate to="/editar/ruta" replace />
 
-  const lideres = centrosDeLideres(lote.lideres)
+  const lideres = centrosDeLideres(lote.id, lote.lideres)
   const inicio = ruta.length
     ? lideres.reduce((a, b) => (distancia(b, ruta[0]) < distancia(a, ruta[0]) ? b : a))
     : lideres[0]

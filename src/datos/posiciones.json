@@ -39,8 +39,11 @@
     "zonaDeBusqueda": [-3.520492, 43.058946],
     "pin": [-3.520492, 43.058845]
   },
-  "_notaSector": "4.1 Descargar sector: centro del Recuadro de selección (220 x 160), convertido con la vista del sector (zoom 14,6).",
-  "sector": {
-    "recuadro": [-3.520014, 43.062855]
-  }
+  "_notaLotes": "SCRUM-218: cada lote tiene su sitio en la finca. El rebaño de arriba es el de Lote Producción; el de los demás lotes es el mismo, movido estos metros hacia el este y el norte. Los lotes añadidos van, por orden, a los huecos libres de la lista.",
+  "lotes": {
+    "produccion": [0, 0],
+    "vacas-secas": [480, 275],
+    "vaconas": [480, -115]
+  },
+  "lotesAnadidos": [[0, -330], [-480, -100], [0, -650], [-480, -420]]
 }

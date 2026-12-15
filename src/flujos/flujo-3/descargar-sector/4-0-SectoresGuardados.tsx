@@ -5,6 +5,7 @@
 //   4.0 Offline sin el sector eliminado (102:3288) - SCRUM-125
 //   4.0 Offline - solo Sector Alta Montaña (102:3372) - SCRUM-125
 // La papelera de cada Tarjeta de sector abre 4.0.1 encima de esta pantalla.
+// SCRUM-218: cada descarga de 4.1 añade un sector con su nombre y lo que suman sus lotes y su recuadro.
 import type { ReactNode } from 'react'
 import { Download } from 'lucide-react'
 import { useNavigate } from 'react-router'

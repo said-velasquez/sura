@@ -238,6 +238,8 @@
   --recuadro-seleccion-borde: 3px;
   --recuadro-seleccion-asa: 14px;
   --recuadro-seleccion-opacidad: 0.14;
+  /* Etiqueta de lote (4.1): marca de 20 px con el icono Hecho de 14 px dentro. */
+  --etiqueta-de-lote-icono: 14px;
   /* Barra de progreso de la descarga (4.1): pista de 8 px. */
   --barra-descarga-alto: 8px;
   --icono-estado: 16px;

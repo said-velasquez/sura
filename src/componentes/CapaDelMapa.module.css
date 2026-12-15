@@ -16,3 +16,7 @@
 .abajo {
   transform: translate(-50%, -100%);
 }
+
+.arriba {
+  transform: translate(-50%, 0);
+}

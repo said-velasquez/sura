@@ -32,9 +32,11 @@ type Props = {
   estado?: EstadoDeZonaDePasto
   /** Texto de la etiqueta; por defecto, el del estado. */
   etiqueta?: string
+  /** Sin la etiqueta a la vista (4.1, donde los lotes llevan su Etiqueta de lote; SCRUM-218). */
+  sinEtiqueta?: boolean
 }
 
-export default function ZonaDePasto({ puntos: coordenadas, estado = 'Borrador', etiqueta }: Props) {
+export default function ZonaDePasto({ puntos: coordenadas, estado = 'Borrador', etiqueta, sinEtiqueta = false }: Props) {
   const { aPixel } = useProyeccion()
   const puntos = coordenadas.map(aPixel)
   const xs = puntos.map((p) => p[0])
@@ -51,9 +53,11 @@ export default function ZonaDePasto({ puntos: coordenadas, estado = 'Borrador', 
         <polygon className={estilos.contorno} points={puntos.join(' ')} />
         {estado === 'Editando' && puntos.map(([x, y], i) => <circle key={i} className={estilos.punto} cx={x} cy={y} r={5.5} />)}
       </svg>
-      <span className={estilos.etiqueta} style={centro}>
-        {etiqueta ?? etiquetaPorDefecto[estado]}
-      </span>
+      {!sinEtiqueta && (
+        <span className={estilos.etiqueta} style={centro}>
+          {etiqueta ?? etiquetaPorDefecto[estado]}
+        </span>
+      )}
     </div>
   )
 }

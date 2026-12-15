@@ -34,6 +34,8 @@ export type Sector = {
   /** Detalle de la Tarjeta de sector tras el tamaño ("guardado el 19 oct" o "descargado hoy"). */
   guardado: string | null
   estado: 'Descargado' | 'Sin descargar'
+  /** Lotes y recuadro libre que se eligieron en 4.1 (SCRUM-218), para saber si ya está descargado. */
+  seleccion?: string
 }
 export type CollaresAlta = typeof collaresAlta
 export type LoteNuevo = typeof loteNuevo
@@ -179,12 +181,13 @@ type EstadoDeSura = {
   ocultarAvisoCerrado: () => void
 
   // Offline (4.0 y 4.1)
-  /** Sector que se descarga en 4.1 (Sector Alta Montaña, 85 MB). */
-  sectorParaDescargar: string
   /** Sector recién descargado: 4.0 muestra su aviso de Éxito hasta que se sale de Offline. */
   sectorDescargado: string | null
-  /** Al llegar al 100 % en 4.1: el sector queda descargado con el nombre que se le ha puesto. */
-  descargarSector: (id: string, nombre: string) => void
+  /**
+   * Al llegar al 100 % en 4.1: se guarda un sector nuevo con el nombre que se le ha puesto, lo que
+   * suman los lotes elegidos y el recuadro libre, y la selección (SCRUM-218).
+   */
+  descargarSector: (sector: { nombre: string; tamanoMB: number; seleccion: string }) => void
   /** "Eliminar" en 4.0.1: el sector sale de la lista y se puede volver a descargar. */
   eliminarSector: (id: string) => void
   ocultarAvisoDeDescarga: () => void
@@ -360,23 +363,26 @@ export const useSura = create<EstadoDeSura>()((set) => ({
   resolverAlerta: () => set({ alertaAbierta: false, alertaResuelta: true, avisoDeFugaVisible: false, avisoCerradoVisible: true }),
   ocultarAvisoCerrado: () => set({ avisoCerradoVisible: false }),
 
-  sectorParaDescargar: datosDeSectores.sectorParaDescargar,
   sectorDescargado: null,
-  descargarSector: (id, nombre) =>
-    set((s) => ({
-      sectores: s.sectores.map((x) =>
-        x.id === id ? { ...x, nombre, estado: 'Descargado' as const, guardado: 'descargado hoy' } : x,
-      ),
-      sectorDescargado: id,
-    })),
+  descargarSector: ({ nombre, tamanoMB, seleccion }) =>
+    set((s) => {
+      // El id sale del nombre ("Sector Alta Montaña" -> "sector-alta-montana"); si ya existe, se numera.
+      const base =
+        nombre
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'sector'
+      let id = base
+      for (let n = 2; s.sectores.some((x) => x.id === id); n++) id = `${base}-${n}`
+      const nuevo: Sector = { id, nombre, tamanoMB, guardado: 'descargado hoy', estado: 'Descargado', seleccion }
+      return { sectores: [...s.sectores, nuevo], sectorDescargado: id }
+    }),
   eliminarSector: (id) =>
     set((s) => ({
-      sectores: s.sectores.map((x) => {
-        if (x.id !== id) return x
-        const original = datosDeSectores.sectores.find((o) => o.id === id)
-        return { ...x, nombre: original?.nombre ?? x.nombre, estado: 'Sin descargar' as const, guardado: null }
-      }),
-      sectorDescargado: null,
+      sectores: s.sectores.filter((x) => x.id !== id),
+      sectorDescargado: s.sectorDescargado === id ? null : s.sectorDescargado,
     })),
   ocultarAvisoDeDescarga: () => set({ sectorDescargado: null }),
 

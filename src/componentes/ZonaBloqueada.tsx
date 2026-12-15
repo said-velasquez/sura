@@ -24,6 +24,8 @@ type Props = {
   forma?: FormaDeBloqueo
   /** Texto de la etiqueta; por defecto, el del estado. */
   etiqueta?: string
+  /** Sin la etiqueta a la vista (4.1, donde los lotes llevan su Etiqueta de lote; SCRUM-218). */
+  sinEtiqueta?: boolean
 }
 
 const clase: Record<EstadoDeZonaBloqueada, string> = {
@@ -33,7 +35,7 @@ const clase: Record<EstadoDeZonaBloqueada, string> = {
   Activa: estilos.activa,
 }
 
-export default function ZonaBloqueada({ puntos: coordenadas, estado = 'Borrador', forma: tipo = 'Área', etiqueta }: Props) {
+export default function ZonaBloqueada({ puntos: coordenadas, estado = 'Borrador', forma: tipo = 'Área', etiqueta, sinEtiqueta = false }: Props) {
   const id = useId()
   const { aPixel, pixelesDeMetros } = useProyeccion()
   const puntos = coordenadas.map(aPixel)
@@ -80,9 +82,11 @@ export default function ZonaBloqueada({ puntos: coordenadas, estado = 'Borrador'
         <polygon className={estilos.contorno} points={forma} />
         {estado === 'Editando' && puntos.map(([x, y], i) => <circle key={i} className={estilos.punto} cx={x} cy={y} r={4.5} />)}
       </svg>
-      <span className={estilos.etiqueta} style={posicionDeEtiqueta}>
-        {texto}
-      </span>
+      {!sinEtiqueta && (
+        <span className={estilos.etiqueta} style={posicionDeEtiqueta}>
+          {texto}
+        </span>
+      )}
     </div>
   )
 }

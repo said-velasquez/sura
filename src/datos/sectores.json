@@ -1,8 +1,12 @@
 {
   "ultimaSincronizacion": "hoy a las 10:15",
-  "sectorParaDescargar": "alta-montana",
+  "_notaTamanos": "SCRUM-218: lo que ocupa cada lote con sus zonas al descargarlo en 4.1, en MB. Los lotes añadidos ocupan loteAnadido y el recuadro libre, otraZona. Se suman.",
+  "tamanos": {
+    "lotes": { "produccion": 85, "vacas-secas": 24, "vaconas": 18 },
+    "loteAnadido": 15,
+    "otraZona": 40
+  },
   "sectores": [
-    { "id": "ladera-norte", "nombre": "Sector Ladera Norte", "tamanoMB": 48, "guardado": "guardado el 19 oct", "estado": "Descargado" },
-    { "id": "alta-montana", "nombre": "Sector Alta Montaña", "tamanoMB": 85, "guardado": null, "estado": "Sin descargar" }
+    { "id": "ladera-norte", "nombre": "Sector Ladera Norte", "tamanoMB": 48, "guardado": "guardado el 19 oct", "estado": "Descargado" }
   ]
 }

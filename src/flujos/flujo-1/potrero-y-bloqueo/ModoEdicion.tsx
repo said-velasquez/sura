@@ -89,7 +89,7 @@ export default function ModoEdicion({
             <ZonaBloqueada key={i} puntos={b.puntos} forma={b.forma} etiqueta={etiquetaDeBloqueo} />
           ))}
           {borrador.bloqueoEnCurso.length > 0 && <ZonaBloqueada puntos={borrador.bloqueoEnCurso} estado="Dibujando" />}
-          <RebanoEnElMapa soloLideres lideres={lote.lideres} />
+          <RebanoEnElMapa lote={lote.id} soloLideres lideres={lote.lideres} />
           {encima}
         </>
       }

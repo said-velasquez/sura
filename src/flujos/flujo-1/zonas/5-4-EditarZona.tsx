@@ -131,7 +131,7 @@ export default function EditarZona() {
     setModal('enviando')
   }
 
-  const lideres = centrosDeLideres(lote.lideres)
+  const lideres = centrosDeLideres(lote.id, lote.lideres)
   // La ruta arranca en el líder más cercano a su primer punto.
   const inicioDe = (ruta: Coordenadas[]) => lideres.reduce((a, b) => (distancia(b, ruta[0]) < distancia(a, ruta[0]) ? b : a))
   const rutaDeFondo = zona.tipo !== 'Ruta' && zonas.ruta?.puntos.length ? zonas.ruta.puntos : null
@@ -162,7 +162,7 @@ export default function EditarZona() {
             ),
           )}
           {rutaDeFondo && <RutaEnElMapa inicio={inicioDe(rutaDeFondo)} puntos={rutaDeFondo} />}
-          <RebanoEnElMapa soloLideres lideres={lote.lideres} />
+          <RebanoEnElMapa lote={lote.id} soloLideres lideres={lote.lideres} />
           {zona.tipo === 'Ruta' && <RutaEnElMapa inicio={inicioDe(puntos)} puntos={puntos} />}
         </>
       }

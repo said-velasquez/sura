@@ -9,6 +9,7 @@ import type { ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import Boton from '../../../componentes/Boton'
 import { IconoPoligono } from '../../../componentes/iconos'
+import { irAlLote } from '../../../componentes/RebanoEnElMapa'
 import TarjetaDeZona from '../../../componentes/TarjetaDeZona'
 import { useSura } from '../../../estado/useSura'
 import estilos from './Zonas.module.css'
@@ -73,6 +74,7 @@ export default function Zonas({ loteId, children }: Props) {
                   tipo="Sin potrero"
                   onDibujar={() => {
                     editarZonas(lote.id, { potrero: null, bloqueos: zonas.bloqueos.map((b) => ({ puntos: b.puntos, forma: b.forma ?? 'Área' })), ruta: [] })
+                    irAlLote(lote)
                     navegar('/editar/poligono')
                   }}
                 />
@@ -131,6 +133,7 @@ export default function Zonas({ loteId, children }: Props) {
               anchoCompleto
               onClick={() => {
                 setLoteActivo(lote.id)
+                irAlLote(lote)
                 navegar('/mapa')
               }}
             />

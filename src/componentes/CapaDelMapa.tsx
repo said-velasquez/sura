@@ -6,8 +6,11 @@ import type { ReactNode } from 'react'
 import { useProyeccion, type Coordenadas } from '../estado/mapa'
 import estilos from './CapaDelMapa.module.css'
 
-/** Qué punto del elemento cae sobre las coordenadas: su centro o el centro de su borde de abajo (el pin). */
-export type Ancla = 'centro' | 'abajo'
+/**
+ * Qué punto del elemento cae sobre las coordenadas: su centro, el centro de su borde de abajo (el pin)
+ * o el de su borde de arriba (las Etiquetas de lote de 4.1, debajo de su rebaño).
+ */
+export type Ancla = 'centro' | 'abajo' | 'arriba'
 
 /** Coloca algo en la capa del mapa sobre un punto del terreno. No cambia de tamaño con el zoom. */
 export function EnElMapa({ en, ancla = 'centro', children }: { en: Coordenadas; ancla?: Ancla; children: ReactNode }) {

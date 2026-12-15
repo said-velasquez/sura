@@ -64,7 +64,8 @@
   font: var(--texto-cuerpo-regular);
 }
 
-/* 4.1: sobre el mapa. "Área del mapa" arriba (se toca para elegir la zona) y el panel abajo. */
+/* 4.1: sobre el mapa. "Área del mapa" arriba (deja pasar el toque a la superficie del mapa, que
+   elige los lotes o pone el recuadro) y el panel abajo. */
 .sobreElMapa {
   position: relative;
   display: flex;
@@ -81,6 +82,14 @@
   flex: 1;
   flex-direction: column;
   min-height: 0;
+  /* Mide lo que tapa la barra de estado, para que el mapa encuadre los lotes por debajo. */
+  padding-top: var(--zona-segura-arriba);
+  pointer-events: none;
+}
+
+/* La Etiqueta de lote va 8 px por debajo de los animales de su lote. */
+.etiquetaDeLote {
+  padding-top: var(--espacio-8);
 }
 
 .atribucion {
@@ -90,19 +99,6 @@
   display: flex;
   max-width: calc(100% - 2 * var(--tamano-margen-pantalla));
   pointer-events: none;
-}
-
-.areaDelMapa {
-  flex: 1;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  touch-action: none;
-}
-
-button.areaDelMapa {
-  cursor: pointer;
 }
 
 .panel {

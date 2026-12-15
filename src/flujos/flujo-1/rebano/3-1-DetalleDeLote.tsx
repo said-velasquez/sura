@@ -8,10 +8,9 @@
 // "Ver en mapa" centra el mapa en el rebaño (SCRUM-213).
 import { Navigate, useNavigate, useParams } from 'react-router'
 import Boton from '../../../componentes/Boton'
-import { rebanoCompleto } from '../../../componentes/RebanoEnElMapa'
+import { irAlLote } from '../../../componentes/RebanoEnElMapa'
 import TarjetaDeLider from '../../../componentes/TarjetaDeLider'
 import type { NivelDeSenal } from '../../../componentes/IndicadorDeSenal'
-import { centroDe, irA } from '../../../estado/mapa'
 import { lideresDelLote, useSura } from '../../../estado/useSura'
 import estilos from './Rebano.module.css'
 
@@ -60,7 +59,7 @@ export default function DetalleDeLote() {
             anchoCompleto
             onClick={() => {
               setLoteActivo(lote.id)
-              irA(centroDe(rebanoCompleto(lote.lideres)))
+              irAlLote(lote)
               navegar('/mapa/solo-lideres')
             }}
           />
