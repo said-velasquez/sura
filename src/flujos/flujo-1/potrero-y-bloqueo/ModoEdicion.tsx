@@ -3,7 +3,8 @@
 // abajo a la derecha con el botón del paso encima de la Barra de edición, que sustituye a la Barra
 // de pestañas. Cancelar abre "¿Descartar los cambios?".
 // SCRUM-217: la zona bloqueada que se está marcando se ve en estado Dibujando; si se cambia de
-// herramienta sin cerrarla, se descarta.
+// herramienta sin cerrarla, se descarta. En 1.3 sin puntos ni zonas bloqueadas, Deshacer va
+// desactivado, como en Figma: desde ese paso no se borra el potrero.
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import Boton, { type TipoDeBoton } from '../../../componentes/Boton'
@@ -60,7 +61,11 @@ export default function ModoEdicion({
   const navegar = useNavigate()
   const lote = useLoteActivo()
   const borrador = useSura((s) => s.borrador)
-  const puedeDeshacer = useSura((s) => s.historialDelBorrador.length > 0)
+  const puedeDeshacer = useSura(
+    (s) =>
+      s.historialDelBorrador.length > 0 &&
+      (herramienta !== 'bloquear' || s.borrador.bloqueos.length > 0 || s.borrador.bloqueoEnCurso.length > 0),
+  )
   const deshacer = useSura((s) => s.deshacer)
   const descartarBorrador = useSura((s) => s.descartarBorrador)
   const descartarBloqueoEnCurso = useSura((s) => s.descartarBloqueoEnCurso)
