@@ -100,6 +100,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--espacio-8);
+  /* El Control de zoom (48 px) va centrado sobre las herramientas (56 px). */
+  align-items: center;
 }
 
 .separada {

@@ -69,3 +69,10 @@
     transform: translateY(calc(var(--espacio-8) * -1));
   }
 }
+
+/* Control de zoom: a la derecha, 8 px por debajo del Campo de búsqueda (Figma: 420:4147). */
+.zoom {
+  position: absolute;
+  top: calc(var(--espacio-8) + var(--tamano-toque-min) + var(--espacio-8));
+  right: var(--espacio-8);
+}

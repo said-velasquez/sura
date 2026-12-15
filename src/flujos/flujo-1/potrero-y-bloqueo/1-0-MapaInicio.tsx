@@ -7,6 +7,8 @@
 //   1.0 Mapa con la alerta abierta (101:1865) y con la alerta resuelta (101:2299), fila "Flujo 2 - Alerta de fuga"
 // El chip del lote abre el selector, Solo líderes cambia entre 1.0 y 1.1, "?" abre el recorrido y
 // Polígono empieza el modo edición (1.2). Bloquear zona y Ruta se activan al dibujar el potrero.
+// SCRUM-213 y SCRUM-214: el mapa se arrastra y se acerca con los dedos, la rueda o el Control de
+// zoom, que va encima de las herramientas (separación 12, como en Figma).
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { CircleQuestionMark } from 'lucide-react'
@@ -14,6 +16,7 @@ import AvisoEnLinea from '../../../componentes/AvisoEnLinea'
 import BotonDeHerramienta from '../../../componentes/BotonDeHerramienta'
 import BotonSoloLideres from '../../../componentes/BotonSoloLideres'
 import CabeceraDelMapa, { type EstadoDeCabecera } from '../../../componentes/CabeceraDelMapa'
+import { ZoomDelMapa } from '../../../componentes/ControlDeZoom'
 import { IconoBloquearZona, IconoPoligono, IconoRuta } from '../../../componentes/iconos'
 import PantallaDelMapa, { ColumnaDeBotones, ConAtribucion, ParaElRecorrido } from '../../../componentes/PantallaDelMapa'
 import RebanoEnElMapa from '../../../componentes/RebanoEnElMapa'
@@ -106,6 +109,7 @@ export default function MapaInicio({ soloLideres = false, children }: Props) {
       }
       abajo={
         <ColumnaDeBotones separacion={12}>
+          <ZoomDelMapa />
           <ParaElRecorrido foco="potrero">
             <BotonDeHerramienta icono={<IconoPoligono />} etiqueta="Polígono" onClick={() => navegar('/editar/poligono')} />
           </ParaElRecorrido>

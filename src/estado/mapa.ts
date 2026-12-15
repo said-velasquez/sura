@@ -6,6 +6,9 @@
 // Con el satélite, la conversión es la de MapLibre (project y unproject). Sin clave de ArcGIS, el
 // fondo es la imagen fija de la vista inicial: se convierte con la misma fórmula de MapLibre (Web
 // Mercator, con un mundo de 512 × 2^zoom px) y el mapa no se mueve.
+// Zoom (SCRUM-214): de 13 a 18. Los botones + y - cambian un nivel con la curva de la app; los dos
+// dedos y la rueda acercan alrededor de los dedos o del cursor. Lo que se dibuja con medidas del
+// terreno (zona de búsqueda, franja bloqueada) se convierte de metros a px con pixelesDeMetros().
 import { useSyncExternalStore } from 'react'
 import type { Map as MapaMapLibre } from 'maplibre-gl'
 import vistas from '../datos/mapa.json'
@@ -30,9 +33,18 @@ export const VISTA_DEL_SECTOR: Vista = { centro: vistas.sector.centro as Coorden
 export const CURVA = (t: number) => 1 - Math.pow(1 - t, 3)
 export const DURACION_DE_PANTALLA = 250
 
+export const ZOOM_MINIMO = 13
+export const ZOOM_MAXIMO = 18
+/** Margen para dar por alcanzado un límite del zoom. */
+const TOLERANCIA_DE_ZOOM = 0.01
+/** Perímetro del ecuador en metros (el de MapLibre). */
+const ECUADOR_EN_METROS = 40075016.686
+
 let mapa: MapaMapLibre | null = null
 let tamano = { ancho: ANCHO_DE_DISENO, alto: ALTO_DE_DISENO }
 let version = 0
+/** Zoom al que va la animación de los botones, para que dos toques seguidos sumen dos niveles. */
+let zoomDeDestino: number | null = null
 const oyentes = new Set<() => void>()
 
 function avisar() {
@@ -112,6 +124,38 @@ export function vistaActual(): Vista {
   return { centro: [lng, lat], zoom: mapa.getZoom() }
 }
 
+/** Zoom actual del mapa (o el de la imagen fija). */
+export function zoomActual() {
+  return mapa ? mapa.getZoom() : vistaFija().zoom
+}
+
+const limitar = (zoom: number) => Math.min(ZOOM_MAXIMO, Math.max(ZOOM_MINIMO, zoom))
+
+/** Botones + y -: un nivel más o menos, con la curva y los 250 ms de la app. */
+export function cambiarZoom(niveles: number) {
+  if (!mapa) return
+  const desde = zoomDeDestino !== null && mapa.isMoving() ? zoomDeDestino : mapa.getZoom()
+  const destino = limitar(desde + niveles)
+  zoomDeDestino = destino
+  mapa.easeTo({ zoom: destino, duration: DURACION_DE_PANTALLA, easing: CURVA })
+  // Si otro toque interrumpe esta animación, su destino ya es otro y no se borra.
+  mapa.once('moveend', () => {
+    if (zoomDeDestino === destino) zoomDeDestino = null
+  })
+}
+
+/** Dos dedos y rueda: acerca (o aleja) al momento, sin mover el punto de la pantalla que hay debajo. */
+export function zoomAlrededor(punto: Punto, niveles: number) {
+  if (!mapa || niveles === 0) return
+  mapa.easeTo({ zoom: limitar(mapa.getZoom() + niveles), around: aCoordenadas(punto), duration: 0 })
+}
+
+/** Cuántos px de la pantalla mide una distancia del terreno, a la latitud dada y al zoom actual. */
+export function pixelesDeMetros(metros: number, latitud: number) {
+  const metrosPorPixel = (ECUADOR_EN_METROS * Math.cos((latitud * Math.PI) / 180)) / ladoDelMundo(zoomActual())
+  return metros / metrosPorPixel
+}
+
 /** Arrastre: el terreno se mueve dx px a la derecha y dy px hacia abajo, sin animación. */
 export function moverPixeles(dx: number, dy: number) {
   if (!mapa || (dx === 0 && dy === 0)) return
@@ -155,5 +199,15 @@ export function centroDe(puntos: Coordenadas[]): Coordenadas {
  */
 export function useProyeccion() {
   useSyncExternalStore(suscribir, () => version)
-  return { aPixel, aCoordenadas, ancho: tamano.ancho, alto: tamano.alto }
+  return { aPixel, aCoordenadas, pixelesDeMetros, ancho: tamano.ancho, alto: tamano.alto }
+}
+
+/** Zoom del mapa para el Control de zoom: si se puede acercar o alejar más. */
+export function useZoom() {
+  useSyncExternalStore(suscribir, () => version)
+  const zoom = zoomDeDestino ?? zoomActual()
+  return {
+    puedeAcercar: mapa !== null && zoom < ZOOM_MAXIMO - TOLERANCIA_DE_ZOOM,
+    puedeAlejar: mapa !== null && zoom > ZOOM_MINIMO + TOLERANCIA_DE_ZOOM,
+  }
 }

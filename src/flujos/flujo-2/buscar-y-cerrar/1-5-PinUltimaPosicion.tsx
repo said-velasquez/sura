@@ -7,18 +7,20 @@
 // SCRUM-213: el pin, la zona de búsqueda y el rebaño están en coordenadas del terreno. Al entrar, el
 // mapa se centra en la zona de búsqueda con la curva de la app, donde la pone Figma (3,5 px a la
 // derecha y 96 px por encima del centro, para dejar sitio a los botones), y al salir vuelve a la
-// vista que tenía. Se puede arrastrar, como 1.0.
+// vista que tenía. Se puede arrastrar y acercar, como 1.0; el Control de zoom va a la derecha, 12 px
+// por debajo del aviso (SCRUM-214).
 import { useEffect, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import AvisoEnLinea from '../../../componentes/AvisoEnLinea'
 import Boton from '../../../componentes/Boton'
+import { ZoomDelMapa } from '../../../componentes/ControlDeZoom'
 import { EnElMapa } from '../../../componentes/CapaDelMapa'
 import PantallaDelMapa, { ConAtribucion } from '../../../componentes/PantallaDelMapa'
 import PinDeUltimaPosicion from '../../../componentes/PinDeUltimaPosicion'
 import RebanoEnElMapa from '../../../componentes/RebanoEnElMapa'
 import ZonaDeBusqueda from '../../../componentes/ZonaDeBusqueda'
 import posiciones from '../../../datos/posiciones.json'
-import { irA, vistaActual, volverA, VISTA_INICIAL, type Coordenadas, type Punto } from '../../../estado/mapa'
+import { irA, useProyeccion, vistaActual, volverA, VISTA_INICIAL, type Coordenadas, type Punto } from '../../../estado/mapa'
 import { useLoteActivo, useSura } from '../../../estado/useSura'
 import estilos from './PinUltimaPosicion.module.css'
 
@@ -26,6 +28,8 @@ const ZONA_DE_BUSQUEDA = posiciones.alerta.zonaDeBusqueda as Coordenadas
 const PIN = posiciones.alerta.pin as Coordenadas
 /** Dónde queda el centro de la zona de búsqueda respecto al centro de la pantalla, como en Figma. */
 const SITIO_DE_LA_ZONA: Punto = [3.5, -96]
+/** Diámetro de la zona de búsqueda: 220 px a zoom 16,3, donde un píxel son 0,709 m. */
+const DIAMETRO_DE_BUSQUEDA_EN_METROS = 156
 
 export default function PinUltimaPosicion() {
   const navegar = useNavigate()
@@ -34,6 +38,7 @@ export default function PinUltimaPosicion() {
   const alertaAbierta = useSura((s) => s.alertaAbierta)
   const resolverAlerta = useSura((s) => s.resolverAlerta)
   const lote = useLoteActivo()
+  const { pixelesDeMetros } = useProyeccion()
   // Se mira solo al entrar: al pulsar "Ya lo encontré" la alerta se cierra antes de salir.
   const [habiaAlerta] = useState(alertaAbierta)
 
@@ -53,7 +58,7 @@ export default function PinUltimaPosicion() {
       mapa={
         <>
           <EnElMapa en={ZONA_DE_BUSQUEDA}>
-            <ZonaDeBusqueda />
+            <ZonaDeBusqueda tamano={pixelesDeMetros(DIAMETRO_DE_BUSQUEDA_EN_METROS, ZONA_DE_BUSQUEDA[1])} />
           </EnElMapa>
           <RebanoEnElMapa lideres={lote.lideres} seleccionado={alerta.lider} />
           <EnElMapa en={PIN} ancla="abajo">
@@ -63,10 +68,15 @@ export default function PinUltimaPosicion() {
       }
       arriba={
         <ConAtribucion ancha>
-          <AvisoEnLinea
-            titulo="Busca dentro del círculo"
-            detalle={`El pin marca la última señal del ${alerta.animal.toLowerCase()}. La corona es su líder, ${alerta.lider}.`}
-          />
+          <div className={estilos.aviso}>
+            <AvisoEnLinea
+              titulo="Busca dentro del círculo"
+              detalle={`El pin marca la última señal del ${alerta.animal.toLowerCase()}. La corona es su líder, ${alerta.lider}.`}
+            />
+            <div className={estilos.zoom}>
+              <ZoomDelMapa />
+            </div>
+          </div>
         </ConAtribucion>
       }
       acciones={

@@ -13,3 +13,14 @@
   flex: 1 1 0;
   min-width: 0;
 }
+
+/* Aviso de arriba con el Control de zoom colgando a la derecha, 12 px por debajo (Figma: 548:6882). */
+.aviso {
+  position: relative;
+}
+
+.zoom {
+  position: absolute;
+  top: calc(100% + var(--espacio-12));
+  right: 0;
+}

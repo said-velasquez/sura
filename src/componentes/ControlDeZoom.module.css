@@ -1,0 +1,43 @@
+.control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: var(--radio-total);
+  background: var(--color-fondo-superficie);
+  box-shadow: var(--sombra-flotante);
+}
+
+.boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tamano-toque-min);
+  height: var(--tamano-toque-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-total);
+  background: transparent;
+  color: var(--color-texto-principal);
+  cursor: pointer;
+}
+
+.boton svg {
+  width: var(--tamano-icono);
+  height: var(--tamano-icono);
+}
+
+.boton:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: calc(var(--espacio-2) * -1);
+}
+
+.boton:disabled {
+  color: var(--color-texto-desactivado);
+  cursor: default;
+}
+
+.separador {
+  width: var(--espacio-24);
+  height: var(--borde-fino);
+  background: var(--color-borde-sutil);
+}

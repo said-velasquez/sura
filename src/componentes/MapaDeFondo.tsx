@@ -8,7 +8,7 @@
 // Sin clave, usa la imagen fija public/mapa/fondo-mapa.png (que no se mueve) y, si tampoco está, un
 // fondo gris.
 import { useEffect, useRef, useState } from 'react'
-import { registrarMapa, registrarTamano, VISTA_INICIAL } from '../estado/mapa'
+import { registrarMapa, registrarTamano, VISTA_INICIAL, ZOOM_MAXIMO, ZOOM_MINIMO } from '../estado/mapa'
 import estilos from './MapaDeFondo.module.css'
 
 const IMAGEN_FIJA = '/mapa/fondo-mapa.png'
@@ -59,6 +59,8 @@ function MapaDeSatelite({ clave }: { clave: string }) {
         container: contenedor.current,
         center: VISTA_INICIAL.centro,
         zoom: VISTA_INICIAL.zoom,
+        minZoom: ZOOM_MINIMO,
+        maxZoom: ZOOM_MAXIMO,
         interactive: false,
         // La atribución es texto fijo en las pantallas (AtribucionDelMapa), no el control plegable de
         // MapLibre: el mapa va debajo de las pantallas y su "i" no se podía tocar.

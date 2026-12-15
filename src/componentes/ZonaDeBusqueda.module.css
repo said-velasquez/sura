@@ -1,7 +1,5 @@
 .zona {
   position: relative;
-  width: var(--zona-de-busqueda-tamano);
-  height: var(--zona-de-busqueda-tamano);
 }
 
 .circulo {

@@ -7,9 +7,10 @@
 // Mover el mapa (SCRUM-213): un dedo dibuja y dos dedos mueven el mapa. Si llega el segundo dedo a
 // mitad de un trazo, el trazo se cancela sin añadir nada. Con ratón, el botón izquierdo dibuja y el
 // derecho arrastra el mapa, sin menú contextual.
+// Zoom (SCRUM-214): los dos dedos mueven y acercan a la vez, y la rueda acerca sin dibujar.
 import { useRef, useState, type PointerEvent } from 'react'
 import { useProyeccion, type Punto } from '../estado/mapa'
-import { crearGestoDelMapa } from './gestoDelMapa'
+import { crearGestoDelMapa, useRuedaDelMapa } from './gestoDelMapa'
 import ZonaBloqueada from './ZonaBloqueada'
 import estilos from './SuperficieDeDibujo.module.css'
 
@@ -29,6 +30,8 @@ export default function SuperficieDeDibujo({ modo, onTerminar }: Props) {
   const { ancho, alto, aCoordenadas } = useProyeccion()
   const [trazo, setTrazo] = useState<Punto[]>([])
   const gesto = useRef(crearGestoDelMapa()).current
+  const superficie = useRef<HTMLDivElement>(null)
+  useRuedaDelMapa(superficie)
   /** Dedo (o botón izquierdo) que está dibujando y su trazo. */
   const dibujo = useRef<{ id: number; puntos: Punto[] } | null>(null)
 
@@ -101,6 +104,7 @@ export default function SuperficieDeDibujo({ modo, onTerminar }: Props) {
 
   return (
     <div
+      ref={superficie}
       className={estilos.superficie}
       style={{ width: ancho, height: alto }}
       data-superficie-de-dibujo={modo}

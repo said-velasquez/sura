@@ -4,13 +4,18 @@
 // SCRUM-213: el mapa se arrastra con un dedo o con el ratón. Con la finca marcada, el punto sigue en
 // el centro y, al soltar, la finca queda en el nuevo centro; sin marcar, arrastrar solo mueve el mapa.
 // No gira ni se inclina.
+// SCRUM-214: se acerca y se aleja con dos dedos, la rueda o el Control de zoom (a la derecha, debajo
+// del buscador), siempre alrededor del punto de la finca. De 13 a 18, como el mapa grande; antes de
+// marcar la finca se ve todo el norte de Burgos (zoom 7) y desde ahí solo se puede acercar.
 // Sin clave de ArcGIS, se ve el fondo gris de la app con el punto encima.
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Map as MapaMapLibre } from 'maplibre-gl'
 import { MapPin } from 'lucide-react'
 import { cargarMapLibre, estiloDeSatelite } from '../../../componentes/MapaDeFondo'
 import AtribucionDelMapa from '../../../componentes/AtribucionDelMapa'
+import ControlDeZoom from '../../../componentes/ControlDeZoom'
+import { CURVA, DURACION_DE_PANTALLA, ZOOM_MAXIMO, ZOOM_MINIMO } from '../../../estado/mapa'
 import type { Coordenadas } from '../../../estado/useSura'
 import estilos from './MapaDeLaFinca.module.css'
 
@@ -19,7 +24,6 @@ const CLAVE_ARCGIS = import.meta.env.VITE_ARCGIS_KEY
 /** Vista antes de marcar: el norte de Burgos. */
 const VISTA_GENERAL = { centro: [-3.7, 42.75] as Coordenadas, zoom: 7 }
 const ZOOM_FINCA = 15.5
-const CURVA = (t: number) => 1 - Math.pow(1 - t, 3)
 
 type Props = {
   /** Punto marcado; null si aún no hay finca marcada. */
@@ -36,6 +40,7 @@ type Props = {
 export default function MapaDeLaFinca({ punto, volarA, nombreDeFinca, onMarcar, children }: Props) {
   const contenedor = useRef<HTMLDivElement>(null)
   const mapa = useRef<MapaMapLibre | null>(null)
+  const [zoom, setZoom] = useState<number | null>(null)
   const ultimo = useRef({ punto, volarA, onMarcar })
   ultimo.current = { punto, volarA, onMarcar }
 
@@ -49,12 +54,13 @@ export default function MapaDeLaFinca({ punto, volarA, nombreDeFinca, onMarcar, 
         container: contenedor.current,
         center: inicial && !destino ? inicial : VISTA_GENERAL.centro,
         zoom: inicial && !destino ? ZOOM_FINCA : VISTA_GENERAL.zoom,
-        // Solo se arrastra: sin girar, inclinar, teclado ni zoom.
+        maxZoom: ZOOM_MAXIMO,
+        // Se arrastra y se acerca alrededor del punto de la finca: sin girar, inclinar ni teclado.
         dragRotate: false,
         pitchWithRotate: false,
         touchPitch: false,
-        touchZoomRotate: false,
-        scrollZoom: false,
+        touchZoomRotate: { around: 'center' },
+        scrollZoom: { around: 'center' },
         doubleClickZoom: false,
         boxZoom: false,
         keyboard: false,
@@ -62,8 +68,15 @@ export default function MapaDeLaFinca({ punto, volarA, nombreDeFinca, onMarcar, 
         attributionControl: false,
         style: estiloDeSatelite(CLAVE_ARCGIS),
       })
-      // El punto está 10 px por encima del centro del mapa, como en Figma.
+      m.touchZoomRotate.disableRotation()
+      // El punto está 10 px por encima del centro del mapa, como en Figma (y el zoom gira en torno a él).
       m.setPadding({ top: 0, bottom: 20, left: 0, right: 0 })
+      setZoom(m.getZoom())
+      m.on('zoom', () => setZoom(m.getZoom()))
+      // Con la finca ya a la vista, no se aleja de 13.
+      m.on('moveend', () => {
+        if (ultimo.current.punto && m.getZoom() >= ZOOM_MINIMO) m.setMinZoom(ZOOM_MINIMO)
+      })
       mapa.current = m
       m.on('click', (e) => {
         if (!ultimo.current.punto) return
@@ -105,6 +118,16 @@ export default function MapaDeLaFinca({ punto, volarA, nombreDeFinca, onMarcar, 
     if (m.getZoom() < ZOOM_FINCA - 1) m.flyTo({ center: punto, zoom: ZOOM_FINCA, duration: 1600, easing: CURVA })
   }, [punto, volarA])
 
+  /** Botones + y -: un nivel con la curva de la app, alrededor del punto (el centro del mapa). */
+  const cambiar = (niveles: number) => {
+    const m = mapa.current
+    if (!m) return
+    const actual = Math.round(m.getZoom() * 100) / 100
+    // Desde la vista general (zoom 7) se acerca de uno en uno; con la finca a la vista, no baja de 13.
+    const destino = Math.min(ZOOM_MAXIMO, actual >= ZOOM_MINIMO ? Math.max(ZOOM_MINIMO, actual + niveles) : actual + niveles)
+    m.easeTo({ zoom: destino, duration: DURACION_DE_PANTALLA, easing: CURVA })
+  }
+
   return (
     <div className={estilos.marco}>
       <div className={estilos.mapa}>
@@ -120,6 +143,16 @@ export default function MapaDeLaFinca({ punto, volarA, nombreDeFinca, onMarcar, 
         <div className={estilos.atribucion}>
           <AtribucionDelMapa />
         </div>
+        {zoom !== null && (
+          <div className={estilos.zoom}>
+            <ControlDeZoom
+              puedeAcercar={zoom < ZOOM_MAXIMO - 0.01}
+              puedeAlejar={zoom > ZOOM_MINIMO + 0.01}
+              onAcercar={() => cambiar(1)}
+              onAlejar={() => cambiar(-1)}
+            />
+          </div>
+        )}
       </div>
       {children}
     </div>
