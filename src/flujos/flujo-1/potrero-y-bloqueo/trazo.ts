@@ -79,7 +79,7 @@ export function bordesCruzados(poligono: Punto[]) {
   return false
 }
 
-/** Por debajo de esta compacidad (4π · área / perímetro², 1 en un círculo) un área es casi recta. */
+/** Por debajo de esta compacidad (4π por el área entre el perímetro al cuadrado: 1 en un círculo) un área es casi recta. */
 const COMPACIDAD_MINIMA = 0.1
 
 /**
