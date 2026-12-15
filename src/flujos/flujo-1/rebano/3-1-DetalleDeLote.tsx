@@ -3,7 +3,9 @@
 //   3.1 Detalle de lote y collares (102:2258)
 // Los líderes del lote con sus aretes vinculados, batería, señal y Zero Shock. "Ver en mapa" elige
 // este lote en el mapa y lo abre con Solo líderes encendido; "Volver" vuelve a la lista.
-// Los datos simulados solo tienen los collares del Lote Producción: en el resto se ve el resumen.
+// Cada lote tiene sus líderes (SCRUM-220), identificados por lote y nombre. Los aretes se reparten
+// entre ellos según los animales del lote; el collar recién añadido sale "Vinculando sus aretes".
+// En los lotes añadidos el resumen no cuenta aretes, como en Figma (549:7379).
 // "Ver en mapa" centra el mapa en el rebaño (SCRUM-213).
 import { Navigate, useNavigate, useParams } from 'react-router'
 import Boton from '../../../componentes/Boton'
@@ -11,7 +13,7 @@ import { rebanoCompleto } from '../../../componentes/RebanoEnElMapa'
 import TarjetaDeLider from '../../../componentes/TarjetaDeLider'
 import type { NivelDeSenal } from '../../../componentes/IndicadorDeSenal'
 import { centroDe, irA } from '../../../estado/mapa'
-import { useSura } from '../../../estado/useSura'
+import { lideresDelLote, useSura } from '../../../estado/useSura'
 import estilos from './Rebano.module.css'
 
 export default function DetalleDeLote() {
@@ -22,7 +24,7 @@ export default function DetalleDeLote() {
   const setLoteActivo = useSura((s) => s.setLoteActivo)
   if (!lote) return <Navigate to="/rebano" replace />
 
-  const lideres = todos.filter((l) => l.lote === lote.id)
+  const lideres = lideresDelLote(lote, todos)
   const aretes = lideres.reduce((total, l) => total + l.aretes, 0)
 
   return (
@@ -33,7 +35,7 @@ export default function DetalleDeLote() {
             <h1 className={estilos.titulo}>{lote.nombre}</h1>
             <p className={estilos.resumen}>
               {lote.animales} animales, {lote.lideres} líderes con collar
-              {lideres.length > 0 && ` y ${aretes} aretes vinculados`}
+              {lideres.length > 0 && !lote.anadido && ` y ${aretes} aretes vinculados`}
             </p>
           </div>
           {lideres.length > 0 && (
@@ -41,12 +43,13 @@ export default function DetalleDeLote() {
               <h2 className={estilos.tituloDeGrupo}>Líderes con collar</h2>
               {lideres.map((l) => (
                 <TarjetaDeLider
-                  key={l.id}
+                  key={`${l.lote}-${l.id}`}
                   nombre={l.id}
                   aretes={l.aretes}
                   bateria={l.bateria}
                   senal={l.senal as NivelDeSenal}
                   zeroShock={l.zeroShock}
+                  vinculando={l.vinculando}
                 />
               ))}
             </section>
@@ -58,7 +61,7 @@ export default function DetalleDeLote() {
             anchoCompleto
             onClick={() => {
               setLoteActivo(lote.id)
-              irA(centroDe(rebanoCompleto()))
+              irA(centroDe(rebanoCompleto(lote.lideres)))
               navegar('/mapa/solo-lideres')
             }}
           />

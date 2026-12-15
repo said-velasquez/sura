@@ -18,8 +18,13 @@ export type { EstadoDeEnvio, ZonasDelLote } from './zonas'
 export type { Coordenadas, Punto } from './mapa'
 
 export type Usuario = typeof usuario
-export type Lote = (typeof lotes)[number]
-export type Lider = (typeof lideres)[number]
+/** Lote del rebaño; anadido marca los que se crean con "Añadir lote" (SCRUM-202). */
+export type Lote = (typeof lotes)[number] & { anadido?: boolean }
+/**
+ * Líder con collar. Se identifica por su lote y su nombre (SCRUM-220): L-01 existe en cada lote.
+ * vinculando: collar recién añadido por número de serie, que aún no tiene aretes.
+ */
+export type Lider = Omit<(typeof lideres)[number], 'senal'> & { senal: string; vinculando?: boolean }
 export type Alerta = (typeof alertas)[number]
 /** Sector de la finca para ver sin cobertura (4.0 y 4.1). */
 export type Sector = {
@@ -46,6 +51,24 @@ export type Borrador = {
   ruta: Coordenadas[]
 }
 
+
+/**
+ * Líderes de un lote con sus aretes repartidos (SCRUM-220): los aretes son los animales menos los
+ * líderes, repartidos entre los collares que no se están vinculando. Si el reparto de los datos
+ * simulados ya suma eso, se deja tal cual (40, 39 y 38 en Lote Producción); si no, se reparte a
+ * partes iguales y lo que sobra va a los primeros.
+ */
+export function lideresDelLote(lote: Lote, todos: Lider[]): Lider[] {
+  const delLote = todos.filter((l) => l.lote === lote.id)
+  const conAretes = delLote.filter((l) => !l.vinculando)
+  if (conAretes.length === 0) return delLote
+  const total = Math.max(0, lote.animales - lote.lideres)
+  if (conAretes.reduce((suma, l) => suma + l.aretes, 0) === total) return delLote
+  const base = Math.floor(total / conAretes.length)
+  const resto = total % conAretes.length
+  let i = 0
+  return delLote.map((l) => (l.vinculando ? l : { ...l, aretes: base + (i++ < resto ? 1 : 0) }))
+}
 
 const BORRADOR_VACIO: Borrador = { potrero: null, bloqueos: [], bloqueoEnCurso: [], ruta: [] }
 
@@ -160,7 +183,7 @@ type EstadoDeSura = {
 export const useSura = create<EstadoDeSura>()((set) => ({
   usuario,
   lotes,
-  lideres,
+  lideres: lideres as Lider[],
   alertas,
   sectores: datosDeSectores.sectores as Sector[],
   ultimaSincronizacion: datosDeSectores.ultimaSincronizacion,
@@ -179,7 +202,19 @@ export const useSura = create<EstadoDeSura>()((set) => ({
       lotes: s.lotes.map((l, i) => (i === 0 ? { ...l, nombre: primerLote.nombre, animales: primerLote.animales } : l)),
     })),
   altaCollarExtra: false,
-  setAltaCollarExtra: (altaCollarExtra) => set({ altaCollarExtra }),
+  // El collar extra del alta (SCRUM-220) es un cuarto líder de Lote Producción: cuenta en el lote,
+  // en el mapa, en 3.1 y en el envío.
+  setAltaCollarExtra: (altaCollarExtra) =>
+    set((s) => {
+      const id = s.lotes[0].id
+      const extra = collaresAlta.liderPorNumeroDeSerie
+      const sinExtra = s.lideres.filter((l) => !(l.lote === id && l.id === extra.id))
+      return {
+        altaCollarExtra,
+        lotes: s.lotes.map((l, i) => (i === 0 ? { ...l, lideres: collaresAlta.collares.length + (altaCollarExtra ? 1 : 0) } : l)),
+        lideres: altaCollarExtra ? [...sinExtra, { ...extra, lote: id }] : sinExtra,
+      }
+    }),
 
   loteActivoId: usuario.loteActivoPorDefecto,
   setLoteActivo: (loteActivoId) => set({ loteActivoId }),
@@ -326,8 +361,15 @@ export const useSura = create<EstadoDeSura>()((set) => ({
           .replace(/^-|-$/g, '') || 'lote'
       let id = base
       for (let n = 2; s.lotes.some((l) => l.id === id); n++) id = `${base}-${n}`
-      const lideres = loteNuevo.collares.length + (s.loteCollarExtra ? 1 : 0)
-      return { lotes: [...s.lotes, { id, ...s.loteEnCreacion, lideres }], loteCollarExtra: false }
+      // Sus líderes (SCRUM-220): L-01 y L-02, y L-03 si se añadió el tercer collar por número de serie.
+      const nuevos: Lider[] = [...loteNuevo.lideres, ...(s.loteCollarExtra ? [loteNuevo.liderPorNumeroDeSerie] : [])].map(
+        (l) => ({ ...l, lote: id }),
+      )
+      return {
+        lotes: [...s.lotes, { id, ...s.loteEnCreacion, lideres: nuevos.length, anadido: true }],
+        lideres: [...s.lideres, ...nuevos],
+        loteCollarExtra: false,
+      }
     }),
 }))
 

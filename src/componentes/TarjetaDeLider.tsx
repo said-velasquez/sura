@@ -1,5 +1,6 @@
 // Tarjeta de líder - Figma: página Components, nodo 34:202.
 // Fila de 3.1: cada líder con collar, sus aretes vinculados, batería, señal y Zero Shock.
+// Un collar recién añadido por número de serie dice "Vinculando sus aretes" (SCRUM-220).
 import IndicadorDeBateria from './IndicadorDeBateria'
 import IndicadorDeSenal, { type NivelDeSenal } from './IndicadorDeSenal'
 import IndicadorZeroShock from './IndicadorZeroShock'
@@ -12,16 +13,17 @@ type Props = {
   bateria: number
   senal: NivelDeSenal
   zeroShock: boolean
+  vinculando?: boolean
 }
 
-export default function TarjetaDeLider({ nombre, aretes, bateria, senal, zeroShock }: Props) {
+export default function TarjetaDeLider({ nombre, aretes, bateria, senal, zeroShock, vinculando = false }: Props) {
   return (
     <article className={estilos.tarjeta} aria-label={`Líder ${nombre}`}>
       <div className={estilos.cabecera}>
         <MarcadorDeLider nombre={nombre} conNombre={false} />
         <div className={estilos.textos}>
           <h3 className={estilos.nombre}>{nombre}</h3>
-          <p className={estilos.aretes}>{aretes} aretes vinculados</p>
+          <p className={estilos.aretes}>{vinculando ? 'Vinculando sus aretes' : `${aretes} aretes vinculados`}</p>
         </div>
       </div>
       <div className={estilos.indicadores}>

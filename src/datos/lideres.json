@@ -1,5 +1,9 @@
 [
   { "id": "L-01", "lote": "produccion", "aretes": 40, "bateria": 86, "senal": "Buena", "zeroShock": true },
   { "id": "L-02", "lote": "produccion", "aretes": 39, "bateria": 72, "senal": "Buena", "zeroShock": true },
-  { "id": "L-03", "lote": "produccion", "aretes": 38, "bateria": 64, "senal": "Media", "zeroShock": true }
+  { "id": "L-03", "lote": "produccion", "aretes": 38, "bateria": 64, "senal": "Media", "zeroShock": true },
+  { "id": "L-01", "lote": "vacas-secas", "aretes": 22, "bateria": 81, "senal": "Buena", "zeroShock": true },
+  { "id": "L-02", "lote": "vacas-secas", "aretes": 21, "bateria": 58, "senal": "Media", "zeroShock": true },
+  { "id": "L-01", "lote": "vaconas", "aretes": 18, "bateria": 77, "senal": "Buena", "zeroShock": true },
+  { "id": "L-02", "lote": "vaconas", "aretes": 18, "bateria": 69, "senal": "Buena", "zeroShock": true }
 ]

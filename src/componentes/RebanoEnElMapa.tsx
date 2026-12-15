@@ -1,7 +1,8 @@
 // El rebaño del lote sobre el mapa: los seguidores (puntos blancos) y los líderes con su nombre, en
 // las posiciones de 1.0 en Figma pasadas a coordenadas del terreno (src/datos/posiciones.json). Cada
 // marcador se coloca por su centro, así que no se descoloca al mover el mapa. Con Solo líderes
-// encendido, solo se ven los líderes (1.1).
+// encendido, solo se ven los líderes (1.1). L-04 solo sale si en el alta se añadió el collar por número
+// de serie (SCRUM-220).
 import posiciones from '../datos/posiciones.json'
 import type { Coordenadas } from '../estado/mapa'
 import { EnElMapa } from './CapaDelMapa'
@@ -15,7 +16,7 @@ const lideres = Object.entries(posiciones.lideres) as [string, Coordenadas][]
 export const centrosDeLideres = (cuantos = 3): Coordenadas[] => lideres.slice(0, cuantos).map(([, centro]) => centro)
 
 /** Todo el rebaño (seguidores y líderes), para centrar el mapa en él. */
-export const rebanoCompleto = (): Coordenadas[] => [...seguidores, ...lideres.map(([, centro]) => centro)]
+export const rebanoCompleto = (cuantos = 3): Coordenadas[] => [...seguidores, ...centrosDeLideres(cuantos)]
 
 type Props = {
   soloLideres?: boolean

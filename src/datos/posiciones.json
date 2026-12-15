@@ -31,7 +31,8 @@
   "lideres": {
     "L-01": [-3.521281, 43.057909],
     "L-02": [-3.520484, 43.057399],
-    "L-03": [-3.519547, 43.057577]
+    "L-03": [-3.519547, 43.057577],
+    "L-04": [-3.520403, 43.058078]
   },
   "_notaAlerta": "1.5 Pin de última posición: centro de la Zona de búsqueda y punta del pin (el pin se dibuja encima de este punto).",
   "alerta": {

@@ -5,5 +5,10 @@
     { "lider": "L-02", "collar": "Collar 2E77", "crotal": null, "apareceTrasMs": 1800 }
   ],
   "porNumeroDeSerie": "SURA-6F30",
-  "collarPorNumeroDeSerie": { "lider": "L-03", "collar": "Collar 6F30", "crotal": null }
+  "collarPorNumeroDeSerie": { "lider": "L-03", "collar": "Collar 6F30", "crotal": null },
+  "lideres": [
+    { "id": "L-01", "aretes": 14, "bateria": 100, "senal": "Buena", "zeroShock": true },
+    { "id": "L-02", "aretes": 14, "bateria": 98, "senal": "Buena", "zeroShock": true }
+  ],
+  "liderPorNumeroDeSerie": { "id": "L-03", "aretes": 0, "bateria": 97, "senal": "Buena", "zeroShock": true, "vinculando": true }
 }
