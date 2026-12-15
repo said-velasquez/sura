@@ -37,6 +37,7 @@ import Zonas from './zonas/5-0-Zonas'
 import OpcionesDeZona from './zonas/5-1-OpcionesDeZona'
 import CambiarNombre from './zonas/5-2-CambiarNombre'
 import ConfirmarEliminacion from './zonas/5-3-ConfirmarEliminacion'
+import EditarZona from './zonas/5-4-EditarZona'
 
 /** Pantallas sin Barra de pestañas: arranque, cuenta, modo edición del mapa y añadir lote. */
 export const rutasFlujo1SinPestanas: RouteObject[] = [
@@ -80,4 +81,5 @@ export const rutasFlujo1ConPestanas: RouteObject[] = [
   { path: 'zonas/:loteId/:clave/opciones', element: <OpcionesDeZona /> },
   { path: 'zonas/:loteId/:clave/nombre', element: <CambiarNombre /> },
   { path: 'zonas/:loteId/:clave/eliminar', element: <ConfirmarEliminacion /> },
+  { path: 'zonas/:loteId/:clave/editar', element: <EditarZona /> },
 ]

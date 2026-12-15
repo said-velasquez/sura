@@ -19,12 +19,10 @@ import { aCoordenadas, aPixel, type Punto } from '../../../estado/mapa'
 import { useSura } from '../../../estado/useSura'
 import ModoEdicion from './ModoEdicion'
 import TrazoNoValido from './1-2-1-TrazoNoValido'
-import { area, bordesCruzados } from './trazo'
+import { AREA_MINIMA_DE_BLOQUEO, formaValida } from './trazo'
 
 /** Radio de la zona táctil del primer punto: 48 px de diámetro. */
 const RADIO_DE_CIERRE = 24
-/** Área mínima de la zona bloqueada, en px² de la pantalla al cerrarla (unos 32 × 32 px). */
-const AREA_MINIMA = 1024
 
 type Props = {
   /** 1.2.1: la zona no es válida y el modal está abierto. */
@@ -53,7 +51,7 @@ export default function BloquearZona({ trazoNoValido = false }: Props) {
     }
     // Con menos de tres puntos todavía no hay zona que cerrar.
     if (puntos.length < 3) return
-    if (bordesCruzados(puntos) || area(puntos) < AREA_MINIMA) {
+    if (!formaValida(puntos, AREA_MINIMA_DE_BLOQUEO)) {
       navegar('/editar/bloquear-zona/no-valida', { replace: true })
       return
     }

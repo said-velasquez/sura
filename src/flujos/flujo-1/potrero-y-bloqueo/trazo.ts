@@ -1,10 +1,14 @@
 // Cierre y validación del trazo del potrero (1.2 y 1.2.1).
 // El dedo dibuja el contorno; al soltarlo, la app cierra el trazo uniendo el último punto con el
 // primero. Si los bordes se cruzan o la zona es demasiado pequeña, el trazo no es válido.
+// Editar una zona guardada (5.4, SCRUM-215) usa la misma comprobación (formaValida) y deja el
+// potrero en 12 puntos como mucho (reducirPuntos), para que se puedan arrastrar con el dedo.
 import type { Punto } from '../../../estado/useSura'
 
 /** Área mínima del potrero, en px² de la pantalla al dibujarlo (unos 60 × 60 px). */
-const AREA_MINIMA = 3600
+export const AREA_MINIMA = 3600
+/** Área mínima de una zona bloqueada, en px² de la pantalla al cerrarla (unos 32 × 32 px). */
+export const AREA_MINIMA_DE_BLOQUEO = 1024
 /** Si el dedo vuelve a menos de esta distancia del inicio, el trazo se corta ahí (se pasó de largo). */
 const DISTANCIA_DE_CIERRE = 24
 /** Tolerancia al simplificar el trazo (quita los temblores del dedo). */
@@ -75,6 +79,23 @@ export function bordesCruzados(poligono: Punto[]) {
   return false
 }
 
+/** ¿Es una zona válida? Sus bordes no se cruzan y no es demasiado pequeña. */
+export function formaValida(poligono: Punto[], areaMinima = AREA_MINIMA) {
+  return poligono.length >= 3 && area(poligono) >= areaMinima && !bordesCruzados(poligono)
+}
+
+/**
+ * El polígono con `maximo` puntos como mucho: se simplifica con una tolerancia cada vez mayor (en px)
+ * hasta que quepa. Se trata como cerrado: el primer punto también cuenta como último.
+ */
+export function reducirPuntos(poligono: Punto[], maximo: number): Punto[] {
+  let puntos = poligono
+  for (let tolerancia = TOLERANCIA; puntos.length > maximo; tolerancia *= 1.5) {
+    puntos = simplificar([...poligono, poligono[0]], tolerancia).slice(0, -1)
+  }
+  return puntos
+}
+
 /** Cierra el trazo y lo devuelve como polígono, o null si no es válido. */
 export function cerrarTrazo(trazo: Punto[]): Punto[] | null {
   let puntos = trazo
@@ -82,8 +103,6 @@ export function cerrarTrazo(trazo: Punto[]): Punto[] | null {
   const vuelta = puntos.findIndex((p, i) => i > puntos.length / 2 && distancia(p, puntos[0]) < DISTANCIA_DE_CIERRE)
   if (vuelta > 0) puntos = puntos.slice(0, vuelta)
   const poligono = simplificar(puntos, TOLERANCIA)
-  if (poligono.length < 3) return null
-  if (area(poligono) < AREA_MINIMA) return null
-  if (bordesCruzados(poligono)) return null
+  if (!formaValida(poligono)) return null
   return poligono.map(([x, y]) => [Math.round(x), Math.round(y)])
 }

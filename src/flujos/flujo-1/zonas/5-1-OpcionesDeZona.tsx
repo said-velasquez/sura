@@ -4,8 +4,8 @@
 //   5.1 Opciones - Potrero (424:4276)
 //   5.1 Opciones - Zona bloqueada (424:4473)
 //   5.1 Opciones - Ruta (424:4667)
-// Hoja sobre 5.0: Ver en el mapa, Cambiar nombre (5.2), Editar forma o Editar puntos (modo edición
-// con lo demás ya dibujado) y Eliminar (5.3). Cancelar o tocar fuera vuelve a 5.0.
+// Hoja sobre 5.0: Ver en el mapa, Cambiar nombre (5.2), Editar forma o Editar puntos (5.4, edición de
+// esa zona en un solo paso, SCRUM-215) y Eliminar (5.3). Cancelar o tocar fuera vuelve a 5.0.
 // "Ver en el mapa" abre 1.0 con el mapa centrado en la zona (SCRUM-213).
 import { Map as IconoMapa, Trash2 } from 'lucide-react'
 import type { ReactNode } from 'react'
@@ -41,7 +41,6 @@ function Opcion({ icono, nombre, detalle, peligro = false, onClick }: {
 export default function OpcionesDeZona() {
   const navegar = useNavigate()
   const setLoteActivo = useSura((s) => s.setLoteActivo)
-  const editarZonas = useSura((s) => s.editarZonas)
   const { lote, zonas, clave, zona, volver } = useZonaDeLaRuta()
   if (!lote || !zonas || !zona) return <Navigate to={volver} replace />
 
@@ -60,20 +59,6 @@ export default function OpcionesDeZona() {
         ? zonas.ruta!.puntos
         : zonas.bloqueos[Number(clave.replace('bloqueo-', ''))].puntos
 
-  // Editar: el modo edición se abre con lo que se conserva y la zona elegida por dibujar de nuevo.
-  const bloqueos = zonas.bloqueos.map((b) => b.puntos)
-  const editar = () => {
-    if (zona.tipo === 'Potrero') {
-      editarZonas(lote.id, { potrero: null, bloqueos, ruta: [] })
-      navegar('/editar/poligono')
-    } else if (zona.tipo === 'Zona bloqueada') {
-      editarZonas(lote.id, { potrero: zonas.potrero?.puntos ?? null, bloqueos: bloqueos.filter((_, i) => `bloqueo-${i}` !== clave), ruta: [] })
-      navegar(zonas.potrero ? '/editar/bloquear-zona' : '/editar/poligono')
-    } else {
-      editarZonas(lote.id, { potrero: zonas.potrero?.puntos ?? null, bloqueos, ruta: [] })
-      navegar('/editar/ruta')
-    }
-  }
 
   return (
     <Zonas loteId={lote.id}>
@@ -97,8 +82,8 @@ export default function OpcionesDeZona() {
             <Opcion
               icono={zona.tipo === 'Potrero' ? <IconoPoligono /> : zona.tipo === 'Ruta' ? <IconoRuta /> : <IconoBloquearZona />}
               nombre={zona.tipo === 'Ruta' ? 'Editar puntos' : 'Editar forma'}
-              detalle="Vuelve a dibujarla y envíala a los collares"
-              onClick={editar}
+              detalle="Mueve sus puntos y envíala a los collares"
+              onClick={() => navegar(`/zonas/${lote.id}/${clave}/editar`, { replace: true })}
             />
             <Opcion
               icono={<Trash2 />}

@@ -1,0 +1,16 @@
+/* "Acciones" de 5.4: tarjeta blanca flotante con Cancelar (a su medida) y Guardar y enviar (el resto). */
+.acciones {
+  display: flex;
+  gap: var(--espacio-12);
+  align-self: stretch;
+  padding: var(--espacio-12);
+  border-radius: var(--radio-lg);
+  background: var(--color-fondo-superficie);
+  box-shadow: var(--sombra-flotante);
+}
+
+.guardar {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}

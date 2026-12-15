@@ -36,6 +36,13 @@
   stroke-dasharray: none;
 }
 
+/* Editando: punto de 14 px en cada esquina. */
+.punto {
+  fill: var(--color-mapa-zona-borrador);
+  stroke: var(--color-mapa-zona-activa);
+  stroke-width: 3;
+}
+
 .pendiente {
   --zona-color: var(--color-estado-aviso);
   --zona-contorno: var(--color-estado-aviso);

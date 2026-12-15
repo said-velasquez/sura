@@ -1,0 +1,19 @@
+.superficie {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: grab;
+  /* El dedo arrastra los puntos o el mapa: el navegador no debe desplazar la página ni hacer zoom. */
+  touch-action: none;
+  user-select: none;
+}
+
+.superficie:active {
+  cursor: grabbing;
+}
+
+/* Encima de un punto que se puede arrastrar. */
+.sobreUnPunto,
+.sobreUnPunto:active {
+  cursor: move;
+}

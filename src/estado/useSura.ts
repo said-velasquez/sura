@@ -104,6 +104,11 @@ type EstadoDeSura = {
   confirmarEnvioPendiente: () => void
   /** Zonas (5.1): "Editar forma" o "Dibujar" abre el modo edición del lote con lo que se conserva. */
   editarZonas: (loteId: string, borrador: Partial<Borrador>) => void
+  /**
+   * Zonas (5.4 y 5.5): guarda la forma nueva de una zona, con su nombre, y la hora del envío. Si al
+   * cambiar el potrero el final de la ruta queda fuera, la pantalla pasa la ruta con el final movido.
+   */
+  guardarZona: (loteId: string, clave: ClaveDeZona, puntos: Coordenadas[], estado: EstadoDeEnvio, ruta?: Coordenadas[]) => void
   /** Zonas (5.2): cambia el nombre de una zona. */
   cambiarNombreDeZona: (loteId: string, clave: ClaveDeZona, nombre: string) => void
   /** Zonas (5.3): elimina una zona. Sin potrero, el lote también pierde su ruta. */
@@ -233,6 +238,20 @@ export const useSura = create<EstadoDeSura>()((set) => ({
     })),
   editarZonas: (loteActivoId, borrador) =>
     set({ loteActivoId, borrador: { ...BORRADOR_VACIO, ...borrador }, historialDelBorrador: [], nuevoPotrero: false }),
+  guardarZona: (loteId, clave, puntos, estado, ruta) =>
+    set((s) => {
+      const z = s.zonasPorLote[loteId]
+      if (!z) return {}
+      const cambiadas: ZonasDelLote = {
+        ...z,
+        potrero: clave === 'potrero' && z.potrero ? { ...z.potrero, puntos } : z.potrero,
+        bloqueos: z.bloqueos.map((b, i) => (`bloqueo-${i}` === clave ? { ...b, puntos } : b)),
+        ruta: z.ruta && (clave === 'ruta' ? { ...z.ruta, puntos } : ruta ? { ...z.ruta, puntos: ruta } : z.ruta),
+        estado,
+        hora: horaActual(),
+      }
+      return { zonasPorLote: { ...s.zonasPorLote, [loteId]: cambiadas } }
+    }),
   cambiarNombreDeZona: (loteId, clave, nombre) =>
     set((s) => {
       const z = s.zonasPorLote[loteId]

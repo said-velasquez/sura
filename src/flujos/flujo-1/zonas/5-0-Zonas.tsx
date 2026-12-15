@@ -105,7 +105,7 @@ export default function Zonas({ loteId, children }: Props) {
                 <TarjetaDeZona
                   tipo="Ruta"
                   nombre={zonas.ruta.nombre}
-                  detalle={`${zonas.ruta.puntos.length} puntos - ${pendiente ? 'pendiente de envío' : `enviada hoy ${zonas.hora}`}`}
+                  detalle={`${zonas.ruta.puntos.length} ${zonas.ruta.puntos.length === 1 ? 'punto' : 'puntos'} - ${pendiente ? 'pendiente de envío' : `enviada hoy ${zonas.hora}`}`}
                   onClick={() => abrir('ruta')}
                 />
               </section>
