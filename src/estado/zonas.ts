@@ -6,13 +6,19 @@
 // Zonas conserva su nombre (SCRUM-216).
 import type { Borrador, Coordenadas } from './useSura'
 
+/**
+ * Forma de una zona bloqueada (SCRUM-217): un área cerrada o una línea (una carretera, un camino),
+ * que se pinta como una franja de unos 23 m a lo largo de sus puntos.
+ */
+export type FormaDeBloqueo = 'Área' | 'Línea'
+
 /** Activa: los collares tienen la ruta. Pendiente de envío: guardada en el móvil sin cobertura. */
 export type EstadoDeEnvio = 'Activa' | 'Pendiente de envío'
 
 export type ZonasDelLote = {
   potrero: { nombre: string; puntos: Coordenadas[] } | null
-  /** Zonas bloqueadas: polígonos marcados punto a punto (SCRUM-217). */
-  bloqueos: { nombre: string; puntos: Coordenadas[] }[]
+  /** Zonas bloqueadas marcadas punto a punto (SCRUM-217). Sin forma guardada, es un área. */
+  bloqueos: { nombre: string; puntos: Coordenadas[]; forma?: FormaDeBloqueo }[]
   ruta: { nombre: string; puntos: Coordenadas[] } | null
   estado: EstadoDeEnvio
   /** Hora del envío (por ejemplo "10:15"). */
@@ -38,7 +44,7 @@ export function nombrarZonas(previas: ZonasDelLote | undefined, borrador: Borrad
   const potrero = conservado ?? `Potrero ${creados + 1}`
   const usados = new Set<string>()
   // Una zona bloqueada conserva su nombre si es la misma lista de puntos que se guardó (no se ha tocado).
-  const conservados = borrador.bloqueos.map((puntos) => {
+  const conservados = borrador.bloqueos.map(({ puntos }) => {
     const nombre = previas?.bloqueos.find((b) => b.puntos === puntos)?.nombre
     if (nombre) usados.add(nombre)
     return nombre

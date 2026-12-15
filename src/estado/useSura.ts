@@ -12,9 +12,9 @@ import datosDeSectores from '../datos/sectores.json'
 import collaresAlta from '../datos/collares-alta.json'
 import loteNuevo from '../datos/lote-nuevo.json'
 import type { Coordenadas } from './mapa'
-import { horaActual, nombrarZonas, type ClaveDeZona, type EstadoDeEnvio, type ZonasDelLote } from './zonas'
+import { horaActual, nombrarZonas, type ClaveDeZona, type EstadoDeEnvio, type FormaDeBloqueo, type ZonasDelLote } from './zonas'
 
-export type { EstadoDeEnvio, ZonasDelLote } from './zonas'
+export type { EstadoDeEnvio, FormaDeBloqueo, ZonasDelLote } from './zonas'
 export type { Coordenadas, Punto } from './mapa'
 
 export type Usuario = typeof usuario
@@ -41,11 +41,14 @@ export type LoteNuevo = typeof loteNuevo
  * Lo que se dibuja en el modo edición (1.2 a 1.4) y todavía no se ha enviado a los collares, en
  * coordenadas del terreno (SCRUM-213): se queda en su sitio aunque se mueva el mapa.
  * Cada zona bloqueada es un polígono marcado punto a punto (SCRUM-217); la que se está marcando y
- * aún no se ha cerrado va aparte, en bloqueoEnCurso.
+ * aún no se ha cerrado va aparte, en bloqueoEnCurso. Cada zona terminada guarda si es un área o una
+ * línea.
  */
+export type Bloqueo = { puntos: Coordenadas[]; forma: FormaDeBloqueo }
+
 export type Borrador = {
   potrero: Coordenadas[] | null
-  bloqueos: Coordenadas[][]
+  bloqueos: Bloqueo[]
   bloqueoEnCurso: Coordenadas[]
   ruta: Coordenadas[]
 }
@@ -110,8 +113,13 @@ type EstadoDeSura = {
   cambiarBorrador: (cambio: (borrador: Borrador) => Borrador) => void
   /** Deshacer: quita el último trazo o punto. */
   deshacer: () => void
-  /** Al cambiar de herramienta en 1.3, la zona bloqueada sin cerrar se descarta. */
+  /** Descarta la zona bloqueada que se está marcando, sin dejar sus puntos en el historial. */
   descartarBloqueoEnCurso: () => void
+  /**
+   * Al salir de 1.3 (Siguiente, Polígono o Ruta) con una zona bloqueada a medias: con dos puntos o más
+   * se queda como línea; con uno, se descarta.
+   */
+  terminarBloqueoEnCurso: () => void
   /** Descartar los cambios: borra la zona, los bloqueos y la ruta sin enviar. */
   descartarBorrador: () => void
   /** El borrador viene de "Nuevo potrero": al enviarlo, el potrero y su ruta llevan un nombre nuevo. */
@@ -241,6 +249,14 @@ export const useSura = create<EstadoDeSura>()((set) => ({
         historialDelBorrador.pop()
       return { borrador, historialDelBorrador }
     }),
+  terminarBloqueoEnCurso: () => {
+    const { borrador, cambiarBorrador, descartarBloqueoEnCurso } = useSura.getState()
+    if (borrador.bloqueoEnCurso.length < 2) {
+      descartarBloqueoEnCurso()
+      return
+    }
+    cambiarBorrador((b) => ({ ...b, bloqueos: [...b.bloqueos, { puntos: b.bloqueoEnCurso, forma: 'Línea' }], bloqueoEnCurso: [] }))
+  },
   descartarBorrador: () => set({ borrador: BORRADOR_VACIO, historialDelBorrador: [], nuevoPotrero: false }),
   nuevoPotrero: false,
   empezarNuevoPotrero: () => set({ borrador: BORRADOR_VACIO, historialDelBorrador: [], nuevoPotrero: true }),
@@ -251,7 +267,7 @@ export const useSura = create<EstadoDeSura>()((set) => ({
       const nombres = nombrarZonas(s.zonasPorLote[s.loteActivoId], borrador, s.nuevoPotrero)
       const zonas: ZonasDelLote = {
         potrero: borrador.potrero && { nombre: nombres.potrero, puntos: borrador.potrero },
-        bloqueos: borrador.bloqueos.map((puntos, i) => ({ nombre: nombres.bloqueos[i], puntos })),
+        bloqueos: borrador.bloqueos.map(({ puntos, forma }, i) => ({ nombre: nombres.bloqueos[i], puntos, forma })),
         ruta: borrador.ruta.length ? { nombre: nombres.ruta, puntos: borrador.ruta } : null,
         estado,
         hora: horaActual(),

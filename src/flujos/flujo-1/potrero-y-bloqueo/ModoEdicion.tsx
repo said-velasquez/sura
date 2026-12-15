@@ -3,7 +3,7 @@
 // abajo a la derecha con el botón del paso encima de la Barra de edición, que sustituye a la Barra
 // de pestañas. Cancelar abre "¿Descartar los cambios?".
 // SCRUM-217: la zona bloqueada que se está marcando se ve en estado Dibujando; si se cambia de
-// herramienta sin cerrarla, se descarta. En 1.3 sin puntos ni zonas bloqueadas, Deshacer va
+// herramienta sin terminarla, con dos puntos o más se queda como línea y con uno se descarta. En 1.3 sin puntos ni zonas bloqueadas, Deshacer va
 // desactivado, como en Figma: desde ese paso no se borra el potrero.
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
@@ -68,7 +68,7 @@ export default function ModoEdicion({
   )
   const deshacer = useSura((s) => s.deshacer)
   const descartarBorrador = useSura((s) => s.descartarBorrador)
-  const descartarBloqueoEnCurso = useSura((s) => s.descartarBloqueoEnCurso)
+  const terminarBloqueoEnCurso = useSura((s) => s.terminarBloqueoEnCurso)
   const [confirmando, setConfirmando] = useState(descartando)
 
   // Bloquear zona y Ruta se activan cuando hay potrero.
@@ -76,7 +76,7 @@ export default function ModoEdicion({
     h === herramienta ? 'Activo' : h !== 'poligono' && !borrador.potrero ? 'Desactivado' : 'Por defecto'
   const ir = (h: Herramienta) => {
     if (h === herramienta) return
-    descartarBloqueoEnCurso()
+    terminarBloqueoEnCurso()
     navegar(rutaDe[h], { replace: true })
   }
 
@@ -86,7 +86,7 @@ export default function ModoEdicion({
         <>
           {borrador.potrero && <ZonaDePasto puntos={borrador.potrero} />}
           {borrador.bloqueos.map((b, i) => (
-            <ZonaBloqueada key={i} puntos={b} etiqueta={etiquetaDeBloqueo} />
+            <ZonaBloqueada key={i} puntos={b.puntos} forma={b.forma} etiqueta={etiquetaDeBloqueo} />
           ))}
           {borrador.bloqueoEnCurso.length > 0 && <ZonaBloqueada puntos={borrador.bloqueoEnCurso} estado="Dibujando" />}
           <RebanoEnElMapa soloLideres lideres={lote.lideres} />

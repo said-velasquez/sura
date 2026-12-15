@@ -8,6 +8,7 @@
 // sobre un punto, manda el punto. Con el teclado, las flechas sobre el asa mueven la zona.
 import { useRef, useState, type PointerEvent } from 'react'
 import { useProyeccion, type Coordenadas, type Punto } from '../estado/mapa'
+import type { FormaDeBloqueo } from '../estado/zonas'
 import AsaParaMover from './AsaParaMover'
 import { centroDelAsa } from './asa'
 import { crearGestoDelMapa, useRuedaDelMapa } from './gestoDelMapa'
@@ -21,6 +22,8 @@ type Props = {
   zonaEntera?: {
     /** Nombre accesible del asa ("Mover Potrero 1"). */
     etiqueta: string
+    /** En una zona bloqueada en línea, el asa va a mitad de la línea. */
+    forma?: FormaDeBloqueo
     /** ¿Cae ese píxel dentro de la zona? */
     contiene: (punto: Punto) => boolean
     /** La zona entera en su sitio nuevo. */
@@ -46,7 +49,7 @@ export default function SuperficieDeEdicion({ puntos, onMover, zonaEntera }: Pro
   const desplazar = (desde: Punto[], [dx, dy]: Punto) => desde.map(([x, y]) => aCoordenadas([x + dx, y + dy]))
 
   // El asa, en el mismo sitio en el que la Zona de pasto deja hueco para ella.
-  const asa = zonaEntera ? centroDelAsa(puntos.map(aPixel)) : null
+  const asa = zonaEntera ? centroDelAsa(puntos.map(aPixel), zonaEntera.forma) : null
 
   /** ¿Empieza ahí un arrastre de la zona entera? En el asa (48 px) o dentro de la zona. */
   const enLaZona = (p: Punto) =>

@@ -72,7 +72,7 @@ export default function Zonas({ loteId, children }: Props) {
                 <TarjetaDeZona
                   tipo="Sin potrero"
                   onDibujar={() => {
-                    editarZonas(lote.id, { potrero: null, bloqueos: zonas.bloqueos.map((b) => b.puntos), ruta: [] })
+                    editarZonas(lote.id, { potrero: null, bloqueos: zonas.bloqueos.map((b) => ({ puntos: b.puntos, forma: b.forma ?? 'Área' })), ruta: [] })
                     navegar('/editar/poligono')
                   }}
                 />

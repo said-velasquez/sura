@@ -7,7 +7,7 @@ import type { Punto } from '../../../estado/useSura'
 
 /** Área mínima del potrero, en px² de la pantalla al dibujarlo (unos 60 × 60 px). */
 export const AREA_MINIMA = 3600
-/** Área mínima de una zona bloqueada, en px² de la pantalla al cerrarla (unos 32 × 32 px). */
+/** Área mínima de una zona bloqueada en área, en px² de la pantalla (unos 32 × 32 px); por debajo, es una línea. */
 export const AREA_MINIMA_DE_BLOQUEO = 1024
 /** Si el dedo vuelve a menos de esta distancia del inicio, el trazo se corta ahí (se pasó de largo). */
 const DISTANCIA_DE_CIERRE = 24
@@ -77,6 +77,18 @@ export function bordesCruzados(poligono: Punto[]) {
     }
   }
   return false
+}
+
+/** Por debajo de esta compacidad (4π · área / perímetro², 1 en un círculo) un área es casi recta. */
+const COMPACIDAD_MINIMA = 0.1
+
+/**
+ * Una zona bloqueada cerrada que en realidad es una línea (SCRUM-217): demasiado pequeña o casi
+ * recta. Se guarda como línea en vez de dar error.
+ */
+export function pareceUnaLinea(poligono: Punto[]) {
+  const perimetro = longitud([...poligono, poligono[0]])
+  return area(poligono) < AREA_MINIMA_DE_BLOQUEO || (perimetro > 0 && (4 * Math.PI * area(poligono)) / perimetro ** 2 < COMPACIDAD_MINIMA)
 }
 
 /** ¿Es una zona válida? Sus bordes no se cruzan y no es demasiado pequeña. */

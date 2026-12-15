@@ -80,6 +80,7 @@ export default function MapaInicio({ soloLideres = false, conHerramientas = fals
             <ZonaBloqueada
               key={i}
               puntos={b.puntos}
+              forma={b.forma}
               estado={zonas.estado === 'Activa' ? 'Activa' : 'Borrador'}
               etiqueta={b.nombre}
             />

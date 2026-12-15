@@ -7,7 +7,9 @@
 //   5.5 Sincronizando la zona editada (549:8485)
 // Edición de una zona guardada en un solo paso, con la pestaña Zonas activa: se arrastran los puntos
 // de esa zona; el potrero y la zona bloqueada, además, se mueven enteros con el asa del centro o
-// arrastrando desde dentro (la ruta no: solo sus puntos). Fuera de la zona, el dedo mueve el mapa. Las demás zonas del lote (potrero, zonas
+// arrastrando desde dentro (la ruta no: solo sus puntos). Fuera de la zona, el dedo mueve el mapa.
+// Una zona bloqueada en línea (SCRUM-217) se edita igual: sus puntos, o entera con el asa o
+// arrastrando sobre la franja; al guardar sigue siendo línea y no se comprueba su forma. Las demás zonas del lote (potrero, zonas
 // bloqueadas y ruta) se ven de fondo y sin asas, como las capas de Figma que allí dependen de las
 // variables del prototipo. El
 // potrero se edita con 12 puntos como mucho. "Cancelar" vuelve a 5.0 sin cambios; "Guardar y enviar"
@@ -27,7 +29,8 @@ import RutaEnElMapa from '../../../componentes/RutaEnElMapa'
 import SuperficieDeEdicion from '../../../componentes/SuperficieDeEdicion'
 import ZonaBloqueada from '../../../componentes/ZonaBloqueada'
 import ZonaDePasto from '../../../componentes/ZonaDePasto'
-import { aCoordenadas, aPixel, centroDe, irA, volverA, vistaActual, type Coordenadas } from '../../../estado/mapa'
+import { anchoDeFranja, sobreLaFranja } from '../../../componentes/franja'
+import { aCoordenadas, aPixel, centroDe, irA, pixelesDeMetros, volverA, vistaActual, type Coordenadas } from '../../../estado/mapa'
 import { useSura } from '../../../estado/useSura'
 import TrazoNoValido from '../potrero-y-bloqueo/1-2-1-TrazoNoValido'
 import { AREA_MINIMA, AREA_MINIMA_DE_BLOQUEO, formaValida, reducirPuntos } from '../potrero-y-bloqueo/trazo'
@@ -114,8 +117,11 @@ export default function EditarZona() {
   const rutaCompleta = zona.tipo !== 'Ruta' || (potrero !== null && dentroDe(puntos[puntos.length - 1], potrero.puntos))
   const mover = (indice: number, punto: Coordenadas) => setPuntos((p) => p.map((q, i) => (i === indice ? punto : q)))
 
+  const indiceDelBloqueo = zona.tipo === 'Zona bloqueada' ? Number(clave.replace('bloqueo-', '')) : -1
+  const forma = zonas.bloqueos[indiceDelBloqueo]?.forma ?? 'Área'
+
   const guardar = () => {
-    if (zona.tipo !== 'Ruta') {
+    if (zona.tipo !== 'Ruta' && forma === 'Área') {
       const areaMinima = zona.tipo === 'Potrero' ? AREA_MINIMA : AREA_MINIMA_DE_BLOQUEO
       if (!formaValida(puntos.map((c) => aPixel(c)), areaMinima)) {
         setModal('no-valida')
@@ -128,7 +134,6 @@ export default function EditarZona() {
   const lideres = centrosDeLideres(lote.lideres)
   // La ruta arranca en el líder más cercano a su primer punto.
   const inicioDe = (ruta: Coordenadas[]) => lideres.reduce((a, b) => (distancia(b, ruta[0]) < distancia(a, ruta[0]) ? b : a))
-  const indiceDelBloqueo = zona.tipo === 'Zona bloqueada' ? Number(clave.replace('bloqueo-', '')) : -1
   const rutaDeFondo = zona.tipo !== 'Ruta' && zonas.ruta?.puntos.length ? zonas.ruta.puntos : null
   const aviso = rutaCompleta
     ? { tipo: 'Información' as const, ...avisoDe[zona.tipo] }
@@ -145,9 +150,15 @@ export default function EditarZona() {
           )}
           {zonas.bloqueos.map((b, i) =>
             i === indiceDelBloqueo ? (
-              <ZonaBloqueada key={i} puntos={puntos} estado="Editando" etiqueta={zona.nombre} />
+              <ZonaBloqueada key={i} puntos={puntos} forma={forma} estado="Editando" etiqueta={zona.nombre} />
             ) : (
-              <ZonaBloqueada key={i} puntos={b.puntos} estado={zonas.estado === 'Activa' ? 'Activa' : 'Borrador'} etiqueta={b.nombre} />
+              <ZonaBloqueada
+                key={i}
+                puntos={b.puntos}
+                forma={b.forma}
+                estado={zonas.estado === 'Activa' ? 'Activa' : 'Borrador'}
+                etiqueta={b.nombre}
+              />
             ),
           )}
           {rutaDeFondo && <RutaEnElMapa inicio={inicioDe(rutaDeFondo)} puntos={rutaDeFondo} />}
@@ -165,7 +176,11 @@ export default function EditarZona() {
                 ? undefined
                 : {
                     etiqueta: `Mover ${zona.nombre}`,
-                    contiene: (p) => dentroDe(aCoordenadas(p), puntos),
+                    forma,
+                    contiene: (p) =>
+                      forma === 'Línea'
+                        ? sobreLaFranja(p, puntos.map((c) => aPixel(c)), anchoDeFranja(pixelesDeMetros, puntos[0][1]))
+                        : dentroDe(aCoordenadas(p), puntos),
                     onMover: setPuntos,
                   }
             }
