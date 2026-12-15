@@ -5,8 +5,10 @@
 //   5.4 Editar forma - Zona bloqueada (549:8073)
 //   5.4 Editar puntos - Ruta (549:8284)
 //   5.5 Sincronizando la zona editada (549:8485)
-// Edición de una zona guardada en un solo paso, con la pestaña Zonas activa: se ve solo esa zona (la
-// ruta, con su potrero) y se arrastran sus puntos; fuera de los puntos, el dedo mueve el mapa. El
+// Edición de una zona guardada en un solo paso, con la pestaña Zonas activa: se arrastran los puntos
+// de esa zona; fuera de los puntos, el dedo mueve el mapa. Las demás zonas del lote (potrero, zonas
+// bloqueadas y ruta) se ven de fondo y sin asas, como las capas de Figma que allí dependen de las
+// variables del prototipo. El
 // potrero se edita con 12 puntos como mucho. "Cancelar" vuelve a 5.0 sin cambios; "Guardar y enviar"
 // abre 5.5 Enviando la zona (2 s) y vuelve a 5.0 con la zona cambiada, el mismo nombre y la hora
 // nueva (sin cobertura, pendiente de envío). Si los bordes se cruzan o la zona es demasiado pequeña,
@@ -123,7 +125,10 @@ export default function EditarZona() {
   }
 
   const lideres = centrosDeLideres(lote.lideres)
-  const inicioDeLaRuta = lideres.reduce((a, b) => (distancia(b, puntos[0]) < distancia(a, puntos[0]) ? b : a))
+  // La ruta arranca en el líder más cercano a su primer punto.
+  const inicioDe = (ruta: Coordenadas[]) => lideres.reduce((a, b) => (distancia(b, ruta[0]) < distancia(a, ruta[0]) ? b : a))
+  const indiceDelBloqueo = zona.tipo === 'Zona bloqueada' ? Number(clave.replace('bloqueo-', '')) : -1
+  const rutaDeFondo = zona.tipo !== 'Ruta' && zonas.ruta?.puntos.length ? zonas.ruta.puntos : null
   const aviso = rutaCompleta
     ? { tipo: 'Información' as const, ...avisoDe[zona.tipo] }
     : { tipo: 'Aviso' as const, titulo: 'El último punto tiene que ir dentro de la zona', detalle: 'Toca dentro del pasto para terminar la ruta' }
@@ -132,11 +137,21 @@ export default function EditarZona() {
     <PantallaDelMapa
       mapa={
         <>
-          {zona.tipo === 'Potrero' && <ZonaDePasto puntos={puntos} estado="Editando" etiqueta={zona.nombre} />}
-          {zona.tipo === 'Zona bloqueada' && <ZonaBloqueada puntos={puntos} estado="Editando" etiqueta={zona.nombre} />}
-          {zona.tipo === 'Ruta' && potrero && <ZonaDePasto puntos={potrero.puntos} estado={zonas.estado} etiqueta={potrero.nombre} />}
+          {zona.tipo === 'Potrero' ? (
+            <ZonaDePasto puntos={puntos} estado="Editando" etiqueta={zona.nombre} />
+          ) : (
+            potrero && <ZonaDePasto puntos={potrero.puntos} estado={zonas.estado} etiqueta={potrero.nombre} />
+          )}
+          {zonas.bloqueos.map((b, i) =>
+            i === indiceDelBloqueo ? (
+              <ZonaBloqueada key={i} puntos={puntos} estado="Editando" etiqueta={zona.nombre} />
+            ) : (
+              <ZonaBloqueada key={i} puntos={b.puntos} estado={zonas.estado === 'Activa' ? 'Activa' : 'Borrador'} etiqueta={b.nombre} />
+            ),
+          )}
+          {rutaDeFondo && <RutaEnElMapa inicio={inicioDe(rutaDeFondo)} puntos={rutaDeFondo} />}
           <RebanoEnElMapa soloLideres lideres={lote.lideres} />
-          {zona.tipo === 'Ruta' && <RutaEnElMapa inicio={inicioDeLaRuta} puntos={puntos} />}
+          {zona.tipo === 'Ruta' && <RutaEnElMapa inicio={inicioDe(puntos)} puntos={puntos} />}
         </>
       }
       superficie={!modal && <SuperficieDeEdicion puntos={puntos} onMover={mover} />}
