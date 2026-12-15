@@ -5,7 +5,6 @@
 // este lote en el mapa y lo abre con Solo líderes encendido; "Volver" vuelve a la lista.
 // Cada lote tiene sus líderes (SCRUM-220), identificados por lote y nombre. Los aretes se reparten
 // entre ellos según los animales del lote; el collar recién añadido sale "Vinculando sus aretes".
-// En los lotes añadidos el resumen no cuenta aretes, como en Figma (549:7379).
 // "Ver en mapa" centra el mapa en el rebaño (SCRUM-213).
 import { Navigate, useNavigate, useParams } from 'react-router'
 import Boton from '../../../componentes/Boton'
@@ -35,7 +34,7 @@ export default function DetalleDeLote() {
             <h1 className={estilos.titulo}>{lote.nombre}</h1>
             <p className={estilos.resumen}>
               {lote.animales} animales, {lote.lideres} líderes con collar
-              {lideres.length > 0 && !lote.anadido && ` y ${aretes} aretes vinculados`}
+              {lideres.length > 0 && ` y ${aretes} aretes vinculados`}
             </p>
           </div>
           {lideres.length > 0 && (

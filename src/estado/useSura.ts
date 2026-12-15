@@ -18,8 +18,7 @@ export type { EstadoDeEnvio, ZonasDelLote } from './zonas'
 export type { Coordenadas, Punto } from './mapa'
 
 export type Usuario = typeof usuario
-/** Lote del rebaño; anadido marca los que se crean con "Añadir lote" (SCRUM-202). */
-export type Lote = (typeof lotes)[number] & { anadido?: boolean }
+export type Lote = (typeof lotes)[number]
 /**
  * Líder con collar. Se identifica por su lote y su nombre (SCRUM-220): L-01 existe en cada lote.
  * vinculando: collar recién añadido por número de serie, que aún no tiene aretes.
@@ -366,7 +365,7 @@ export const useSura = create<EstadoDeSura>()((set) => ({
         (l) => ({ ...l, lote: id }),
       )
       return {
-        lotes: [...s.lotes, { id, ...s.loteEnCreacion, lideres: nuevos.length, anadido: true }],
+        lotes: [...s.lotes, { id, ...s.loteEnCreacion, lideres: nuevos.length }],
         lideres: [...s.lideres, ...nuevos],
         loteCollarExtra: false,
       }
