@@ -6,8 +6,10 @@
 // Sin satélite (imagen fija) no hace nada.
 // SCRUM-223: un toque sin arrastre (un solo dedo o el botón izquierdo, que se mueve menos de 8 px) se
 // avisa con onToque, para que la pantalla abra la hoja del líder que haya debajo. Si el dedo arrastra,
-// solo se mueve el mapa.
-import { useRef, type PointerEvent } from 'react'
+// solo se mueve el mapa. El toque se reconoce al levantar el dedo, pero se avisa en el click que el
+// navegador manda justo después: si la hoja se abriera antes, ese click caería en su zona de fuera y
+// la cerraría al momento (pasa con el dedo en los líderes que quedan por encima de la hoja).
+import { useRef, type MouseEvent, type PointerEvent } from 'react'
 import { useProyeccion, type Punto } from '../estado/mapa'
 import { crearGestoDelMapa, useRuedaDelMapa } from './gestoDelMapa'
 import estilos from './SuperficieDelMapa.module.css'
@@ -25,10 +27,12 @@ export default function SuperficieDelMapa({ onToque }: Props) {
   const gesto = useRef(crearGestoDelMapa()).current
   /** Dónde empezó el toque; se olvida si entra otro dedo o el dedo se aleja. */
   const toque = useRef<{ id: number; inicio: Punto } | null>(null)
+  /** El último toque reconocido, que espera a su click para avisarse. */
+  const tocado = useRef(false)
   const superficie = useRef<HTMLDivElement>(null)
   useRuedaDelMapa(superficie)
 
-  const punto = (e: PointerEvent<HTMLDivElement>): Punto => {
+  const punto = (e: MouseEvent<HTMLDivElement>): Punto => {
     const caja = e.currentTarget.getBoundingClientRect()
     return [e.clientX - caja.left, e.clientY - caja.top]
   }
@@ -37,7 +41,7 @@ export default function SuperficieDelMapa({ onToque }: Props) {
     gesto.quitar(e.pointerId)
     if (toque.current?.id !== e.pointerId) return
     toque.current = null
-    if (e.type === 'pointerup') onToque?.(punto(e))
+    if (e.type === 'pointerup') tocado.current = true
   }
 
   return (
@@ -54,6 +58,7 @@ export default function SuperficieDelMapa({ onToque }: Props) {
           // Sin captura, el arrastre sigue mientras el dedo no salga de la superficie.
         }
         const p = punto(e)
+        tocado.current = false
         toque.current = gesto.dedos === 0 ? { id: e.pointerId, inicio: p } : null
         gesto.poner(e.pointerId, p)
       }}
@@ -65,6 +70,11 @@ export default function SuperficieDelMapa({ onToque }: Props) {
       }}
       onPointerUp={soltar}
       onPointerCancel={soltar}
+      onClick={(e) => {
+        if (!tocado.current) return
+        tocado.current = false
+        onToque?.(punto(e))
+      }}
     />
   )
 }
