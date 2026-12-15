@@ -1,8 +1,8 @@
-// Hoja inferior (0.5c y 3.3c "Escribe el número de serie", 5.1 Opciones y 5.2 Cambiar nombre):
-// sube desde abajo sobre la pantalla oscurecida con el velo. Tocar fuera la cierra. Lleva el agarre,
+// Hoja inferior (0.5c y 3.3c "Escribe el número de serie", 5.1 Opciones, 5.2 Cambiar nombre y la hoja
+// del líder): sube desde abajo sobre la pantalla oscurecida con el velo. Tocar fuera o Escape la cierra. Lleva el agarre,
 // el título, su contenido y los botones en fila.
 // Compacta (5.1): separación de 8 entre filas y una cabecera con el título y un subtítulo.
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import estilos from './HojaInferior.module.css'
 
 type Props = {
@@ -18,6 +18,18 @@ type Props = {
 }
 
 export default function HojaInferior({ titulo, subtitulo, compacta = false, onCerrar, children, acciones }: Props) {
+  const cerrar = useRef(onCerrar)
+  useEffect(() => {
+    cerrar.current = onCerrar
+  })
+  useEffect(() => {
+    const alPulsar = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') cerrar.current()
+    }
+    document.addEventListener('keydown', alPulsar)
+    return () => document.removeEventListener('keydown', alPulsar)
+  }, [])
+
   return (
     <div className={estilos.velo}>
       <button type="button" className={estilos.fuera} aria-label="Cerrar" onClick={onCerrar} />

@@ -1,0 +1,6 @@
+/* "Ver lote" y "Cerrar", uno debajo de otro a todo el ancho, con la separación de la hoja (8). */
+.botones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+}

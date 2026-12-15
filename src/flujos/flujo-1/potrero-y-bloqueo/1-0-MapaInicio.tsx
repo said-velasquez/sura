@@ -14,7 +14,9 @@
 // con el borrador vacío; al enviarlo, el potrero y su ruta toman el número siguiente (Potrero 2,
 // Ruta a Potrero 2). Lo ya enviado solo se edita desde Zonas. El recorrido explica las tres
 // herramientas, así que con él abierto se ven siempre (conHerramientas).
-import type { ReactNode } from 'react'
+// SCRUM-223: tocar una vaca líder abre su hoja (Hoja: Líder L-01, 560:7902), en 1.0 y en 1.1. No se
+// abre con algo encima (selector de lote, recorrido, modales).
+import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { CircleQuestionMark } from 'lucide-react'
 import AvisoEnLinea from '../../../componentes/AvisoEnLinea'
@@ -25,7 +27,8 @@ import CabeceraDelMapa, { type EstadoDeCabecera } from '../../../componentes/Cab
 import { ZoomDelMapa } from '../../../componentes/ControlDeZoom'
 import { IconoBloquearZona, IconoPoligono, IconoRuta } from '../../../componentes/iconos'
 import PantallaDelMapa, { ColumnaDeBotones, ConAtribucion, ParaElRecorrido } from '../../../componentes/PantallaDelMapa'
-import RebanoEnElMapa from '../../../componentes/RebanoEnElMapa'
+import HojaDeLider from '../../../componentes/HojaDeLider'
+import RebanoEnElMapa, { liderEn } from '../../../componentes/RebanoEnElMapa'
 import ZonaBloqueada from '../../../componentes/ZonaBloqueada'
 import ZonaDePasto from '../../../componentes/ZonaDePasto'
 import { useLoteActivo, useSura } from '../../../estado/useSura'
@@ -46,6 +49,8 @@ export default function MapaInicio({ soloLideres = false, conHerramientas = fals
   const zonas = useSura((s) => s.zonasPorLote[s.loteActivoId])
   const alertaAbierta = useSura((s) => s.alertaAbierta)
   const empezarNuevoPotrero = useSura((s) => s.empezarNuevoPotrero)
+  const [liderAbierto, setLiderAbierto] = useState<string | null>(null)
+  const puedeAbrirLider = !children && !conHerramientas
   // SCRUM-89: tras "Ya lo encontré", 1.0 dice que el aviso se ha cerrado.
   const avisoCerrado = useSura((s) => (s.avisoCerradoVisible ? s.alertas[0] : null))
   // Con una alerta abierta (SCRUM-88), el chip lo dice. Sin zonas enviadas, dice cuántos líderes
@@ -79,8 +84,16 @@ export default function MapaInicio({ soloLideres = false, conHerramientas = fals
               etiqueta={b.nombre}
             />
           ))}
-          <RebanoEnElMapa soloLideres={soloLideres} lideres={lote.lideres} />
+          <RebanoEnElMapa soloLideres={soloLideres} lideres={lote.lideres} onTocarLider={puedeAbrirLider ? setLiderAbierto : undefined} />
         </>
+      }
+      alTocar={
+        puedeAbrirLider
+          ? (punto) => {
+              const lider = liderEn(punto, lote.lideres)
+              if (lider) setLiderAbierto(lider)
+            }
+          : undefined
       }
       arriba={
         <>
@@ -147,6 +160,7 @@ export default function MapaInicio({ soloLideres = false, conHerramientas = fals
       }
     >
       {children}
+      {puedeAbrirLider && liderAbierto && <HojaDeLider loteId={lote.id} nombre={liderAbierto} onCerrar={() => setLiderAbierto(null)} />}
     </PantallaDelMapa>
   )
 }

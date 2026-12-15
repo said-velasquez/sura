@@ -8,6 +8,7 @@
 // La atribución de Esri va arriba a la izquierda, justo debajo de la cabecera de cada pantalla
 // (ConAtribucion): ahí no tapa el rebaño, que está abajo, ni ningún botón.
 import type { ReactNode } from 'react'
+import type { Punto } from '../estado/mapa'
 import AtribucionDelMapa from './AtribucionDelMapa'
 import CapaDelMapa from './CapaDelMapa'
 import SuperficieDelMapa from './SuperficieDelMapa'
@@ -26,17 +27,19 @@ type Props = {
   acciones?: ReactNode
   /** Superficie para dibujar con el dedo (modo edición); por defecto, la que mueve el mapa. */
   superficie?: ReactNode
+  /** Toque sin arrastre sobre el mapa (abre la hoja del líder tocado, SCRUM-223). */
+  alTocar?: (punto: Punto) => void
   /** Lo que va pegado abajo en lugar de la Barra de pestañas (la Barra de edición). */
   pie?: ReactNode
   /** Lo que va encima de todo (modales, selector, recorrido...). */
   children?: ReactNode
 }
 
-export default function PantallaDelMapa({ mapa, superficie, arriba, avisoArriba, abajo, acciones, pie, children }: Props) {
+export default function PantallaDelMapa({ mapa, superficie, alTocar, arriba, avisoArriba, abajo, acciones, pie, children }: Props) {
   return (
     <div className={estilos.pantalla}>
       {mapa && <CapaDelMapa>{mapa}</CapaDelMapa>}
-      {superficie ?? <SuperficieDelMapa />}
+      {superficie ?? <SuperficieDelMapa onToque={alTocar} />}
       <div className={estilos.controles}>
         {arriba}
         {avisoArriba && <div className={estilos.avisoArriba}>{avisoArriba}</div>}

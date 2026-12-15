@@ -1,0 +1,13 @@
+/* El líder como botón (solo lo usa el teclado: el dedo lo recoge la superficie del mapa). */
+.lider {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-total);
+  background: none;
+}
+
+.lider:focus-visible {
+  outline: var(--espacio-2) solid var(--color-borde-foco);
+  outline-offset: var(--espacio-2);
+}
