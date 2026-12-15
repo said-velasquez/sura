@@ -8,7 +8,8 @@
 //   Recorrido 6 - Secciones (343:5375)
 //   Recorrido 7 - Botón Ayuda (343:5524)
 // Se abre desde 0.6 Todo listo ("Empezar el recorrido") y desde el botón "?" del mapa. Va sobre
-// 1.0 de verdad: el velo deja ver cada botón. "Saltar" y "Terminar" vuelven al mapa.
+// 1.0 de verdad: el velo deja ver cada botón. "Saltar" y "Terminar" vuelven al mapa; "Atrás" (desde el
+// paso 2) vuelve al paso anterior (SCRUM-221).
 // Explica las tres herramientas, así que las enseña aunque el lote tenga zonas (SCRUM-216).
 import type { CSSProperties } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
@@ -48,7 +49,8 @@ const pasos: { foco: string; titulo: string; texto: string; posicion: CSSPropert
   {
     foco: 'bloquear',
     titulo: 'Paso 2 (opcional): Bloquea zonas peligrosas',
-    texto: 'Pinta carreteras, barrancos o cultivos para que el rebaño no los cruce. Si no hay ninguno, salta este paso.',
+    texto:
+      'Marca con puntos las carreteras, barrancos o cultivos para que el rebaño no los cruce. Si no hay ninguno, salta este paso.',
     posicion: abajo(852 - 450 - 230),
   },
   {
@@ -92,6 +94,7 @@ export default function Recorrido() {
           texto={texto}
           posicion={posicion}
           onSaltar={alMapa}
+          onAtras={paso > 1 ? () => navegar(`/recorrido/${paso - 1}`, { replace: true }) : undefined}
           onSiguiente={paso < pasos.length ? () => navegar(`/recorrido/${paso + 1}`, { replace: true }) : alMapa}
         />
       </VeloDelRecorrido>

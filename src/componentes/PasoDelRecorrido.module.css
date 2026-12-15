@@ -46,6 +46,16 @@
   cursor: pointer;
 }
 
+.atras {
+  padding: var(--espacio-8) var(--espacio-12);
+  border: 0;
+  border-radius: var(--radio-total);
+  background: transparent;
+  color: var(--color-texto-enlace);
+  font: var(--texto-boton);
+  cursor: pointer;
+}
+
 .siguiente {
   padding: var(--espacio-8) var(--espacio-16);
   border: 0;
@@ -61,6 +71,7 @@
 }
 
 .saltar:focus-visible,
+.atras:focus-visible,
 .siguiente:focus-visible {
   outline: var(--espacio-2) solid var(--color-borde-foco);
   outline-offset: var(--espacio-2);
