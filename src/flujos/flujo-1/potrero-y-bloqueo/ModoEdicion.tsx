@@ -4,7 +4,8 @@
 // de pestañas. Cancelar abre "¿Descartar los cambios?".
 // SCRUM-217: la zona bloqueada que se está marcando se ve en estado Dibujando; si se cambia de
 // herramienta sin terminarla, con dos puntos o más se queda como línea y con uno se descarta. En 1.3 sin puntos ni zonas bloqueadas, Deshacer va
-// desactivado, como en Figma: desde ese paso no se borra el potrero.
+// desactivado, como en Figma: desde ese paso no se borra el potrero. En 1.4 Deshacer solo quita puntos
+// de la ruta y, sin puntos, va desactivado (Figma 101:558): no reabre una zona bloqueada ni toca el potrero.
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import Boton, { type TipoDeBoton } from '../../../componentes/Boton'
@@ -61,12 +62,15 @@ export default function ModoEdicion({
   const navegar = useNavigate()
   const lote = useLoteActivo()
   const borrador = useSura((s) => s.borrador)
-  const puedeDeshacer = useSura(
-    (s) =>
-      s.historialDelBorrador.length > 0 &&
-      (herramienta !== 'bloquear' || s.borrador.bloqueos.length > 0 || s.borrador.bloqueoEnCurso.length > 0),
+  const puedeDeshacer = useSura((s) =>
+    herramienta === 'ruta'
+      ? s.borrador.ruta.length > 0
+      : s.historialDelBorrador.length > 0 &&
+        (herramienta !== 'bloquear' || s.borrador.bloqueos.length > 0 || s.borrador.bloqueoEnCurso.length > 0),
   )
-  const deshacer = useSura((s) => s.deshacer)
+  const deshacerTodo = useSura((s) => s.deshacer)
+  const quitarPuntoDeRuta = useSura((s) => s.quitarPuntoDeRuta)
+  const deshacer = herramienta === 'ruta' ? quitarPuntoDeRuta : deshacerTodo
   const descartarBorrador = useSura((s) => s.descartarBorrador)
   const terminarBloqueoEnCurso = useSura((s) => s.terminarBloqueoEnCurso)
   const [confirmando, setConfirmando] = useState(descartando)

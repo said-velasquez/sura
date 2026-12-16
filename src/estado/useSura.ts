@@ -130,6 +130,8 @@ type EstadoDeSura = {
   cambiarBorrador: (cambio: (borrador: Borrador) => Borrador) => void
   /** Deshacer: quita el último trazo o punto. */
   deshacer: () => void
+  /** Deshacer en 1.4: quita solo el último punto de la ruta (nunca una zona bloqueada ni el potrero). */
+  quitarPuntoDeRuta: () => void
   /** Descarta la zona bloqueada que se está marcando, sin dejar sus puntos en el historial. */
   descartarBloqueoEnCurso: () => void
   /**
@@ -261,6 +263,22 @@ export const useSura = create<EstadoDeSura>()((set) => ({
         ? { borrador: s.historialDelBorrador[s.historialDelBorrador.length - 1], historialDelBorrador: s.historialDelBorrador.slice(0, -1) }
         : {},
     ),
+  quitarPuntoDeRuta: () =>
+    set((s) => {
+      const { borrador: antes, historialDelBorrador: historial } = s
+      if (!antes.ruta.length) return {}
+      const borrador = { ...antes, ruta: antes.ruta.slice(0, -1) }
+      // Si el último estado guardado es justo el de antes de ese punto, sale del historial; si no (se
+      // tocó otra zona después), el historial se queda como está.
+      const ultimo = historial.at(-1)
+      const eraElAnterior =
+        ultimo &&
+        ultimo.potrero === antes.potrero &&
+        ultimo.bloqueos === antes.bloqueos &&
+        ultimo.bloqueoEnCurso.length === 0 &&
+        ultimo.ruta.length === borrador.ruta.length
+      return { borrador, historialDelBorrador: eraElAnterior ? historial.slice(0, -1) : historial }
+    }),
   descartarBloqueoEnCurso: () =>
     set((s) => {
       if (!s.borrador.bloqueoEnCurso.length) return {}
