@@ -12,7 +12,8 @@
 // "Siguiente: marcar el camino" deja lo marcado como línea y pasa a la ruta; con un solo punto va
 // desactivado. Polígono y Ruta hacen lo mismo (ModoEdicion).
 // Al área no se le admiten bordes cruzados: sale 1.2.1 Trazo no válido y "Reintentar" vuelve aquí con
-// sus puntos. Un área casi recta o demasiado pequeña, sin cruces, se guarda como línea. A una línea no
+// sus puntos. Un área casi recta o demasiado pequeña (en metros del terreno, con cualquier zoom), sin
+// cruces, se guarda como línea. A una línea no
 // se le comprueba nada. Los toques se miden en px y se guardan en coordenadas del terreno.
 // Sin potrero no se puede llegar aquí.
 import { useState } from 'react'

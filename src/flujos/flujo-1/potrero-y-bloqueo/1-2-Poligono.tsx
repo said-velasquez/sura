@@ -6,8 +6,8 @@
 // Se traza con el dedo el contorno del potrero; al soltar, la app cierra el trazo y lo muestra como
 // borrador (verde con borde discontinuo) y se activan Bloquear zona y Ruta. Si los bordes se cruzan
 // o la zona es demasiado pequeña, se abre 1.2.1 Trazo no válido. Un trazo nuevo sustituye al anterior.
-// El trazo se comprueba en px de la pantalla al soltarlo y, si vale, se guarda en coordenadas del
-// terreno (SCRUM-213). Con dos dedos (o el botón derecho del ratón) se mueve el mapa.
+// El trazo se comprueba al soltarlo (el tamaño mínimo, en metros del terreno: SCRUM-217) y, si vale,
+// se guarda en coordenadas del terreno (SCRUM-213). Con dos dedos (o el botón derecho del ratón) se mueve el mapa.
 import { useNavigate } from 'react-router'
 import SuperficieDeDibujo from '../../../componentes/SuperficieDeDibujo'
 import { aCoordenadas, type Punto } from '../../../estado/mapa'

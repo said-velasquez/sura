@@ -3,12 +3,19 @@
 // primero. Si los bordes se cruzan o la zona es demasiado pequeña, el trazo no es válido.
 // Editar una zona guardada (5.4, SCRUM-215) usa la misma comprobación (formaValida) y deja el
 // potrero en 12 puntos como mucho (reducirPuntos), para que se puedan arrastrar con el dedo.
+// SCRUM-217: el tamaño mínimo (del potrero y de una zona bloqueada en área) se mide en metros del
+// terreno, así que la misma zona da lo mismo con cualquier zoom, al dibujarla y al editarla en 5.4.
+// Lo que sigue en px son las holguras del dedo: cerrar el trazo, los temblores y el toque.
+import { aCoordenadas, pixelesDeMetros } from '../../../estado/mapa'
 import type { Punto } from '../../../estado/useSura'
 
-/** Área mínima del potrero, en px² de la pantalla al dibujarlo (unos 60 × 60 px). */
-export const AREA_MINIMA = 3600
-/** Área mínima de una zona bloqueada en área, en px² de la pantalla (unos 32 × 32 px); por debajo, es una línea. */
-export const AREA_MINIMA_DE_BLOQUEO = 1024
+/** Área mínima del potrero en m² (unos 42 × 42 m: lo que medían 60 × 60 px con el zoom inicial de 1.0). */
+export const AREA_MINIMA = 1810
+/**
+ * Área mínima de una zona bloqueada en área, en m² (unos 23 × 23 m: lo que medían 32 × 32 px con el
+ * zoom inicial de 1.0); por debajo, es una línea.
+ */
+export const AREA_MINIMA_DE_BLOQUEO = 515
 /** Si el dedo vuelve a menos de esta distancia del inicio, el trazo se corta ahí (se pasó de largo). */
 const DISTANCIA_DE_CIERRE = 24
 /** Tolerancia al simplificar el trazo (quita los temblores del dedo). */
@@ -51,6 +58,7 @@ function distanciaASegmento(p: Punto, a: Punto, b: Punto) {
   return distancia(p, [a[0] + t * dx, a[1] + t * dy])
 }
 
+/** Área en px² de la pantalla. */
 export function area(poligono: Punto[]) {
   let suma = 0
   for (let i = 0; i < poligono.length; i++) {
@@ -59,6 +67,13 @@ export function area(poligono: Punto[]) {
     suma += x1 * y2 - x2 * y1
   }
   return Math.abs(suma) / 2
+}
+
+/** Área en m² del terreno de un polígono dibujado en px, con la escala del zoom actual. */
+export function areaEnMetros(poligono: Punto[]) {
+  if (poligono.length < 3) return 0
+  const pixelesPorMetro = pixelesDeMetros(1, aCoordenadas(poligono[0])[1])
+  return area(poligono) / pixelesPorMetro ** 2
 }
 
 const orientacion = (a: Punto, b: Punto, c: Punto) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]))
@@ -88,12 +103,12 @@ const COMPACIDAD_MINIMA = 0.1
  */
 export function pareceUnaLinea(poligono: Punto[]) {
   const perimetro = longitud([...poligono, poligono[0]])
-  return area(poligono) < AREA_MINIMA_DE_BLOQUEO || (perimetro > 0 && (4 * Math.PI * area(poligono)) / perimetro ** 2 < COMPACIDAD_MINIMA)
+  return areaEnMetros(poligono) < AREA_MINIMA_DE_BLOQUEO || (perimetro > 0 && (4 * Math.PI * area(poligono)) / perimetro ** 2 < COMPACIDAD_MINIMA)
 }
 
-/** ¿Es una zona válida? Sus bordes no se cruzan y no es demasiado pequeña. */
+/** ¿Es una zona válida? Sus bordes no se cruzan y no es demasiado pequeña (área mínima en m²). */
 export function formaValida(poligono: Punto[], areaMinima = AREA_MINIMA) {
-  return poligono.length >= 3 && area(poligono) >= areaMinima && !bordesCruzados(poligono)
+  return poligono.length >= 3 && areaEnMetros(poligono) >= areaMinima && !bordesCruzados(poligono)
 }
 
 /**

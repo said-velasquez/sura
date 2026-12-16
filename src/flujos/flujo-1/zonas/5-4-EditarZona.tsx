@@ -14,7 +14,8 @@
 // variables del prototipo. El
 // potrero se edita con 12 puntos como mucho. "Cancelar" vuelve a 5.0 sin cambios; "Guardar y enviar"
 // abre 5.5 Enviando la zona (2 s) y vuelve a 5.0 con la zona cambiada, el mismo nombre y la hora
-// nueva (sin cobertura, pendiente de envío). Si los bordes se cruzan o la zona es demasiado pequeña,
+// nueva (sin cobertura, pendiente de envío). Si los bordes se cruzan o la zona es demasiado pequeña
+// (en metros del terreno, como al dibujarla),
 // sale 1.2.1 Trazo no válido y "Reintentar" vuelve a la edición con sus puntos. En la ruta, si el
 // último punto sale del potrero, sale el aviso de 1.4 y no se puede guardar. Si al cambiar el potrero
 // el final de la ruta queda fuera, ese punto se lleva al centro del potrero nuevo.
